@@ -1,101 +1,118 @@
 'use strict';
-// Run with node tests/permissions.cjs. The prototype is self-contained, so exercise
-// the same model that ships in the HTML and stop before browser initialization.
-const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
-const { runInNewContext } = require('node:vm');
-const assert = require('node:assert/strict');
-const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
-const model = html.match(/<script>([\s\S]+?)const \$=id=>/);
-assert(model, 'HTML에서 권한 모델을 찾을 수 없습니다.');
-function checkPermissions() {
-  const k=defaultRole, u='internal/ops/users', keys='internal/ops/keys', other='role/internal/security/admin';
-  const stats=()=>grantTotals(projectTree(k,state.grants[k]));
-  const test=(name,proc)=>{state=blankState();state.key=k;proc();console.log('OK',name)};
-  test('15개 역할과 6개 워크스페이스 범위, 작업과 API 1대1 및 요청 경로',()=>{
-   assert.equal(Object.keys(roleResources).length,15);
-   assert.equal(Object.keys(catalogs).length,6);
-   let unique=new Set();
-   for(const [role,rows] of Object.entries(roleResources)){
-    assert(checkGrants(role,state.grants[role]));
-    for(const p of rows){
-     assert.equal(p.scope,role.split('/').slice(1,3).join('/'));
-     assert(p.tasks.every(t=>t.actions.length>0));
-     for(const a of pageOps(p)){
-      const x=a.api;
-      assert.equal(apiRegistry.get(x.key),x);
-      assert(x.path.startsWith('/api/'+p.scope+'/'));
-      assert(x.request.length&&x.response.length);
-      for(const f of x.request)assert.equal(typeof f,'string');
-      for(const param of x.path.split('{').slice(1))assert(x.request.includes(param.split('}')[0]));
-      unique.add(x);
-     }
-    }
-   }
-   assert.equal(unique.size,apiRegistry.size);
-   assert.equal(unique.size,161);
-   assert.deepEqual(stats(),{pages:5,tasks:8,actions:19,apis:15});
-  });
-  test('부분 부여, 자동 포함 및 적용 취소',()=>{
-   const d=newGrantDraft(k),copy=clone(state.grants);
-   chooseGrants(d,[keys+':1:1'],true);
-   assert.deepEqual([...changedGrants(d)],[keys+':1:1',keys]);saveGrants(d);
-   assert.deepEqual(stats(),{pages:6,tasks:9,actions:20,apis:16});
-   assert(rollback());assert.deepEqual(state.grants,copy);
-  });
-  test('명시적 페이지 접근과 자동 포함의 차이',()=>{
-   const d=newGrantDraft(k);
-   chooseGrants(d,[keys+':1:1'],true);chooseGrants(d,[keys+':1:1'],false);assert(!changedGrants(d).size);
-   chooseGrants(d,[keys,keys+':1:1'],true);chooseGrants(d,[keys+':1:1'],false);assert.deepEqual([...changedGrants(d)],[keys]);
-   chooseGrants(d,[keys+':1:1'],true);chooseGrants(d,[keys],false);assert(!changedGrants(d).size);
-   chooseGrants(d,[keys],true);saveGrants(d);assert.deepEqual(stats(),{pages:6,tasks:8,actions:19,apis:15});
-  });
-  test('업무 전체 선택과 필드 검색',()=>{
-   const d=newGrantDraft(k);d.q='발급 요청';
-   const ids=grantGroups(d).flatMap(pageOps).map(a=>a.id);
-   assert.deepEqual(ids,[keys+':1:0',keys+':1:1']);
-   d.q='POST api-keys/requests reason createdAt';
-   assert.deepEqual(grantGroups(d).flatMap(pageOps).map(a=>a.id),[keys+':1:1']);
-   chooseGrants(d,ids,true);saveGrants(d);assert.deepEqual(stats(),{pages:6,tasks:9,actions:21,apis:17});
-  });
-  test('4개 업무 경로가 2개의 동일 API를 재사용',()=>{
-   const d=newGrantDraft(k);d.q='변경 이력 조회';
-   const ids=grantGroups(d).flatMap(pageOps).map(a=>a.id);
-   assert.equal(ids.length,8);chooseGrants(d,ids,true);assert.equal(impactReport(d).affected.size,2);
-   saveGrants(d);assert.deepEqual(stats(),{pages:5,tasks:12,actions:27,apis:17});
-  });
-  test('업무 회수 후 다른 두 업무가 사용자 상세 조회 유지',()=>{
-   const d=newGrantDraft(k,true);chooseGrants(d,[u+':0:0',u+':0:1'],true);
-   const r=impactReport(d);
-   assert.equal(r.remaining.get('GET /api/internal/ops/users/{id}').length,2);
-   assert.equal(r.affected.size,1);
-   saveGrants(d);assert.deepEqual(stats(),{pages:5,tasks:7,actions:17,apis:14});
-   assert(state.logs[0].text.includes('사용자 등록·수정'));
-  });
-  test('검색에 없는 경로까지 페이지 하위 전체 회수, 기존 선택 복원',()=>{
-   const d=newGrantDraft(k,true);d.q='PATCH';chooseGrants(d,[u+':1:2'],true);chooseGrants(d,[u],true);
-   assert.equal(changedGrants(d).size,9);chooseGrants(d,[u],false);assert.equal(changedGrants(d).size,1);
-   chooseGrants(d,[u],true);saveGrants(d);assert.deepEqual(stats(),{pages:4,tasks:5,actions:11,apis:11});
-  });
-  test('같은 페이지 이름과 다른 워크스페이스 격리, 오래된 편집 차단',()=>{
-   const d=newGrantDraft(k),e=newGrantDraft(k);
-   assert(!chooseGrants(d,['partner/ops/keys','internal/security/reviews'],true));
-   assert(!checkGrants(k,[keys+':1:0']));chooseGrants(d,[keys],true);chooseGrants(e,[keys+':1:0'],true);state.key=other;assert.throws(()=>saveGrants(d));
-   state.key=k;saveGrants(d);assert.throws(()=>saveGrants(e));
-  });
-  test('역할별 100회 무작위 선택과 회수 후 경로 무결성',()=>{
-   let seed=57;const rnd=n=>(seed=seed*16807%2147483647)%n;
-   for(const key of Object.keys(roleResources)){
-    state.key=key;const order=grantOrder(key);
-    for(let i=0;i<100;i++){
-     const d=newGrantDraft(key,rnd(2)===0);
-     for(let j=0;j<8;j++)chooseGrants(d,[order[rnd(order.length)]],!!rnd(2));
-     const r=impactReport(d);
-     assert.equal(Math.abs(r.after.size-r.before.size),r.affected.size);
-     if(d.chosen.size)saveGrants(d);
-     assert(checkGrants(key,state.grants[key]));
-    }
-   }
-  });
+// 실행 파일과 동일한 권한 모델을 DOM 초기화 없이 검사한다.
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const {runInNewContext}=require('node:vm');
+const assert=require('node:assert/strict');
+const html=readFileSync(join(__dirname,'..','index.html'),'utf8');
+const s=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+function block(start,end){
+ const a=s.indexOf(start),b=s.indexOf(end,a);
+ assert(a>=0&&b>a,start);
+ return s.slice(a,b);
 }
-runInNewContext(model[1] + '\n(' + checkPermissions.toString() + ')();', { assert, console }, {timeout: 30000});
+const src=s.slice(0,s.indexOf('const $=id=>'))+
+ block('const explorerNames','function openExplorer')+
+ block('function resourceCount(','function resourceOps(')+
+ block('const accessLabels=','const axState=');
+function verify(){
+area='role';
+const roles=Object.keys(state.links), policies=Object.values(state.policies);
+assert.equal(roles.length,15);
+assert.equal(policies.length,29);
+assert.equal(Object.keys(workspaces).length,6);
+for(const resources of Object.values(workspaces)){
+ for(const r of resources){
+  if(r.kind==='page')assert.equal(r.actions.length,0);
+  if(r.kind==='task')assert(r.actions.length);
+  for(const {api} of r.actions){
+   assert.match(api.key,/^[A-Z]+ \//);
+   assert(Array.isArray(api.request)&&Array.isArray(api.response));
+  }
+ }
+}
+for(const k of roles){
+ const arr=effective(k).sort();
+ assert(checkGrants(k,arr));
+ assert.deepEqual(arr,[...new Set(state.links[k].flatMap(id=>state.policies[id].ids))].sort());
+
+ assert.throws(()=>newGrantDraft(k));
+ state.key=k;
+ for(const p of Object.values(state.policies)){
+  const remove=state.links[k].includes(p.key),pick=new Set([p.key]);
+  if(scopeOf(k)!==scopeOf(p.key)||!remove&&p.ids.every(x=>arr.includes(x))){
+   assert.throws(()=>commitPolicyLinks(k,pick,remove));continue;
+  }
+  const change=linkChange(k,pick,remove);
+  commitPolicyLinks(k,pick,remove);assert.deepEqual(effective(k),change.next);
+  if(remove)for(const id of change.kept)assert(effective(k).includes(id));
+  assert(rollback());assert.deepEqual(effective(k).sort(),arr);
+ }
+}
+console.log("15 roles and 435 policy combinations verified");
+for(const k of Object.keys(explorerNames)){
+ const rows=exploreData(k);
+ for(const item of rows){if(item.jump)assert(targets[item.jump]);for(const row of item.rows){assert(row.name);if(row.jump)assert(targets[row.jump])}}
+ console.log(k,rows.flatMap(x=>x.rows).length)
+}
+area='policy';state.key=state.remember.policy;
+const fresh='policy/commerce/ops/test',d=newGrantDraft(fresh,false,'주문 조회 전용');
+const scope=workspaces['commerce/ops'],task=scope.find(r=>r.name==='주문 조회'),page=scope.find(r=>r.name==='배송 관리');
+assert.equal(relatedResources(task).length,3);
+assert.equal(scope.filter(r=>r.name===task.name).length,1);
+chooseGrants(d,task.units,true);assert.deepEqual(projectedGrants(d),task.units);
+assert(checkGrants(fresh,task.units));assert(!checkGrants(fresh,['internal/ops/page/users']));
+saveGrants(d);state.key=fresh;
+assert.deepEqual(grantTotals(projectResources(fresh,state.policies[fresh].ids)),{pages:0,tasks:1,actions:2,apis:2});
+const e=newGrantDraft(fresh);chooseGrants(e,page.units,true);saveGrants(e);
+const f=newGrantDraft(fresh,true);chooseGrants(f,page.units,true);saveGrants(f);
+assert.deepEqual(state.policies[fresh].ids,task.units);
+rollback();
+const g=newGrantDraft(fresh,true);chooseGrants(g,task.units,true);saveGrants(g);
+assert.deepEqual(state.policies[fresh].ids,page.units);
+rollback();
+const h=newGrantDraft(fresh,true);chooseGrants(h,[task.units[0]],true);saveGrants(h);
+assert.deepEqual(state.policies[fresh].ids,[page.id,task.units[1]]);
+const creating=newGrantDraft("policy/internal/ops/sample",false,"샘플");
+const pageOne=workspaces['internal/ops'].find(r=>r.kind==='page');
+chooseGrants(creating,pageOne.units,true);
+saveGrants(creating);assert.deepEqual(state.policies[creating.key].ids,pageOne.units);
+console.log("Task only, page only, shared tasks, add, remove, partial, isolation, undo passed");
+
+// alex의 직접 부여, 조직 부여, 중복 경로 및 역할이 없는 워크스페이스
+const path=['alex','internal','ops',defaultRole];
+assert.equal(accessOptions(0,[]).length,34);
+assert.deepEqual(accessOptions(1,path).map(p=>p.id),['internal','commerce']);
+assert.equal(accessOptions(2,path).find(w=>w.id==='security').empty,true);
+assert.equal(accessOptions(3,['alex','internal','security']).length,0);
+const rows=accessOptions(3,path);
+assert.deepEqual(rows.map(r=>r.note),['직접 부여','직접 부여 · 백엔드팀 소속','데이터팀 소속']);
+const leaves=accessOptions(4,path);
+assert.deepEqual(grantTotals(leaves.map(x=>x.resource)),{pages:5,tasks:8,actions:19,apis:15});
+assert(leaves.every(x=>x.sources.length&&x.sources.every(p=>state.links[defaultRole].includes(p.key))));
+assert(leaves.some(x=>accessMatch(x,'get /api/internal/ops/users')));
+assert.equal(accessOptions(4,['alex','commerce','ops',defaultRole]).length,0);
+const dev=rows[1].id;
+state.data[dev]=saved(dev).filter(u=>u!=='alex');
+assert.equal(accessOptions(3,path).find(x=>x.id===dev).note,'백엔드팀 소속');
+state.data[groupKey(dev)]=[];
+assert(!accessOptions(3,path).some(x=>x.id===dev));
+const key=keyForPlatform('internal');
+state.data[key]=saved(key).filter(u=>u!=='alex');
+for(const i of [2,3,4])assert.equal(accessOptions(i,path).length,0);
+state=blankState();syncPolicies();
+const policy=leaves.find(x=>x.name==='사용자 관리').sources[0].key;
+state.key=policy;
+const draft=newGrantDraft(policy);
+const history=workspaces['internal/ops'].find(x=>x.name==='사용자 변경 이력 조회');
+chooseGrants(draft,[history.units[0]],true);
+assert(!accessOptions(4,path).some(x=>x.id===history.id));
+saveGrants(draft);
+const row=accessOptions(4,path).find(x=>x.id===history.id);
+assert.equal(row.note,'작업 1/2개');
+assert.equal(row.sources[0].key,policy);
+assert(rollback());
+assert(!accessOptions(4,path).some(x=>x.id===history.id));
+console.log('Permission paths, sources, membership, partial grants and rollback passed');
+}
+runInNewContext(src+'\n('+verify.toString()+')()', {assert,console,area:'role'},{timeout:10000});
