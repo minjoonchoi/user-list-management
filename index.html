@@ -1265,94 +1265,9 @@ dialog.person-dialog{max-width:min(606px,calc(100vw - 32px))}
 
 
 
-/* 역할 상세의 현재 권한 */
-[data-section=grants] .record-grid{grid-template-columns:minmax(162px,1fr) minmax(0,2.4fr) 16px;column-gap:18px}
-[data-section=grants] .toolbar{gap:12px}
-[data-section=grants] .global-search{max-width:360px}
-[data-section=grants] .home-list{display:block}
-[data-section=grants] .assigned-perm{min-height:72px;padding-block:14px;white-space:normal}
-.assigned-perm:active{transform:none!important}
-.perm-name,.perm-tags,.grant-search,.grant-caption,.grant-page,.grant-label,.grant-child,.grant-ver-title,.grant-ver-tasks,.grant-change-head,.grant-after,.grant-picked{display:flex;align-items:center}
-.perm-name{gap:10px;color:var(--ink);min-width:0}
-.perm-name b{font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
-.perm-icon{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;border-radius:9px;color:var(--secondary);background:var(--neutral)}
-.perm-tags,.grant-ver-tasks{flex-wrap:wrap;gap:6px}
-.perm-tags>span,.grant-ver-tasks>span{border-radius:6px;font-size:.8125rem;font-weight:500;line-height:1.5;padding:4px 9px;word-break:keep-all;color:var(--body);background:var(--neutral)}
-.perm-tags small{font-size:.875rem;color:var(--muted)}
-.perm-arrow{justify-self:end;color:var(--icon)}
-.assigned-perm:hover .perm-arrow,.assigned-perm:hover .perm-name{color:var(--action)}
-:is(.assigned-perm,.grant-label) mark{border-radius:3px;color:var(--on-match);background:var(--match)}
-#detail-grants{white-space:nowrap}
-.grant-dialog{min-height:0;--form-h:748px}
-.grant-dialog .modal-context{padding-bottom:16px}
-.grant-search{gap:9px;padding-inline:var(--pad)}
-.grant-search .field>svg,.grant-caption>svg{color:var(--muted)}
-.perm-filter{position:relative;display:flex;flex-shrink:0;max-width:34%}
-.perm-filter select{appearance:none;background:var(--surface);min-width:0;border:1px solid var(--field-line);border-radius:9px;height:44px;padding:0 32px 0 13px;font-size:.875rem;cursor:pointer;width:100%;text-overflow:ellipsis}
-.perm-filter select:hover{border-color:var(--field-hover)}
-.perm-filter svg{position:absolute;right:11px;top:15px;color:var(--icon);pointer-events:none}
-.grant-caption{gap:7px;font-size:.8125rem;color:var(--muted);padding:11px var(--pad) 14px;line-height:1.55;word-break:keep-all}
-.grant-head{min-height:43px;gap:12px;font-size:.8125rem}
-.grant-head .check-label input{margin:0}
-.grant-head .toggle:has(input:disabled){cursor:default;opacity:.68}
-.grant-search .field:has(input:disabled),.perm-filter select:disabled{background:var(--bg);cursor:default;color:var(--muted)}
-.grant-list{scrollbar-gutter:stable;scroll-padding:4px;overscroll-behavior:contain}
-.grant-list .empty{min-height:156px;padding-top:32px}
-.grant-dialog .dbody{overflow:hidden}
-.grant-dialog .dbody>.list{min-height:72px!important}
-.grant-group{padding-bottom:6px}
-.grant-group+.grant-group{border-top:1px solid var(--light)}
-.grant-page{gap:7px;padding:0 var(--pad) 0 calc(var(--pad) - 5px);min-height:50px}
-.grant-page>.ic,.fold-placeholder{flex-shrink:0;width:26px;height:30px;margin-right:0;color:var(--icon)}
-.grant-page .ic:hover{background:var(--neutral)}
-.grant-label{gap:10px;line-height:1.45;font-size:.9375rem;min-width:0;flex:1;min-height:42px;padding:6px 0;cursor:pointer}
-.grant-label.locked{cursor:default}
-.grant-label input{margin:0;flex:none}
-.grant-label>svg{color:var(--icon)}
-.grant-label-name{word-break:keep-all;overflow-wrap:anywhere}
-.grant-page .grant-label{font-weight:600;color:var(--ink);min-height:49px}
-.grant-page .grant-label-name{margin-left:-3px}
-.grant-page .task-all{margin-left:auto;padding:6px 7px;margin-right:-7px;font-size:.8125rem;color:var(--action);font-weight:500}
-.grant-page .task-all:hover{background:var(--selected-hover)}
-.grant-total{color:var(--muted);font-size:.8125rem}
-.grant-child{padding:0 var(--pad) 0 calc(var(--pad) + 56px);position:relative}
-.grant-child:before{content:'';display:block;position:absolute;left:calc(var(--pad) + 36px);top:0;bottom:0;border-left:1px solid var(--line)}
-.grant-child:after{content:'';display:block;position:absolute;left:calc(var(--pad) + 36px);top:50%;width:12px;border-bottom:1px solid var(--line)}
-.grant-child:last-child:before{bottom:50%}
-.grant-child .grant-label{font-size:.875rem;color:var(--body)}
-.grant-child .grant-label.locked{color:var(--muted)}
-.grant-state{font-size:.75rem;font-weight:550;color:var(--action);white-space:nowrap}
-.grant-child .grant-state{margin-left:auto}
-.grant-state.saved{color:var(--muted);font-weight:400}
-.grant-page.chosen,.grant-child.chosen{background:var(--tonal)}
-.grant-group :is(.grant-page,.grant-child):has(.grant-label:not(.locked):hover,.grant-label.perm-cursor){background:var(--hover)}
-.edit-form .grant-state{color:var(--danger)}
-.grant-dialog .selection-info strong{font-variant-numeric:tabular-nums;font-size:.875rem}
-.grant-dialog .selection-info .sm{padding:0 6px}
-.grant-dialog .picks{display:flex}
-.grant-dialog .grant-picked .chip{white-space:normal;text-align:left}
-.grant-dialog .pick-title{padding-top:1px}
-.grant-dialog .dbottom{gap:10px}
-.grant-review{--pad:24px}
-.grant-review .modal-context{padding:0 0 16px;min-height:0}
-.grant-review .size-note{font-size:.8125rem}
-.grant-change-head{gap:9px;font-size:.9375rem;margin:2px 0 10px}
-.grant-change-head b,.grant-after strong{font-weight:600}
-.grant-checklist{border-radius:11px;border:1px solid var(--line)}
-.grant-ver-block{padding:14px 16px}
-.grant-ver-block+.grant-ver-block{border-top:1px solid var(--light)}
-.grant-ver-title{font-size:.9375rem;color:var(--ink);gap:8px;flex-wrap:wrap}
-.grant-ver-title svg{color:var(--icon)}
-.grant-ver-title strong{font-weight:600}
-.grant-ver-title span{font-size:.8125rem;color:var(--muted);margin-left:auto}
-.grant-ver-tasks{margin:9px 0 0 26px}
-.grant-after{justify-content:space-between;gap:10px;font-size:.875rem;padding-block:16px 2px}
-.grant-review .danger-confirm{background:var(--danger)}
-.grant-review .danger-confirm:hover:enabled{background:var(--danger-hover)}
 @media(max-width:1260px){
  :root{--panelW:249px;--between:24px}
  .wrap{width:calc(100% - 48px)}
- [data-section=grants] .record-grid{grid-template-columns:minmax(150px,1fr) minmax(0,2.4fr) 14px;column-gap:12px}
 }
 @media(max-width:1160px){
  :root{--rail:72px;--panelW:238px;--between:20px}
@@ -1402,7 +1317,6 @@ dialog.person-dialog{max-width:min(606px,calc(100vw - 32px))}
  .global-search kbd{display:none}
  [data-section=directory].show-teams .record-grid{grid-template-columns:1fr 1.45fr 1fr 12px;gap:8px}
  [data-section=directory]:not(.show-teams) .record-grid{grid-template-columns:minmax(105px,1fr) minmax(120px,1.5fr) 14px;gap:6px}
- [data-section=grants] .global-search{min-width:155px}
  .toolbar .record-actions{margin-left:auto}
  .people-view .objectTitle h1{font-size:1.5rem}
 }
@@ -1415,14 +1329,6 @@ dialog.person-dialog{max-width:min(606px,calc(100vw - 32px))}
  .detailPane .record-block .toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  .detailPane .record-block .global-search{flex:1 0 100%;max-width:none;min-width:0}
  .detailPane .record-actions .btn{font-size:.8125rem;padding-inline:10px}
- [data-section=grants] .record-grid{grid-template-columns:1fr 18px;gap:8px}
- [data-section=grants] #columns{display:none}
- [data-section=grants] .home-list{border-top:1px solid var(--light)}
- [data-section=grants] .perm-tags{grid-column:1/-1;gap:5px}
- [data-section=grants] .perm-name{gap:8px}
- [data-section=grants] .perm-icon{width:27px;height:27px}
- [data-section=grants] .perm-arrow{grid-column:2;grid-row:1}
- [data-section=grants] .perm-tags span{font-size:.75rem}
  [data-section=directory].show-teams .record-grid{grid-template-columns:minmax(0,1fr) 32% 12px;gap:4px}
  [data-section=directory]:not(.show-teams) .record-grid{grid-template-columns:minmax(0,1fr) 14px}
  [data-section=directory].show-teams .person-row .person{grid-column:1;grid-row:1}
@@ -1437,32 +1343,6 @@ dialog.person-dialog{max-width:min(606px,calc(100vw - 32px))}
  .people-view .objectTitle h1{font-size:1.25rem}
  .people-view .descendants{font-size:.8125rem}
  .people-view .account-fields,.account-fields{grid-template-columns:1fr}
- .grant-dialog.form-dialog{--pad:16px;height:94dvh;max-height:94dvh;max-width:calc(100vw - 12px)}
- .grant-dialog .grant-head{font-size:.75rem;min-height:41px}
- .grant-dialog .grant-caption{padding-block:9px 12px;align-items:flex-start;font-size:.75rem}
- .grant-dialog .grant-caption svg{margin-top:2px}
- .grant-dialog .size-note,.grant-review .size-note{display:none}
- .grant-dialog .grant-search .field{font-size:.875rem;padding-inline:8px;gap:6px}
- .grant-search .perm-filter select{font-size:.8125rem;padding-left:9px;padding-right:24px}
- .grant-search .perm-filter svg{right:7px}
- .grant-dialog .grant-label{font-size:.875rem;gap:7px}
- .grant-page{gap:3px}
- .grant-page .task-all{font-size:.75rem}
- .grant-child{padding-left:58px}
- .grant-child:before,.grant-child:after{left:42px}
- .grant-child:after{width:9px}
- .grant-page .grant-label>svg{display:none}
- .grant-page .grant-label-name{margin-left:0}
- .grant-dialog .dbottom{flex-wrap:wrap;gap:8px;padding:10px 16px}
- .grant-dialog .dbottom .selection-info{flex:1 0 100%;justify-content:space-between;min-height:26px}
- .grant-dialog .selection-info strong{font-size:.8125rem}
- .grant-dialog .dbottom .btn{min-height:38px}
- .grant-dialog .grant-picked{display:none}
- .grant-review .grant-ver-block{padding:12px}
- .grant-review .grant-ver-title span{font-size:.75rem}
- .grant-review .grant-ver-tasks{margin-left:0}
- .grant-review .dtop h2{font-size:1.2rem}
- .grant-review .dbottom{padding:12px 16px}
 }
 @media(max-width:485px){
  .detailTabs button .count{display:none}
@@ -1470,17 +1350,10 @@ dialog.person-dialog{max-width:min(606px,calc(100vw - 32px))}
  .detailTabs button{font-size:.8125rem}
  .top .bar-context{gap:4px}
  .top .bar-context strong{white-space:nowrap}
- .grant-search .field kbd{display:none}
  [data-section=line] .toolbar .record-actions{gap:6px;justify-content:flex-end;flex-wrap:wrap}
  [data-section=line] .toolbar .record-actions button{font-size:.75rem;padding-inline:8px}
 }
-@media(max-height:580px){
- .grant-dialog .grant-caption,.grant-dialog .grant-picked{display:none}
- .grant-dialog .modal-context{padding-bottom:8px}
- .grant-dialog .dbody{overflow-y:auto}
- .grant-dialog .dtop{padding-block:12px 6px}
- .grant-dialog .dbottom{padding-block:8px}
-}
+
 
 
 
@@ -1642,19 +1515,181 @@ input:focus-visible:not([type=checkbox]){outline:none}
 #toast button:focus-visible{outline:2px solid var(--on-primary-focus)}
 
 ::selection{background:var(--match);color:var(--ink)}
-.grant-dialog .grant-group .chosen:has(.grant-label:not(.locked):hover,.grant-label.perm-cursor){background:var(--selected-hover)}
-.grant-label.perm-cursor{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
-.grant-label input:checked:disabled{opacity:1;background-color:var(--control-line);border-color:var(--control-line)}
 .quick-ref .line-option:disabled .option-meta,.quick-ref .line-option:disabled .option-sign,.line-option:disabled .option-meta,.line-option:disabled .option-sign{color:var(--muted)}
 .quick-ref .line-option[aria-selected=true]:enabled .option-meta{color:var(--action)}
 .choice:disabled .person,.line-option:disabled .who{opacity:1;color:var(--muted)}
 .choice:disabled .who strong,.line-option:disabled .who strong{color:var(--muted)}
-.grant-head .toggle:has(input:disabled){opacity:1;color:var(--faint)}
-.grant-head .toggle:has(input:disabled) .track{background:var(--field-line)}
 :focus-visible{outline-color:var(--accent)}
 @media(forced-colors:active){
  .cb.checked,input[type=checkbox]:checked,input[type=checkbox]:indeterminate,.toggle input:checked+.track{forced-color-adjust:none;background-color:Highlight;border-color:Highlight}
  .btn.primary,.detailTabs [aria-selected=true],.cat-entry.current,#entities button[aria-current=page]{outline:1px solid Highlight;outline-offset:-1px}
+}
+/* 역할에 부여된 페이지와 API 호출 경로 */
+#detail-grants{white-space:nowrap}
+[data-section=grants] .toolbar{gap:12px}
+[data-section=grants] .global-search{max-width:420px}
+[data-section=grants] #rosterList{display:block;container-type:inline-size}
+[data-section=grants] #columns{display:flex;justify-content:stretch;align-items:center;gap:0;padding:6px var(--pad)}
+.route-caption,.route-help,.saved-page summary,.saved-op,.api-card summary,.schema-line,.route-tools,.task-top,.task-top button,.task-line,.route-foot,.review-head,.review-task,.review-op>div,.nav-label,#routeBulk:not(:empty){display:flex;align-items:center;gap:10px}
+.route-caption{justify-content:space-between;width:100%;font-size:.8125rem;line-height:1.6;gap:6px;flex-wrap:wrap}
+.route-caption button{font-size:inherit;color:var(--ink);min-height:30px;padding:0 6px}
+.route-caption button:hover{background:var(--tonal)}
+.route-help{gap:6px;line-height:1.55;word-break:keep-all}
+.saved-page{border-bottom:1px solid var(--light)}
+.saved-page:last-child{border:none}
+.saved-page summary,.api-card summary{cursor:pointer;list-style:none;min-width:0;font-size:.9375rem;line-height:1.5;text-align:left;outline-offset:-2px}
+.saved-page summary:focus-visible,.api-card summary:focus-visible,.key-cursor{outline:2px solid var(--accent);outline-offset:-2px}
+.saved-page summary::-webkit-details-marker,.api-card summary::-webkit-details-marker{display:none}
+.saved-page>summary{padding:12px var(--pad);min-height:60px;color:var(--ink)}
+.saved-page summary:hover,.task-top:hover,.action-item:hover{background:var(--hover)}
+.saved-page small,.route-dialog small,.route-review small{color:var(--muted);font-size:.8125rem;font-weight:400;line-height:1.5;margin-left:auto}
+.saved-page summary small{white-space:nowrap}
+.saved-page[open]>summary .arrowhead,.saved-task[open]>summary .arrowhead{transform:rotate(90deg)}
+.saved-inside{padding:0 var(--pad) 10px calc(var(--pad) + 27px)}
+.saved-task{border-left:1px solid var(--line)}
+.saved-task>summary{padding:8px 12px;min-height:40px;font-size:.875rem;gap:8px}
+.saved-task>summary b{font-weight:550}
+.saved-op{padding:3px 4px 3px 34px;align-items:baseline;font-size:.8125rem;line-height:1.5}
+.saved-op>span{width:30%;flex-shrink:0;word-break:keep-all;overflow-wrap:anywhere}
+.saved-op .api-card{flex:1}
+.saved-inside .route-edit{font-size:.8125rem;margin-top:5px;color:var(--muted)}
+.route-none{font-size:.875rem;color:var(--muted);padding:16px;line-height:1.6}
+.api-card{min-width:0}
+.api-card summary{display:flex;gap:8px;padding:6px;border-radius:6px;min-height:32px;font-size:.8125rem;font-weight:450;color:var(--secondary)}
+.api-card summary:hover,.api-card[open]>summary{background:var(--neutral);color:var(--ink)}
+.api-card[open] summary svg{transform:rotate(180deg)}
+.api-card summary svg{margin-left:auto;flex:none}
+.api-card code,.method{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:0;overflow-wrap:anywhere;white-space:normal;line-height:1.5}
+.method{font-size:.75rem;border:1px solid var(--field-line);background:var(--panel);color:var(--ink);border-radius:5px;font-weight:650;padding:1px 5px;flex:none}
+.schema{border:1px solid var(--line);border-radius:8px;padding:5px 12px;margin:5px 0 10px;background:var(--surface)}
+.schema-line{font-size:.8125rem;padding:8px 0;align-items:baseline}
+.schema-line+.schema-line{border-top:1px solid var(--light)}
+.schema-line b{width:72px;flex:none;font-weight:550}
+.schema-line span{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.schema-line code{background:var(--neutral);border-radius:4px;padding:2px 5px;max-width:100%}
+:is(.route-dialog,.saved-page) mark{background:var(--match);color:var(--on-match);border-radius:3px}
+@container (max-width:600px){
+ .saved-op{display:block;padding:6px 0 6px 20px}
+ .saved-op .api-card{margin-left:-6px}
+ .saved-inside{padding-inline:var(--pad)}
+ .saved-page>summary{font-size:.875rem;gap:6px;min-height:50px}
+ .saved-page>summary small{font-size:.75rem}
+ .saved-page>summary svg:not(.arrowhead){display:none}
+ .schema-line{display:block}
+ .schema-line span{margin-top:6px}
+}
+/* 페이지 탐색과 작업 선택 */
+dialog.route-dialog{max-width:min(980px,calc(100vw - 36px));height:min(90dvh,784px);max-height:94dvh;--pad:24px}
+.route-dialog .dbody{padding:0;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.route-dialog .modal-context{min-height:0;padding-block:0 16px}
+.route-tools{padding:0 var(--pad) 16px;gap:20px;flex:none}
+.route-tools .toggle{font-size:.875rem}
+.route-tools .field:has(:disabled){background:var(--panel)}
+#routeBulk:not(:empty){padding:8px var(--pad);border-top:1px solid var(--light);font-size:.8125rem;justify-content:space-between;min-height:42px}
+.route-layout{display:grid;grid-template-columns:230px minmax(0,1fr);flex:1;min-height:0;border-top:1px solid var(--line)}
+#pageNav,#taskPanel{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-block:5px}
+#pageNav{background:var(--panel);border-right:1px solid var(--line);padding:12px}
+#pageNav button{width:100%;min-height:43px;gap:9px;justify-content:flex-start;padding:8px 10px;white-space:normal;font-size:.875rem;font-weight:450;line-height:1.45;text-align:left;outline-offset:-2px}
+.nav-label{padding:6px 10px 12px;font-size:.8125rem;color:var(--muted);font-weight:550}
+#pageNav button:hover{background:var(--neutral)}
+#pageNav button[aria-current=true]{background:var(--neutral-strong);font-weight:650;color:var(--ink)}
+#pageNav button b{margin-left:auto;background:var(--primary);color:white;min-width:24px;text-align:center;font-size:.75rem;border-radius:6px;padding:2px 4px}
+#pageNav .mobile-page{display:none}
+#taskPanel{padding-bottom:14px}
+.route-dialog label:not(.toggle){display:flex;gap:10px;align-items:center;cursor:pointer;line-height:1.5}
+.route-dialog input[type=checkbox]{margin:0;flex:none}
+.route-dialog input[type=checkbox]:checked:disabled{background-color:var(--control-line);border-color:var(--control-line);opacity:1}
+.route-dialog label:has(:disabled){cursor:default}
+.page-access{padding:17px var(--pad);border-bottom:1px solid var(--light)}
+.page-access label strong{font-size:1rem;font-weight:650}
+.page-access p{font-size:.8125rem;margin:5px 0 0 28px;line-height:1.5;word-break:keep-all;color:var(--muted)}
+.task-line{background:var(--panel);color:var(--secondary);font-size:.8125rem;padding:9px var(--pad);justify-content:space-between;border-bottom:1px solid var(--light);min-height:42px}
+.task-top{padding-left:var(--pad);gap:10px}
+.task-top button{flex:1;text-align:left;padding:10px var(--pad) 10px 0;min-height:51px;font-size:.9375rem;line-height:1.5;white-space:normal;min-width:0;outline-offset:-2px}
+.task-top small{white-space:nowrap}
+.task-top button b{font-weight:600}
+.task-box{border-bottom:1px solid var(--light)}
+.action-item{position:relative;padding:10px var(--pad) 8px calc(var(--pad) + 28px);font-size:.875rem}
+.action-item:before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad) + 8px);border-left:1px solid var(--line)}
+.action-item:last-child:before{bottom:calc(100% - 20px)}
+.action-item:after{content:"";position:absolute;top:20px;width:12px;left:calc(var(--pad) + 8px);border-top:1px solid var(--line)}
+.action-item label{font-weight:500}
+.action-item .api-card{margin-left:22px}
+.route-tag{font-size:.75rem;line-height:1.4;font-weight:550;white-space:nowrap}
+.route-tag.saved{font-weight:400;color:var(--muted)}
+.action-item .route-tag,.page-access .route-tag{margin-left:auto}
+.picked-route{background:var(--tonal)}
+.picked-route:hover{background:var(--selected-hover)}
+.route-foot{margin-right:auto;gap:6px;flex-wrap:wrap;font-size:.875rem}
+.route-foot strong{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.875rem;font-weight:550}
+.route-foot strong span+span{font-weight:600}
+.route-foot button{padding:4px 6px;font-size:.8125rem}
+.route-dialog .dbottom{gap:10px}
+dialog.route-review{max-width:min(720px,calc(100vw - 28px))}
+.route-review .modal-context{padding:0 0 16px;min-height:0}
+.impact-box{background:var(--panel);padding:16px 18px;border:1px solid var(--line);border-radius:10px;line-height:1.6}
+.impact-box strong{font-size:1.05rem;color:var(--ink)}
+.impact-box p,.impact-box>div,.route-note{font-size:.875rem;color:var(--secondary);word-break:keep-all;line-height:1.6}
+.impact-box>div{padding-top:6px}
+.review-page{border-bottom:1px solid var(--line);padding:16px 0}
+.review-head,.review-task{padding:5px 0}
+.review-task{font-size:.875rem;margin:8px 0 4px 16px}
+.review-op{font-size:.875rem;margin-left:18px;border-left:1px solid var(--line);padding:6px 0 6px 14px}
+.review-op>div{align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 14px}
+.review-op .api-card{margin-left:-6px}
+.review-op small.retained{background:var(--neutral);color:var(--ink);border-radius:5px;padding:3px 6px}
+.route-note{margin-top:14px}
+.route-review .danger-confirm{background:var(--danger)}
+.route-review .danger-confirm:hover:enabled{background:var(--danger-hover)}
+@media(max-width:820px){
+ .route-layout{grid-template-columns:188px minmax(0,1fr)}
+ .route-dialog .dbottom{padding:12px 16px}
+ .route-foot strong{font-size:.8125rem}
+ .route-dialog .task-top button{font-size:.875rem}
+}
+@media(max-width:700px){
+ dialog.route-dialog{--pad:14px;max-width:calc(100vw - 12px);height:96dvh;max-height:96dvh}
+ .route-dialog .dtop,.route-review .dtop{padding:14px 16px 8px}
+ .route-dialog .dtop h2,.route-review .dtop h2{font-size:1.125rem}
+ .route-dialog .modal-context,.route-review .modal-context{padding-bottom:10px}
+ .route-dialog .ctx-text,.route-review .ctx-text{font-size:.8125rem}
+ .route-dialog .size-note{display:none}
+ .route-tools{gap:8px;padding-bottom:10px}
+ .route-tools .toggle{font-size:.75rem;gap:4px;flex:none}
+ .route-tools .field{height:40px;gap:6px}
+ .route-tools .field input{font-size:.875rem}
+ .route-layout{display:flex;flex-direction:column}
+ #pageNav{padding:6px var(--pad);border:0;border-bottom:1px solid var(--line);flex:none}
+ #pageNav button,#pageNav .nav-label{display:none}
+ #pageNav .mobile-page{display:flex;align-items:center;font-size:.8125rem;gap:12px}
+ #mobilePage{flex:1;min-width:0;appearance:auto;padding:6px 10px}
+ #taskPanel{flex:1}
+ .page-access{padding-block:12px}
+ .page-access label strong{font-size:.9375rem}
+ .task-top button{gap:6px;min-height:46px}
+ .task-top small,.route-tag,.task-line,#routeBulk:not(:empty){font-size:.75rem}
+ .task-top b{word-break:keep-all;overflow-wrap:anywhere}
+ .route-dialog label:not(.toggle){gap:8px}
+ .action-item{padding-left:calc(var(--pad) + 22px)}
+ .action-item .api-card{margin-left:0}
+ .api-card summary{font-size:.75rem;gap:5px}
+ .schema-line{display:block}
+ .schema-line span{margin-top:6px}
+ .route-foot{flex:1 0 100%;justify-content:space-between;gap:4px}
+ .route-foot strong{flex:1;line-height:1.4;gap:0 10px}
+ .route-foot button{font-size:.75rem}
+ .route-dialog .dbottom,.route-review .dbottom{padding:9px 14px;gap:7px}
+ .route-dialog .dbottom .btn{min-height:40px}
+ .route-review .dbody{padding:6px 14px 14px}
+ .route-review .size-note{font-size:.75rem}
+ .route-caption,.route-help{font-size:.75rem}
+ .route-caption{gap:0 8px}
+}
+@media(max-height:570px){
+ .route-dialog .dbody{overflow:auto}
+ .route-layout{min-height:240px}
+ .route-dialog .dtop{padding-block:8px}
+ .route-dialog .dbottom{padding-block:6px}
 }
 </style>
 </head>
@@ -2019,22 +2054,119 @@ const workspacePages={
   ['evaluation','제휴 심사',['심사 내역 조회','심사 요청','심사 결과 등록']]
  ]
 };
-const roleResources=Object.fromEntries(cases.filter(r=>r.kind==='role').map(r=>{
- const pages=workspacePages[r.platform+'/'+r.space].map(([id,name,labels])=>({
-  id,name,tasks:labels.map((label,i)=>({id:id+':'+i,name:label,page:id}))
+// API 식별자는 메서드와 경로의 조합이다. 동일 작업을 여러 업무에서 참조할 수 있다.
+const apiRegistry=new Map();
+function operation(name,method,path,input,output){
+ const key=method+' '+path;
+ const fields=s=>s?s.split(' '):[];
+ const action={key,name,method,path,request:fields(input),response:fields(output)};
+ return action;
+}
+function registerApi(action){
+ const key=action.key;
+ const existing=apiRegistry.get(key);
+ if(existing&&JSON.stringify(existing)!==JSON.stringify(action))throw Error('작업 정의 불일치 '+key);
+ if(!existing)apiRegistry.set(key,action);
+ return apiRegistry.get(key);
+}
+function workspaceActions(scope){
+ const root='/api/'+scope+'/';
+ const op=(name,method,path,req='',res='')=>operation(name,method,root+path,req,res);
+ const get=(n,p,i,o)=>op(n,'GET',p,i,o);
+ const post=(n,p,i,o='requestId status')=>op(n,'POST',p,i,o);
+ const patch=(n,p,i,o='id updatedAt')=>op(n,'PATCH',p,i,o);
+ const del=(n,p,i)=>op(n,'DELETE',p,i,'removedAt');
+ const list=(p,n,fields)=>get(n+' 목록 조회',p,'keyword page size',fields+' total');
+ const read=(p,n,fields)=>get(n+' 상세 조회',p+'/{id}','id',fields);
+ const audit=get('변경 내역 검색','history','targetId from to','actor action changedAt');
+ const detail=get('변경 전후 비교','history/{eventId}','eventId','before after actor');
+ const history=[audit,detail];
+ const download=p=>[post('다운로드 요청',p+'/exports','from to format','exportId status'),get('파일 조회',p+'/exports/{exportId}','exportId','fileName downloadUrl')];
+ const pair=(p,n,fields)=>[list(p,n,'id '+fields),read(p,n,'id '+fields+' updatedAt')];
+ const manage=(p,n,fields)=>[post(n+' 등록',p,fields,'id createdAt'),patch(n+' 수정',p+'/{id}','id '+fields)];
+ const users=pair('users','사용자','nickname email');
+ const groups=pair('organizations','조직','name parentId');
+ const membership=[get('조직원 목록 조회','organizations/{orgId}/users','orgId keyword','userId nickname email'),post('조직원 추가','organizations/{orgId}/users','orgId userId','orgId userId'),del('조직원 제외','organizations/{orgId}/users/{userId}','orgId userId')];
+ const order=pair('orders','주문','orderNo amount status');
+ const customer=pair('customers','고객','customerId nickname');
+ const shipping=[order[1],patch('배송지 수정','orders/{id}/address','id address postalCode')];
+ const tickets=pair('tickets','상담','customerId subject status');
+ const product=pair('products','상품','name price');
+ const contracts=pair('contracts','계약','companyId name status');
+ const orgChange=[users[1],...membership.slice(1)];
+ const matrix={
+ 'internal/ops':()=>({
+  users:[users,[users[1],...manage('users','사용자','nickname email')],orgChange,history],
+  orgs:[groups,manage('organizations','조직','name parentId'),membership,history],
+  platforms:[pair('platforms','플랫폼','name code'),manage('platforms','플랫폼','name code'),[get('멤버 조회','platforms/{id}/members','id keyword','nickname email'),post('멤버 등록','platforms/{id}/members','id userId','userId joinedAt'),del('멤버 제외','platforms/{id}/members/{userId}','id userId')]],
+  roles:[pair('roles','역할','workspaceId name'),manage('roles','역할','workspaceId name'),[post('역할 권한 부여','roles/{id}/permissions','id pageId taskId actionId','permissionId'),del('역할 권한 회수','roles/{id}/permissions/{permissionId}','id permissionId')],history],
+  workspaces:[pair('workspaces','워크스페이스','name platformId'),manage('workspaces','워크스페이스','name platformId')],
+  explore:[[users[1],get('사용자별 역할 조회','users/{id}/roles','id','roleId workspaceId')],[groups[1],get('조직별 역할 조회','organizations/{id}/roles','id','roleId workspaceId')],pair('permission-paths','권한 경로','roleId pageId taskId actionId')],
+  accounts:[pair('service-accounts','서비스 어카운트','name ownerId'),manage('service-accounts','서비스 어카운트','name ownerId')],
+  keys:[pair('api-keys','API 키','accountId serviceId status'),[get('발급 대상 서비스 조회','services','keyword','serviceId name'),post('키 발급 신청','api-keys/requests','accountId serviceId reason','requestId status createdAt')],[post('키 교체 신청','api-keys/{keyId}/rotate','keyId reason'),post('키 폐기 신청','api-keys/{keyId}/revoke','keyId reason')]],
+  approvals:[pair('approvals','결재','requester status'),manage('templates','결재 템플릿','name steps'),[list('templates','결재 템플릿','id name'),post('결재 상신','approvals','templateId reason')]],
+  history:[history,download('history')]
+ }),
+ 'internal/security':()=>({
+  reviews:[pair('reviews','검토 대상','userId roleId'),[post('승인','reviews/{id}/approve','id comment'),post('반려','reviews/{id}/reject','id comment')],download('reviews')],
+  policies:[pair('policies','정책','name rule'),manage('policies','정책','name rule'),history],
+  audits:[pair('audits','접근 이력','actor path result'),download('audits')],
+  exceptions:[pair('exceptions','예외 권한','userId expiresAt'),[post('예외 승인','exceptions/{id}/approve','id expiresAt'),del('예외 회수','exceptions/{id}','id')],history],
+  alerts:[pair('alerts','알림','subject severity'),manage('alert-rules','알림 규칙','name severity')]
+ }),
+ 'commerce/ops':()=>({
+  orders:[order,[order[1],patch('주문 정보 수정','orders/{id}','id memo')],[order[1],post('취소 처리','orders/{id}/cancel','id reason')],shipping],
+  deliveries:[order,pair('deliveries','배송','orderId status'),manage('invoices','송장','orderId trackingNo'),shipping],
+  returns:[pair('returns','반품','orderId status'),[order[1],post('반품 신청','returns','orderId reason')],[order[1],post('환불 처리','returns/{id}/refund','id amount')]],
+  customers:[customer,[customer[1],patch('고객 정보 수정','customers/{id}','id nickname')],tickets],
+  help:[customer,order,tickets,manage('tickets','상담','customerId subject memo')],
+  goods:[product,manage('products','상품','name price'),[product[1],patch('재고 수량 수정','products/{id}/stock','id quantity')]]
+ }),
+ 'commerce/settle':()=>({
+  settle:[pair('settlements','정산','month amount'),[get('정산액 확인','settlements/{id}/amount','id','total fees'),post('확정 처리','settlements/{id}/confirm','id')],download('settlements')],
+  payout:[pair('payouts','지급','amount status'),[post('지급 보류','payouts/{id}/hold','id reason'),post('보류 해제','payouts/{id}/release','id')]],
+  invoice:[pair('invoices','세금계산서','companyId amount'),[list('companies','사업자','id name'),post('발행 신청','invoices','companyId amount')],download('invoices')],
+  reports:[pair('sales','매출','month total'),download('sales')]
+ }),
+ 'partner/ops':()=>({
+  members:[pair('members','멤버','nickname email'),manage('members','멤버','nickname email'),[list('groups','소속','id name'),patch('멤버 소속 수정','members/{id}/group','id groupId')]],
+  products:[product,manage('products','상품','name price')],
+  connections:[pair('connections','연동 상태','serviceId status'),manage('connections','연동 설정','serviceId enabled')],
+  keys:[pair('keys','연동 키','serviceId status'),[post('연동 키 발급','keys','serviceId'),post('연동 키 교체','keys/{id}/rotate','id')]],
+  logs:[pair('logs','연동 이력','serviceId result'),download('logs')]
+ }),
+ 'partner/partner':()=>({
+  companies:[pair('companies','제휴사','name ownerId'),manage('companies','제휴사','name'),[list('contacts','담당자','id nickname'),patch('제휴사 담당자 수정','companies/{id}/owner','id ownerId')]],
+  contracts:[contracts,manage('contracts','계약','companyId name'),[contracts[1],post('종료 처리','contracts/{id}/close','id reason')]],
+  files:[contracts,[contracts[1],get('계약서 파일 조회','contracts/{id}/file','id','filename downloadUrl')],[contracts[1],post('첨부 등록','contracts/{id}/attachments','id fileId')]],
+  evaluation:[pair('reviews','제휴 심사','companyId result'),[contracts[1],post('심사 신청','reviews','companyId contractId')],manage('results','심사 결과','reviewId result')]
+ })};
+ return matrix[scope]();
+}
+// 작업의 정체성과 실제 부여 경로를 분리한다. 페이지와 업무가 다른 경로의 체크는 서로 독립적이다.
+const catalogs={};
+for(const [scope,definitions] of Object.entries(workspacePages)){
+ const specs=workspaceActions(scope);
+ catalogs[scope]=definitions.map(([id,name,labels])=>({
+  id:scope+'/'+id,code:id,name,scope,tasks:labels.map((label,i)=>{
+   const tid=scope+'/'+id+':'+i;
+   const actions=specs[id][i].map((api,j)=>({id:tid+':'+j,page:scope+'/'+id,task:tid,api:registerApi(api)}));
+   return {id:tid,name:label,actions};
+  })
  }));
- return [r.key,pages];
-}));
+}
+const roleResources=Object.fromEntries(cases.filter(r=>r.kind==='role').map(r=>[r.key,catalogs[r.platform+'/'+r.space]]));
 const grantRoleKey=(t=current())=>roleKey(t.key);
-const grantCatalog=(key=grantRoleKey())=>roleResources[key]||[];
+const grantCatalog=key=>roleResources[key]||[];
+const pageOps=p=>p.tasks.flatMap(t=>t.actions);
+const grantOrder=key=>grantCatalog(key).flatMap(p=>[p.id,...pageOps(p).map(a=>a.id)]);
 const grantPageId=id=>id.split(':')[0];
-const grantIsTask=id=>id.includes(':');
-const grantOrder=key=>grantCatalog(key).flatMap(p=>[p.id,...p.tasks.map(t=>t.id)]);
+const isOp=id=>id.includes(':');
 const grantSorted=(key,values)=>grantOrder(key).filter(id=>values.has(id));
 function checkGrants(key,ids){
  if(!roleResources[key]||!Array.isArray(ids))return false;
- const set=new Set(ids),allowed=new Set(grantOrder(key));
- return set.size===ids.length&&ids.every(id=>allowed.has(id)&&set.has(grantPageId(id)));
+ const s=new Set(ids),valid=new Set(grantOrder(key));
+ return s.size===ids.length&&ids.every(id=>valid.has(id)&&s.has(grantPageId(id)));
 }
 function seedGrants(){
  // 값은 각 페이지에서 예시로 부여한 업무 수다. 0이면 페이지 접근만 허용한다.
@@ -2058,93 +2190,105 @@ function seedGrants(){
  const grants={};
  for(const key of Object.keys(roleResources)){
   const plan=plans[key.slice(5)]||{};
-  grants[key]=grantCatalog(key).flatMap(p=>Object.hasOwn(plan,p.id)?[p.id,...p.tasks.slice(0,plan[p.id]).map(t=>t.id)]:[]);
+  grants[key]=grantCatalog(key).flatMap(p=>Object.hasOwn(plan,p.code)?[p.id,...p.tasks.slice(0,plan[p.code]).flatMap(t=>t.actions.map(a=>a.id))]:[]);
   if(!checkGrants(key,grants[key]))throw Error('페이지와 업무 구성을 확인해 주세요.');
  }
  return grants;
 }
-function grantTotals(ids){
- const tasks=Array.from(ids).filter(grantIsTask).length;
- return {pages:Array.from(ids).length-tasks,tasks};
+function projectTree(key,ids,query=''){
+ const all=ids==null,set=all?null:new Set(ids),q=normalize(query).match(/[가-힣]+(?:\s+[가-힣]+)*|\S+/g)||[];
+ const hits=(...parts)=>q.every(word=>parts.some(v=>v.toLowerCase().includes(word)));
+ return grantCatalog(key).filter(p=>all||set.has(p.id)).map(p=>{
+  const tasks=p.tasks.map(t=>{
+   const actions=t.actions.filter(a=>(all||set.has(a.id))&&hits(p.name,t.name,a.api.name,a.api.key,...a.api.request,...a.api.response));
+   return {...t,actions,total:t.actions.length};
+  }).filter(t=>t.actions.length);
+  return {...p,tasks};
+ }).filter(p=>hits(p.name)||p.tasks.length);
 }
-function grantSummary(ids){
- const n=grantTotals(ids);
- return '페이지 '+n.pages+'개 · 업무 '+n.tasks+'개';
+function grantTotals(tree){
+ const tasks=tree.flatMap(p=>p.tasks),ops=tasks.flatMap(t=>t.actions);
+ return {pages:tree.length,tasks:tasks.length,actions:ops.length,apis:new Set(ops.map(a=>a.api.key)).size};
 }
-function newGrantDraft(key,remove=false,filter=''){
- const base=state.grants[key];
- if(!checkGrants(key,base))throw Error('선택한 역할의 권한을 확인해 주세요.');
- return {key,remove,base:new Set(base),chosen:new Set(),filter,q:'',only:false,closed:new Set(),past:[],top:0,cursor:-1};
+function totalsText(n){return '페이지 '+n.pages+' · 업무 '+n.tasks+' · 작업 경로 '+n.actions+' · API '+n.apis}
+function grantSummary(ids,key=grantRoleKey()){return totalsText(grantTotals(projectTree(key,ids)))}
+function newGrantDraft(key,remove=false,page=''){
+ if(!checkGrants(key,state.grants[key]))throw Error('권한 구성을 확인해 주세요.');
+ return {key,remove,base:new Set(state.grants[key]),chosen:new Set(),page,only:false,q:'',past:[],top:0,cursor:-1,fold:new Map(),fields:new Map()};
 }
 function changedGrants(d){
- const out=new Set(d.chosen);
- for(const id of d.chosen){
-  const page=grantPageId(id);
-  if(!d.remove&&grantIsTask(id)&&!d.base.has(page))out.add(page);
-  if(d.remove&&!grantIsTask(id))for(const token of d.base)if(grantIsTask(token)&&grantPageId(token)===page)out.add(token);
+ const diff=new Set(d.chosen);
+ for(const p of grantCatalog(d.key)){
+  if(d.remove&&diff.has(p.id))for(const a of pageOps(p)){if(d.base.has(a.id))diff.add(a.id)}
+  if(!d.remove&&!d.base.has(p.id)&&pageOps(p).some(a=>diff.has(a.id)))diff.add(p.id);
  }
- return out;
+ return diff;
 }
 function projectedGrants(d){
- const next=new Set(d.base);
- for(const id of changedGrants(d))if(d.remove)next.delete(id);else next.add(id);
- return grantSorted(d.key,next);
+ const after=new Set(d.base);
+ for(const id of changedGrants(d))d.remove?after.delete(id):after.add(id);
+ return grantSorted(d.key,after);
 }
 function chooseGrants(d,ids,checked){
- const options=new Set(grantOrder(d.key)),next=new Set(d.chosen);
+ const allowed=new Set(grantOrder(d.key)),next=new Set(d.chosen);
  for(const id of ids){
-  if(!options.has(id)||d.base.has(id)!==d.remove)continue;
-  if(checked)next.add(id);
-  else{
+  if(!allowed.has(id)||d.base.has(id)!==d.remove)continue;
+  if(checked){
+   if(!d.remove||!isOp(id)||!next.has(grantPageId(id)))next.add(id);
+  }else{
    next.delete(id);
-   if(!d.remove&&!grantIsTask(id))for(const child of next)if(grantPageId(child)===id)next.delete(child);
-   if(d.remove&&grantIsTask(id))next.delete(grantPageId(id));
+   if(!d.remove&&!isOp(id))for(const k of next)if(grantPageId(k)===id)next.delete(k);
   }
  }
  if(next.size===d.chosen.size&&[...next].every(id=>d.chosen.has(id)))return false;
- d.past.push(d.chosen);if(d.past.length>80)d.past.shift();d.chosen=next;
- if(!d.chosen.size)d.only=false;
+ d.past.push(d.chosen);if(d.past.length>80)d.past.shift();
+ d.chosen=next;if(!next.size)d.only=false;
  return true;
 }
-const grantQuery=text=>text.trim().normalize('NFC').toLowerCase().replace(/\s+/g,'');
-const pageHits=(p,q)=>grantQuery(p.name).includes(q);
-const taskHits=(p,t,q)=>grantQuery(t.name).includes(q)||grantQuery(p.name+' '+t.name).includes(q);
-function grantGroups(d){
- const q=grantQuery(d.q),diff=changedGrants(d),out=[];
- for(const p of grantCatalog(d.key)){
-  if(!d.only&&d.filter&&d.filter!==p.id)continue;
-  if(d.remove&&!d.base.has(p.id))continue;
-  const selectable=t=>d.base.has(t.id)===d.remove;
-  const hit=pageHits(p,q);
-  const tasks=p.tasks.filter(t=>{
-   if(d.only)return diff.has(t.id);
-   if(d.remove&&!d.base.has(t.id))return false;
-   if(!d.remove&&!q&&!d.filter&&d.base.has(t.id))return false;
-   return hit||taskHits(p,t,q);
-  });
-  if(d.only?(!diff.has(p.id)&&!tasks.length):(!hit&&!tasks.length))continue;
-  if(!d.remove&&!d.only&&!q&&!d.filter&&!selectable(p)&&!tasks.length)continue;
-  const available=tasks.filter(selectable).map(t=>t.id);
-  const bulk=[...(selectable(p)&&(d.only?diff.has(p.id):hit)?[p.id]:[]),...available];
-  out.push({p,tasks,available,bulk,hit});
- }
- return out;
+function changedTree(d){
+ const diff=changedGrants(d);
+ return projectTree(d.key,[...diff].flatMap(id=>[grantPageId(id),id]));
 }
-function grantDiffGroups(d){
- const change=changedGrants(d);
- return grantCatalog(d.key).map(p=>({p,page:change.has(p.id),tasks:p.tasks.filter(t=>change.has(t.id))})).filter(row=>row.page||row.tasks.length);
+function grantGroups(d){
+ return d.only?changedTree(d):projectTree(d.key,d.remove?d.base:null,d.q);
+}
+function apiPaths(tree){
+ const paths=new Map();
+ for(const p of tree)for(const t of p.tasks)for(const a of t.actions){
+  const key=a.api.key;
+  if(!paths.has(key))paths.set(key,[]);
+  paths.get(key).push({page:p.name,task:t.name,id:a.id});
+ }
+ return paths;
+}
+function impactReport(d){
+ const before=apiPaths(projectTree(d.key,d.base)),after=apiPaths(projectTree(d.key,projectedGrants(d)));
+ const diff=changedGrants(d),changed=changedTree(d),apis=apiPaths(changed);
+ const remaining=new Map(),affected=new Set();
+ for(const key of apis.keys()){
+  const routes=d.remove?after.get(key):before.get(key);
+  if(routes)remaining.set(key,routes);
+  else affected.add(key);
+ }
+ return {before,after,diff,changed,remaining,affected};
 }
 function saveGrants(d){
- const currentSet=state.grants[d.key];
- if(grantRoleKey()!==d.key||!currentSet||currentSet.length!==d.base.size||currentSet.some(id=>!d.base.has(id)))throw Error('역할 권한이 변경되었습니다. 다시 확인해 주세요.');
- const diff=changedGrants(d),after=projectedGrants(d);
- if(!diff.size||!checkGrants(d.key,after))throw Error('선택한 권한을 확인해 주세요.');
- const t=targets[d.key],action=d.remove?'회수':'부여';
- const text=grantDiffGroups(d).map(({p,page,tasks})=>p.name+' · '+[...(page?['페이지 접근']:[]),...tasks.map(t=>t.name)].join(', ')).join('\n');
- const entry={directory:true,grant:true,key:d.key,title:'권한 '+action+' · '+fullTitle(t),text,time:Date.now()};
- state.rollback={grant:true,key:d.key,prior:[...currentSet]};
- state.grants[d.key]=after;state.logs.unshift(entry);state.logs.length=Math.min(state.logs.length,40);persist();
- return {action,count:diff.size};
+ const prev=state.grants[d.key],next=projectedGrants(d);
+ if(grantRoleKey()!==d.key||!prev||prev.length!==d.base.size||prev.some(k=>!d.base.has(k)))throw Error('역할 권한이 변경되었습니다. 다시 확인해 주세요.');
+ if(!d.chosen.size||!checkGrants(d.key,next)||[...d.chosen].some(id=>!grantOrder(d.key).includes(id)||d.base.has(id)!==d.remove))throw Error('선택한 권한을 확인해 주세요.');
+ const r=impactReport(d),action=d.remove?'회수':'부여';
+ const lines=[];
+ for(const p of r.changed){
+  if(r.diff.has(p.id))lines.push(p.name+' · 페이지 접근');
+  for(const t of p.tasks)for(const a of t.actions)lines.push([p.name,t.name,a.api.name,a.api.key].join(' › '));
+ }
+ lines.push('호출 가능 API '+r.before.size+' → '+r.after.size+'개');
+ for(const [key,paths] of r.remaining)lines.push(key+' 유지 · '+paths.map(x=>x.page+' › '+x.task).join(', '));
+ state.rollback={grant:true,key:d.key,prior:[...prev]};
+ state.grants[d.key]=next;
+ state.logs.unshift({directory:true,grant:true,key:d.key,title:'권한 '+action+' · '+fullTitle(targets[d.key]),text:lines.join('\n'),time:Date.now()});
+ state.logs.length=Math.min(state.logs.length,40);persist();
+ return {action,count:r.diff.size};
 }
 function undoGrantChange(){
  const rb=state.rollback;if(!rb?.grant)return false;
@@ -2658,7 +2802,7 @@ function overview(){
  $('detailTabs').innerHTML=keys.map(a=>{
   const sel=tabName===a;
   const txt=a==='info'?'기본 정보':a==='grants'?grantsTitle:kinds[a].title;
-  const amount=a==='info'?'':a==='grants'?activeGrants().length:a==='line'?stepsOf(saved(state.remember[a])).length+'단계':saved(state.remember[a]).length;
+  const amount=a==='info'?'':a==='grants'?grantTotals(projectTree(grantRoleKey(),activeGrants())).apis+' API':a==='line'?stepsOf(saved(state.remember[a])).length+'단계':saved(state.remember[a]).length;
   return `<button role="tab" id="detail-${a}" data-tab="${a}" aria-controls="detailBody" aria-selected="${sel}" tabindex="${sel?0:-1}">${txt}${a==='info'?'':`<span class="count">${amount}</span>`}</button>`;
  }).join('')+'<span class="tabLine" id="tabLine"></span>';
  $('detailBody').setAttribute('aria-labelledby','detail-'+tabName);
@@ -3100,7 +3244,7 @@ function escapeDialog(){
  if(dialogView==='grantReview'||dialogView==='grantDiscard'){openGrantForm();return}
  if(dialogView==='grantForm'){
   if(!grantDraft.chosen.size){dismiss();return}
-  grantDraft.top=$('grantList').scrollTop;
+  grantDraft.top=$('taskPanel').scrollTop;
   openDialog('grantDiscard','편집 종료','<p>적용하지 않은 권한 변경이 있습니다. 닫으면 선택이 사라집니다.</p>',cancelBtn('계속 편집')+'<button class="btn remove" id="abandonGrants">저장하지 않고 닫기</button>','dialogClose');
   $('abandonGrants').onclick=()=>dismiss();return;
  }
@@ -4332,183 +4476,219 @@ function reviewPerson(){
 
 
 
-// 역할 상세는 저장된 권한만 표시한다. 추가와 회수는 각각의 모달에서 수행한다.
+// 저장된 경로를 탐색하고 변경은 모달에서만 수행한다.
 let grantDraft=null;
-const grantsTitle='페이지·업무 권한';
+const grantsTitle='페이지·업무·작업';
 const activeGrants=(key=grantRoleKey())=>state.grants[key];
-const grantFocusId=token=>'perm-'+token.replace(':','-');
-const grantHighlight=(s,q)=>{
- const i=q?s.toLowerCase().indexOf(q.toLowerCase()):-1;
- return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length));
-};
+const pathSearch='페이지, 업무, 작업, API 검색';
+const pathId=id=>id.replace(/[:/]/g,'-');
+function paintHit(value,q){
+ const terms=normalize(q).split(/\s+/).filter(Boolean);
+ const lower=value.toLowerCase();
+ let out='',i=0;
+ while(i<value.length){
+  const word=terms.find(w=>lower.startsWith(w,i));
+  if(word){out+='<mark>'+esc(value.slice(i,i+word.length))+'</mark>';i+=word.length}
+  else out+=esc(value[i++]);
+ }
+ return out;
+}
+const fieldHit=(api,q)=>normalize(q).split(/\s+/).some(w=>w&&!api.key.toLowerCase().includes(w)&&[...api.request,...api.response].some(f=>f.toLowerCase().includes(w)));
+function apiCard(a,q='',open=false){
+ const x=a.api,h=s=>paintHit(s,q);
+ const row=(title,fields)=>`<div class="schema-line"><b>${title}</b><span>${fields.map(f=>`<code>${h(f)}</code>`).join('')||'없음'}</span></div>`;
+ const param=x.request.filter(k=>x.path.includes('{'+k+'}')),rest=x.request.filter(k=>!param.includes(k));
+ return `<details class="api-card" data-api="${a.id}" ${open?'open':''}>
+  <summary aria-label="${esc(x.name+' · '+x.key+' 요청 및 응답 필드')}"><span class="method">${h(x.method)}</span><code>${h(x.path)}</code>${icon('down',15)}</summary>
+  <div class="schema">${param.length?row('요청 · 경로',param):''}${rest.length?row('요청 · '+(x.method==='GET'?'쿼리':'본문'),rest):''}${!x.request.length?row('요청',[]):''}${row('응답',x.response)}</div>
+ </details>`;
+}
 function showGrants(){
  $('records').dataset.section='grants';
- $('globalSearch').placeholder='페이지 또는 업무 검색';
- $('globalSearch').setAttribute('aria-label','부여된 페이지 또는 업무 검색');
+ $('globalSearch').placeholder=pathSearch;
+ $('globalSearch').setAttribute('aria-label','부여된 '+pathSearch);
  $('ownerActions').innerHTML=`<button class="btn" id="editGrants" ${activeGrants().length?'':'disabled'}>${icon('edit',16)}권한 수정</button>
- <button class="btn primary" id="addGrants" ${activeGrants().length===grantOrder(grantRoleKey()).length?'disabled title="모든 권한이 부여되었습니다"':''}>${icon('plus',18)}권한 부여</button>`;
+ <button class="btn primary" id="addGrants" ${activeGrants().length===grantOrder(grantRoleKey()).length?'disabled':''}>${icon('plus',18)}권한 부여</button>`;
  $('editGrants').onclick=()=>beginGrant(true);
  $('addGrants').onclick=()=>beginGrant(false);
  grantRows();
 }
-function grantRows(){
- const key=grantRoleKey(),grants=new Set(activeGrants()),search=$('globalSearch').value.trim(),q=grantQuery(search);
- const rows=grantCatalog(key).filter(p=>grants.has(p.id)).map(p=>{
-  const tasks=p.tasks.filter(t=>grants.has(t.id)&&(pageHits(p,q)||taskHits(p,t,q)));
-  return {p,tasks};
- }).filter(({p,tasks})=>pageHits(p,q)||tasks.length);
- const total=rows.length,taskCount=rows.reduce((n,g)=>n+g.tasks.length,0),pages=Math.max(1,Math.ceil(total/pageSize));
- pageNo=Math.max(1,Math.min(pageNo,pages));
- $('columns').innerHTML='<span>페이지</span><span>부여된 업무</span>';
- $('rosterList').innerHTML=rows.slice((pageNo-1)*pageSize,pageNo*pageSize).map(({p,tasks})=>`
-  <button class="home-row record-grid assigned-perm" id="assigned-${p.id}" data-grant-edit="${p.id}" aria-haspopup="dialog" aria-label="${esc(p.name)} 권한 수정, ${tasks.length?esc(tasks.map(t=>t.name).join(', ')):'페이지 접근만'}">
-    <span class="perm-name"><span class="perm-icon">${icon('webpage',18)}</span><b>${grantHighlight(p.name,search)}</b></span>
-    <span class="perm-tags">${tasks.length?tasks.map(t=>`<span>${grantHighlight(t.name,search)}</span>`).join(''):'<small>페이지 접근만</small>'}</span>
-    ${icon('right',16,'perm-arrow')}
-  </button>`).join('')||empty(q?'search':'webpage',q?'일치하는 권한이 없습니다.':'아직 부여된 권한이 없습니다.','',q?'<button class="link" data-clear-list>검색어 지우기</button>':'');
- $('rosterList').setAttribute('aria-label',pageObj().name+'의 현재 페이지 및 업무 권한');
+function grantRows(expand=''){
+ const key=grantRoleKey(),q=$('globalSearch').value.trim(),rows=projectTree(key,activeGrants(),q),total=rows.length;
+ const pages=Math.max(1,Math.ceil(total/pageSize));pageNo=Math.min(pageNo,pages);
+ const h=s=>paintHit(s,q),stats=grantTotals(rows);
+ $('columns').innerHTML=`<div class="route-caption"><span>${q?'검색 결과':'현재 권한'} · ${totalsText(stats)}</span><button id="foldRoutes">${q?'모두 접기':'모두 펼치기'}</button></div>`;
+ const list=$('rosterList');
+ list.setAttribute('aria-label','페이지별 업무, 작업 및 호출 API');
+ list.innerHTML=rows.slice((pageNo-1)*pageSize,pageNo*pageSize).map((p,i)=>{
+  const n=pageOps(p).length;
+  const show=q||expand===p.id||(!expand&&i===0);
+  return `<details class="saved-page" ${show&&n?'open':''}>
+   <summary id="assigned-${pathId(p.id)}">${icon('right',16,'arrowhead')}${icon('webpage',18)}<b>${h(p.name)}</b><small>${n?'업무 '+p.tasks.length+' · 작업 '+n:'페이지 접근만'}</small></summary>
+   <div class="saved-inside">${p.tasks.map((t,j)=>`<details class="saved-task" ${q||expand===p.id||(!j&&show)?'open':''}>
+    <summary>${icon('right',14,'arrowhead')}<b>${h(t.name)}</b><small>${t.actions.length}${q?'개 일치':' / '+t.total+' 작업'}</small></summary>
+    ${t.actions.map(a=>`<div class="saved-op"><span>${h(a.api.name)}</span>${apiCard(a,q,fieldHit(a.api,q))}</div>`).join('')}
+   </details>`).join('')||'<p class="route-none">허용된 작업과 API가 없습니다.</p>'}
+   <button class="quiet sm route-edit" data-grant-edit="${p.id}">${icon('edit',14)}${esc(p.name)} 권한 수정</button></div>
+  </details>`;
+ }).join('')||empty(q?'search':'webpage',q?'일치하는 권한이 없습니다.':'부여한 권한이 없습니다.','',q?'<button class="link" data-clear-list>검색어 지우기</button>':'');
+ const toggle=$('foldRoutes');
+ toggle.disabled=!total;
+ toggle.onclick=()=>{
+  const open=toggle.textContent==='모두 펼치기';
+  list.querySelectorAll('.saved-page,.saved-task').forEach(el=>el.open=open);
+  toggle.textContent=open?'모두 접기':'모두 펼치기';
+ };
  const links=pages<=1?'':`<span class="pages">${Array.from({length:pages},(_,i)=>`<button data-num="${i+1}" aria-label="${i+1}페이지" ${pageNo===i+1?'aria-current="page"':''}>${i+1}</button>`).join('')}</span>`;
- $('recordFoot').innerHTML=`<span class="record-count">${q?'검색 결과 ':'전체 '}페이지 <b>${total}</b>개 · 업무 <b>${taskCount}</b>개</span>${links}`;
- $('globalX').hidden=!$('globalSearch').value;$('globalKey').hidden=!!$('globalSearch').value;
+ $('recordFoot').innerHTML=`<span class="route-help">${icon('info',15)} API 경로를 펼치면 요청·응답 필드를 볼 수 있습니다.</span>${links}`;
+ $('globalX').hidden=!q;$('globalKey').hidden=!!q;
 }
-function beginGrant(remove,filter=''){
+function beginGrant(remove,page=''){
  if(area!=='role'||tabName!=='grants')return;
- grantDraft=newGrantDraft(grantRoleKey(),remove,filter);
- if(!filter&&remove)grantDraft.q=$('globalSearch').value;
+ const d=grantDraft=newGrantDraft(grantRoleKey(),remove,page);
+ if(!page)d.q=$('globalSearch').value;
+ if(!page&&!remove)d.page=grantCatalog(d.key).find(p=>pageOps(p).some(a=>!d.base.has(a.id)))?.id;
  openGrantForm();
 }
 function grantScope(d){
- const r=targets[d.key];
- return `<div class="modal-context"><span class="mark">${icon('shield',18)}</span>
- <span class="ctx-text">${r.path.map((s,i)=>i===2?`<strong>${esc(s)}</strong>`:`<span>${esc(s)}${icon('right',14)}</span>`).join('')}</span>
- <span class="size-note">현재 ${grantSummary(d.base)}</span></div>`;
+ return `<div class="modal-context">${icon('shield',18)}<span class="ctx-text">${targets[d.key].path.map(esc).join('  ›  ')}</span><span class="size-note">역할 보유자 ${roleUsers(targets[d.key]).length}명</span></div>`;
 }
 function openGrantForm(){
- const d=grantDraft,edit=d.remove;
- const options=grantCatalog(d.key).filter(p=>!edit||d.base.has(p.id));
- const body=grantScope(d)+`<div class="grant-search">
-  <div class="field">${icon('search',18)}<input id="grantSearch" placeholder="페이지 또는 업무 검색" aria-label="페이지 또는 업무 검색" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(d.q)}"><kbd id="grantSlash">/</kbd>${iconBtn('x','권한 검색어 지우기','id="grantClear"')}</div>
-  <span class="perm-filter"><select aria-label="페이지 필터" id="grantFilter"><option value="">전체 페이지</option>${options.map(p=>`<option value="${p.id}" ${d.filter===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>${icon('down',15)}</span>
+ const d=grantDraft;
+ const body=grantScope(d)+`<div class="route-tools">
+ <div class="field">${icon('search',18)}<input id="grantSearch" placeholder="${narrow()?'작업, API, 필드 검색':'페이지, 업무, 작업, 메서드, 경로, 필드 검색'}" aria-label="${pathSearch}" autocomplete="off" spellcheck="false" value="${esc(d.q)}">${iconBtn('x','검색어 지우기','id="grantClear"')}</div>
+ <label class="toggle"><input id="grantOnly" type="checkbox" role="switch"><span class="track"></span>변경만 보기</label>
  </div>
- <div class="grant-caption">${icon('info',15)}<span>${edit?'회수할 권한을 선택하세요. 페이지를 회수하면 그 안의 업무도 함께 회수됩니다.':'업무를 선택하면 해당 페이지 접근 권한도 함께 부여됩니다.'}</span></div>
- <div class="thead grant-head">
-   <label class="check-label"><input id="grantAll" type="checkbox"><span id="grantAllText"></span></label>
-   <label class="toggle"><input id="grantOnly" type="checkbox" role="switch"><span class="track"></span>${edit?'회수할 항목만':'선택한 항목만'}</label>
- </div>
- <div class="list grant-list" id="grantList" role="group" aria-label="${edit?'회수 가능한 권한':'권한 검색 결과'}"></div>
- <div class="picked grant-picked" hidden id="grantPicked"></div>`;
- const foot=`<div class="selection-info"><strong id="grantCount" role="status"></strong><button class="quiet sm" id="grantReset" hidden>초기화</button></div>
+ <div id="routeBulk"></div>
+ <div id="grantList" class="route-layout"><div id="pageNav" aria-label="페이지 목록"></div><div id="taskPanel" aria-label="업무와 작업"></div></div>`;
+ const foot=`<div class="route-foot"><strong id="grantCount" role="status"></strong><button class="quiet sm" id="grantUndo" aria-label="최근 선택 되돌리기">${icon('undo',15)}되돌리기</button><button class="quiet sm" id="grantReset">초기화</button></div>
  <button class="btn" id="grantCancel">취소</button><button class="btn primary" id="grantReview" disabled>변경 검토</button>`;
- openDialog('grantForm',edit?'권한 수정':'권한 부여',body,foot,narrow()?'dialogClose':'grantSearch');
- $('modal').classList.add('form-dialog','grant-dialog',edit?'edit-form':'add-form');
- $('grantSearch').oninput=e=>{d.q=e.target.value;d.only=false;d.closed.clear();drawGrantList(true)};
- $('grantFilter').onchange=e=>{d.filter=e.target.value;d.only=false;d.closed.clear();drawGrantList(true)};
- $('grantClear').onclick=()=>{d.q='';$('grantSearch').value='';drawGrantList(true);$('grantSearch').focus()};
- $('grantOnly').onchange=e=>{d.only=e.target.checked;d.closed.clear();drawGrantList(true)};
- $('grantAll').onchange=e=>updateGrants(grantGroups(d).flatMap(g=>g.bulk),e.target.checked);
- $('grantReset').onclick=()=>{chooseGrants(d,[...d.chosen],false);d.only=false;drawGrantList();$('grantSearch').focus()};
+ openDialog('grantForm',d.remove?'권한 수정 · 회수':'권한 부여',body,foot,narrow()?'dialogClose':'grantSearch');
+ $('modal').classList.add('route-dialog');
+ $('grantSearch').oninput=e=>{d.q=e.target.value;d.fold.clear();d.fields.clear();d.page='';drawGrantList(true)};
+ $('grantClear').onclick=()=>{$('grantSearch').value='';$('grantSearch').oninput({target:$('grantSearch')});$('grantSearch').focus()};
+ $('grantOnly').onchange=e=>{d.only=e.target.checked;d.fold.clear();drawGrantList(true)};
+ $('grantReset').onclick=()=>{chooseGrants(d,[...d.chosen],false);drawGrantList();$('grantSearch').focus()};
+ $('grantUndo').onclick=()=>{if(d.past.length){d.chosen=d.past.pop();if(!d.chosen.size)d.only=false;drawGrantList()}};
  $('grantCancel').onclick=()=>dismiss();
  $('grantReview').onclick=grantReview;
- $('grantList').onchange=e=>{
-  const token=e.target.dataset.token;if(token)updateGrants([token],e.target.checked,e.target.id);
- };
  $('grantList').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.foldGrant){
-   const id=b.dataset.foldGrant;
-   if(d.closed.has(id))d.closed.delete(id);else d.closed.add(id);
-   drawGrantList();$(b.id)?.focus({preventScroll:true});return;
-  }
-  if(b.dataset.taskAll){
-   const group=grantGroups(d).find(g=>g.p.id===b.dataset.taskAll);
-   if(group)updateGrants(group.available,!group.available.every(t=>changedGrants(d).has(t)),b.id);return;
-  }
-  if(b.id==='grantClean'){
-   d.q='';d.filter='';d.only=false;d.closed.clear();
-   $('grantSearch').value='';$('grantFilter').value='';drawGrantList(true);$('grantSearch').focus();
-  }
+  if(b.dataset.pickPage){d.page=b.dataset.pickPage;drawGrantList(true,b.id)}
+  if(b.dataset.fold){d.fold.set(b.dataset.fold,b.getAttribute('aria-expanded')!=='true');drawGrantList(false,b.id)}
+  if(b.id==='grantClean')$('grantClear').click();
  };
- $('grantPicked').onclick=e=>{const b=e.target.closest('[data-unpick-grant]');if(b){updateGrants([b.dataset.unpickGrant],false);$('grantSearch').focus({preventScroll:true})}};
- drawGrantList();$('grantList').scrollTop=d.top;
+ $('taskPanel').addEventListener('toggle',e=>{
+  if(!e.target.isConnected||!e.target.dataset.api)return;
+  d.fields.set(e.target.dataset.api,e.target.open);
+ },true);
+ function changed(e){
+  const el=e.target;
+  if(el.id==='mobilePage'){d.page=el.value;drawGrantList(true,el.id);return}
+  if(!el.dataset.items)return;
+  chooseGrants(d,el.dataset.items.split(','),el.checked);drawGrantList(false,el.id);
+ }
+ $('grantList').onchange=changed;$('routeBulk').onchange=changed;
+ drawGrantList();$('taskPanel').scrollTop=d.top;
 }
-function updateGrants(ids,checked,focus){
- const d=grantDraft;
- if(!chooseGrants(d,ids,checked))return;
- drawGrantList();
- if(focus)($(focus)||$('grantSearch')).focus({preventScroll:true});
-}
-function grantChoice(d,diff,node,p,main){
- const id=node.id,existing=!d.remove&&d.base.has(id),marked=diff.has(id);
- const inherited=d.remove&&!main&&d.chosen.has(p.id);
- const locked=existing||inherited;
- const automatic=marked&&!d.chosen.has(id);
- const tag=existing?'부여됨':inherited?'함께 회수':automatic?'자동 포함':marked?(d.remove?'회수 예정':'선택됨'):'';
- const title=main?p.name+' 페이지 접근':p.name+' · '+node.name;
- return `<label class="grant-label${locked?' locked':''}">
-  <input type="checkbox" id="${grantFocusId(id)}" data-token="${id}" aria-label="${esc(title)}${existing?' (부여됨)':inherited?' (함께 회수)':''}" ${marked||existing?'checked':''} ${locked?'disabled':''}>
-  ${main?icon('webpage',17):''}<span class="grant-label-name">${grantHighlight(node.name,d.only?'':d.q.trim())}</span>
-  ${tag?`<span class="grant-state ${existing?'saved':''}">${tag}</span>`:''}
- </label>`;
-}
-function drawGrantList(reset=false){
- const d=grantDraft,rows=grantGroups(d),diff=changedGrants(d),list=$('grantList'),scroll=reset?0:list.scrollTop;
- const tokens=rows.flatMap(g=>g.bulk);
- const all=$('grantAll'),n=tokens.filter(id=>diff.has(id)).length;
- all.checked=!!tokens.length&&n===tokens.length;all.indeterminate=n>0&&n<tokens.length;all.disabled=!tokens.length;
- const label=d.only?'선택 항목':(d.q.trim()||d.filter?'검색 결과':'전체');
- $('grantAllText').textContent=label+' '+tokens.length+'개 '+(d.remove?'회수':'선택');
- all.setAttribute('aria-label',label+' '+tokens.length+'개 전체 선택 및 해제');
+function drawGrantList(reset=false,focus=''){
+ const d=grantDraft,r=impactReport(d),diff=r.diff,after=new Set(projectedGrants(d)),q=d.only?'':d.q.trim();
+ const rows=grantGroups(d),nav=$('pageNav'),panel=$('taskPanel'),top=reset?0:panel.scrollTop,navTop=nav.scrollTop;
+ const p=rows.find(p=>p.id===d.page)||rows[0];d.page=p?.id||'';d.cursor=-1;
+ const selectable=a=>d.remove?!diff.has(a.page):!d.base.has(a.id);
+ const options=actions=>actions.filter(selectable).map(a=>a.id);
+ const check=(id,items,label,locked=false)=>{
+  const n=items.filter(k=>diff.has(k)).length;
+  return `<input id="${id}" type="checkbox" data-items="${items.join(',')}" aria-label="${esc(label)}" ${locked||n&&n===items.length?'checked':n?'data-mixed':''} ${locked||!items.length?'disabled':''}>`;
+ };
+ const affected=options(rows.flatMap(pageOps));
+ $('routeBulk').innerHTML=q&&rows.length>1?`<span>페이지 ${rows.length}개 일치</span> <label>${check('grantAll',affected,'전체 페이지 검색 결과의 작업 선택')}검색 결과 작업 ${affected.length}개 전체 선택</label>`:'';
+ const delta=p=>[p.id,...pageOps(p).map(a=>a.id)].filter(k=>diff.has(k)).length;
+ const countText=p=>{const n=delta(p);return n?(d.remove?'−':'+')+n:''};
+ nav.innerHTML=`<div class="nav-label">페이지 <span>${rows.length}</span></div>
+ <label class="mobile-page">페이지<select id="mobilePage">${rows.map(x=>`<option value="${x.id}" ${x===p?'selected':''}>${esc(x.name)} ${countText(x)}</option>`).join('')}</select></label>`+
+ rows.map(x=>`<button id="nav-${pathId(x.id)}" data-pick-page="${x.id}" aria-current="${x===p}">${icon('webpage',16)}<span>${paintHit(x.name,q)}</span>${delta(x)?`<b>${countText(x)}</b>`:q?`<small>${pageOps(x).length}</small>`:''}</button>`).join('');
+ nav.scrollTop=navTop;
+ const h=s=>paintHit(s,q);
+ const label=(saved,tag)=>tag?`<span class="route-tag ${saved?'saved':d.remove?'bad':''}">${tag}</span>`:'';
+ if(!p)panel.innerHTML=empty('search','일치하는 권한이 없습니다.','',q?'<button id="grantClean" class="link">검색어 지우기</button>':'');
+ else{
+  const old=!d.remove&&d.base.has(p.id),on=diff.has(p.id),cascade=d.remove&&on;
+  const all=options(pageOps(p));
+  const availableTasks=p.tasks.filter(t=>options(t.actions).length);
+  const start=availableTasks[0]||p.tasks[0];
+  const pageTag=old?'부여됨':cascade?'회수 예정':on?d.chosen.has(p.id)?'선택됨':'자동 포함':'';
+  const pageInfo=cascade?'검색 조건과 관계없이 이 페이지의 작업 '+pageOps(grantCatalog(d.key).find(t=>t.id===p.id)).filter(a=>d.base.has(a.id)).length+'개를 모두 회수합니다.':d.remove?'페이지 접근을 회수하면 이 페이지의 모든 작업도 회수됩니다.':'작업을 선택하면 페이지 접근이 자동으로 포함됩니다.';
+  panel.innerHTML=`<div class="page-access ${on?'picked-route':''}"><label>${check('perm-page',[p.id],p.name+' 페이지 접근',old)}<strong>${h(p.name)} 접근</strong>${label(old,pageTag)}</label>
+  <p>${pageInfo}</p></div>
+  <div class="task-line"><b>업무 · 작업</b>${availableTasks.length>1?`<label>${check('pageAll',all,'현재 페이지의 표시된 작업 전체 선택')}${q?'일치 작업':'작업'} ${all.length}개 전체 선택</label>`:''}</div>`+
+  (p.tasks.map(t=>{
+   const items=options(t.actions),n=t.actions.filter(a=>diff.has(a.id)).length;
+   const total=t.actions.length,open=d.fold.get(t.id)??(!!q||d.only||t===start);
+   const full=grantCatalog(d.key).find(x=>x.id===p.id).tasks.find(x=>x.id===t.id);
+   const assigned=full.actions.filter(a=>after.has(a.id)).length;
+   const saved=!d.remove&&full.actions.every(a=>d.base.has(a.id));
+   const complete=!d.remove&&t.actions.every(a=>d.base.has(a.id));
+   const taskLabel=q&&total<t.total?'일치 '+total+' / '+t.total:assigned+' / '+t.total+' 작업';
+   const title=cascade?'함께 회수':saved?'부여됨':n?(d.remove?'회수 ':'추가 ')+n:assigned&&assigned<t.total?'일부 부여':'';
+   return `<section class="task-box"><div class="task-top ${n?'picked-route':''}">
+   ${check('task-'+pathId(t.id),items,t.name+(q?' 일치 작업':' 작업')+' 전체 선택',complete||cascade)}
+   <button data-fold="${t.id}" id="fold-${pathId(t.id)}" aria-expanded="${open}"><b>${h(t.name)}</b>${label(!n,title)}<small>${taskLabel}</small>${icon(open?'down':'right',16)}</button></div>
+   ${open?t.actions.map(a=>{
+    const locked=(!d.remove&&d.base.has(a.id))||cascade,inPlan=diff.has(a.id);
+    const tag=cascade?'함께 회수':locked?'부여됨':inPlan?d.remove?'회수 예정':'선택됨':'';
+    return `<div class="action-item ${inPlan?'picked-route':''}"><label>${check('perm-'+pathId(a.id),[a.id],t.name+' · '+a.api.name,locked)}<span>${h(a.api.name)}</span>${label(locked&&!inPlan,tag)}</label>
+    ${apiCard(a,q,d.fields.get(a.id)??fieldHit(a.api,q))}</div>`;
+   }).join(''):''}</section>`;
+  }).join('')||'<p class="route-none">페이지 접근만 부여된 상태입니다.</p>');
+ }
+ panel.scrollTop=top;
+ $('modal').querySelectorAll('[data-mixed]').forEach(x=>x.indeterminate=true);
  $('grantOnly').checked=d.only;$('grantOnly').disabled=!diff.size;
- $('grantClear').hidden=!d.q;$('grantSlash').hidden=!!d.q;
- $('grantSearch').disabled=d.only;$('grantFilter').disabled=d.only;$('grantClear').disabled=d.only;
- $('grantCount').textContent=diff.size?grantSummary(diff):'0개 선택';
- $('grantReview').disabled=!diff.size;$('grantReset').hidden=!diff.size;
- const content=rows.map(({p,tasks,available})=>{
-  const closed=d.closed.has(p.id),selected=available.every(id=>diff.has(id)),locked=d.remove&&d.chosen.has(p.id);
-  const brief=tasks.length?`<button id="fold-perm-${p.id}" class="ic fold-grant" data-fold-grant="${p.id}" aria-expanded="${!closed}" aria-label="${esc(p.name)} 업무 ${closed?'펼치기':'접기'}">${icon(closed?'right':'down',16)}</button>`:'<span class="fold-placeholder"></span>';
-  const bulk=available.length>1&&!locked&&!closed&&!d.only?`<button id="tasks-${p.id}" class="task-all" data-task-all="${p.id}" aria-label="${esc(p.name)} 업무 ${available.length}개 ${selected?'선택 해제':'전체 선택'}">${selected?'업무 선택 해제':d.q.trim()?'업무 '+available.length+'개 선택':'업무 전체 선택'}</button>`:'';
-  return `<section class="grant-group" aria-label="${esc(p.name)}">
-    <div class="grant-page${diff.has(p.id)?' chosen':''}">${brief}${grantChoice(d,diff,p,p,true)}${bulk}${closed?`<span class="grant-total">업무 ${tasks.length}개</span>`:''}</div>
-    ${closed?'':tasks.map(t=>`<div class="grant-child${diff.has(t.id)?' chosen':''}">${grantChoice(d,diff,t,p,false)}</div>`).join('')}
-  </section>`;
- }).join('');
- list.innerHTML=content||empty('search','일치하는 권한이 없습니다.','','<button id="grantClean" class="link">검색 조건 지우기</button>');
- list.scrollTop=scroll;d.cursor=-1;
- const chips=grantCatalog(d.key).flatMap(p=>[p,...p.tasks].filter(t=>d.chosen.has(t.id)&&!(d.remove&&t!==p&&d.chosen.has(p.id))).map(t=>{
-  const name=t===p?p.name+' 접근':p.name+' › '+t.name;
-  return `<button class="chip ${d.remove?'negative':''}" data-unpick-grant="${t.id}" aria-label="${esc(name)} 선택 취소">${esc(name)}${icon('x',13)}</button>`;
- }));
- $('grantPicked').hidden=!chips.length;
- $('grantPicked').innerHTML=chips.length?`<span class="pick-title">${d.remove?'회수':'선택'}</span><div class="picks">${chips.join('')}</div>`:'';
+ $('grantSearch').disabled=d.only;$('grantClear').hidden=d.only||!d.q;
+ const n=grantTotals(r.changed),pageCount=[...diff].filter(id=>!isOp(id)).length;
+ $('grantCount').innerHTML=diff.size?`<span>${d.remove?'회수':'부여'} · 페이지 ${pageCount} · 작업 경로 ${n.actions}</span> <span>API ${r.before.size} → ${r.after.size}개</span>`:'업무 전체 또는 개별 작업을 선택하세요.';
+ $('grantReview').disabled=!diff.size;$('grantUndo').hidden=!d.past.length;$('grantReset').hidden=!diff.size;
+ if(reset&&p)$('nav-'+pathId(p.id)).scrollIntoView({block:'nearest'});
+ if(focus){
+  const target=$(focus);
+  (target&&!target.disabled?target:$('grantOnly').disabled?$('grantSearch'):$('grantOnly')).focus({preventScroll:true});
+ }
 }
 function grantReview(){
- const d=grantDraft;
- if(dialogView!=='grantForm'||!d||!changedGrants(d).size)return;
- d.top=$('grantList').scrollTop;
- const edit=d.remove,changes=changedGrants(d),after=projectedGrants(d),total=roleUsers(targets[d.key]).length;
- const sections=grantDiffGroups(d).map(({p,page,tasks})=>{
-  const msg=page?(edit?'페이지 접근 회수':d.chosen.has(p.id)?'페이지 접근 부여':'페이지 접근 자동 포함'):'기존 페이지 접근 유지';
-  const heading=`<div class="grant-ver-title">${icon('webpage',18)}<strong>${esc(p.name)}</strong><span>${msg}</span></div>`;
-  return `<section class="grant-ver-block">${heading}${tasks.length?`<div class="grant-ver-tasks">${tasks.map(t=>`<span>${esc(t.name)}</span>`).join('')}</div>`:''}</section>`;
+ const d=grantDraft;if(!d.chosen.size)return;
+ d.top=$('taskPanel').scrollTop;
+ const r=impactReport(d),edit=d.remove,word=edit?'회수':'부여',seen=new Set();
+ const content=r.changed.map(p=>{
+  const page=r.diff.has(p.id)?edit?'페이지 접근 회수':d.chosen.has(p.id)?'페이지 접근 부여':'페이지 접근 자동 포함':'기존 페이지 접근 유지';
+  return `<section class="review-page"><div class="review-head">${icon('webpage',17)}<strong>${esc(p.name)}</strong><small>${page}</small></div>
+   ${p.tasks.map(t=>`<div class="review-task"><b>${esc(t.name)}</b><small>${t.actions.length}개 작업 ${word}</small></div>
+   ${t.actions.map(a=>{
+    const k=a.api.key,paths=r.remaining.get(k);
+    const note=paths?'호출 유지 · '+paths.map(v=>v.page+' › '+v.task).join(', '):seen.has(k)?'같은 API':edit?'호출 종료':'새로 허용';
+    seen.add(k);
+    return `<div class="review-op"><div><span>${esc(a.api.name)}</span><small class="${paths?'retained':''}">${esc(note)}</small></div>${apiCard(a)}</div>`;
+   }).join('')}`).join('')}</section>`;
  }).join('');
- const body=grantScope(d)+`<div class="grant-change-head">${status(edit?'회수':'부여',edit?'bad':'good')}<b>${grantSummary(changes)}</b></div>
- <div class="grant-checklist">${sections}</div>
- <div class="grant-after"><span>적용 후</span><strong>${grantSummary(after)}</strong></div>
- <p class="alt">이 역할을 가진 사용자 ${total}명에게 적용됩니다.${edit?' 다른 역할로 받은 권한은 유지됩니다.':''}</p>`;
- openDialog('grantReview','변경 사항 검토',body,cancelBtn('계속 편집')+applyBtn('saveGrants',edit?'권한 회수':'권한 부여'),'saveGrants');
- $('modal').classList.add('grant-review');
+ const n=grantTotals(r.changed),pageCount=[...r.diff].filter(id=>!isOp(id)).length;
+ const body=grantScope(d)+`<div class="impact-box"><strong>호출 가능 API ${r.before.size} → ${r.after.size}개</strong>
+ <p>${edit?'호출 종료':'새로 허용'} ${r.affected.size}개 · ${edit?'다른 경로로 유지':'이미 호출 가능'} ${r.remaining.size}개</p>
+ <div>${[pageCount?'페이지 접근 '+pageCount+'개':'',n.tasks?'업무 '+n.tasks+'개 · 작업 경로 '+n.actions+'개':''].filter(Boolean).join(' · ')} ${word}</div></div>
+ ${content}<p class="route-note">이 역할의 권한을 기준으로 계산합니다. 다른 역할로 받은 권한은 유지됩니다.</p>`;
+ openDialog('grantReview','권한 '+word+' 검토',body,cancelBtn('계속 편집')+applyBtn('saveGrants','권한 '+word),'dialogClose');
+ $('modal').classList.add('route-review');
  if(edit)$('saveGrants').classList.add('danger-confirm');
  $('saveGrants').onclick=()=>{
   if(dialogView!=='grantReview'||$('saveGrants').disabled)return;
   $('saveGrants').disabled=true;
   try{
-   const result=saveGrants(d),first=grantDiffGroups(d)[0].p;
-   dismiss(false);$('globalSearch').value='';pageNo=1+Math.floor(Math.max(0,grantCatalog(d.key).filter(p=>activeGrants(d.key).includes(p.id)).findIndex(p=>p.id===first.id))/pageSize);
-   home();
-   const row=$('assigned-'+first.id);
-   if(row){row.classList.add('flashed');row.scrollIntoView({block:'nearest'})}
+   const first=r.changed[0].id,result=saveGrants(d);
+   dismiss(false);$('globalSearch').value='';pageNo=1+Math.floor(Math.max(0,projectTree(d.key,activeGrants(d.key)).findIndex(p=>p.id===first))/pageSize);
+   home();grantRows(first);
+   const row=$('assigned-'+pathId(first));
+   if(row)row.scrollIntoView({block:'nearest'});
    (row||$('addGrants')).focus({preventScroll:true});
-   toast(`${targets[d.key].name} · 권한 ${result.count}개를 ${result.action}했습니다.`,'실행 취소',undoCommit,8000);
+   toast(`${targets[d.key].name} · 권한을 ${result.action}했습니다.`,'실행 취소',undoCommit,8000);
   }catch(e){if($('saveGrants')){$('saveGrants').disabled=false;$('modal').querySelector('.dbody').insertAdjacentHTML('beforeend',`<p role="alert" class="warn">${esc(e.message)}</p>`)}else throw e}
  };
 }
@@ -4525,28 +4705,22 @@ function handleGrantKeys(e){
  }
  if(dialogView!=='grantForm')return;
  if((mod&&k.toLowerCase()==='k'||k==='/'&&e.target!==$('grantSearch'))&&!d.only){e.preventDefault();$('grantSearch').focus();$('grantSearch').select();return}
- if(mod&&k.toLowerCase()==='z'&&(!d.q||e.target!==$('grantSearch'))&&d.past.length){
-  e.preventDefault();d.chosen=d.past.pop();if(!d.chosen.size)d.only=false;drawGrantList();return;
- }
- if(e.altKey&&e.code==='KeyA'){e.preventDefault();$('grantAll').click();return}
+ if(mod&&k.toLowerCase()==='z'&&(!d.q||e.target!==$('grantSearch'))&&d.past.length){e.preventDefault();$('grantUndo').click();return}
+ if(e.altKey&&e.code==='KeyA'){e.preventDefault();($('grantAll')||$('pageAll')||$('taskPanel').querySelector('.task-top input:enabled'))?.click();return}
  if(e.target!==$('grantSearch')||!['ArrowUp','ArrowDown','Enter'].includes(k))return;
- const opts=[...$('grantList').querySelectorAll('[data-token]:enabled')];
+ const opts=[...$('taskPanel').querySelectorAll('.action-item input:enabled, .task-top input:enabled,.page-access input:enabled')];
  if(!opts.length)return;
  e.preventDefault();
  if(k==='Enter'){
   if(e.repeat)return;
-  const first=opts.find(x=>grantIsTask(x.dataset.token)&&grantQuery(x.closest('label').querySelector('.grant-label-name').textContent)===grantQuery(d.q));
-  const target=opts[d.cursor]||first||opts.find(x=>grantIsTask(x.dataset.token)&&d.q.trim()&&!grantGroups(d).find(g=>g.p.id===grantPageId(x.dataset.token))?.hit)||opts[0];
-  updateGrants([target.dataset.token],!target.checked);return;
+  const first=opts.find(x=>x.closest('.action-item')&&normalize(x.parentElement.querySelector('span').textContent)===normalize(d.q))||opts.find(x=>x.closest('.task-top')&&normalize(x.nextElementSibling.querySelector('b').textContent)===normalize(d.q))||opts.find(x=>x.closest('.action-item'));
+  (opts[d.cursor]||first||opts[0]).click();$('grantSearch').focus({preventScroll:true});return;
  }
  d.cursor=k==='ArrowDown'?(d.cursor+1)%opts.length:d.cursor<=0?opts.length-1:d.cursor-1;
- for(const el of opts)el.closest('label').classList.remove('perm-cursor');
- const active=opts[d.cursor].closest('label');active.classList.add('perm-cursor');active.scrollIntoView({block:'nearest'});
+ for(const el of opts)el.parentElement.classList.remove('key-cursor');
+ const active=opts[d.cursor].parentElement;active.classList.add('key-cursor');active.scrollIntoView({block:'nearest'});
 }
-
-
 initView();
-
 </script>
 </body>
 </html>
