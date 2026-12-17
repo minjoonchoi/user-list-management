@@ -2089,12 +2089,21 @@ body:has(#records[data-section=grants]:not([hidden])) #toast{top:max(7px,env(saf
 .rg-work{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--light);font-size:.875rem}
 .rg-work strong{padding-top:8px;font-weight:600}
 .rg-work strong small{display:inline-block;font-size:.8125rem;color:var(--muted);font-weight:400;margin:0 0 0 5px}
-.rg-task{display:grid;align-items:baseline;grid-template-columns:minmax(130px,42%) minmax(0,1fr);gap:8px;line-height:1.5}
-.rg-task label,.rg-task>span{display:flex;align-items:center;gap:9px;min-height:38px;padding:6px 0;cursor:pointer}
-.rg-task>span{cursor:default}
-.rg-task .api-card summary{min-height:36px}
-.rg-task .schema-line{display:block}
-.rg-task .schema-line span{margin-top:5px}
+.rg-task{display:flex;align-items:flex-start;line-height:1.5;font-size:.875rem}
+.rg-task label{cursor:pointer;display:grid;place-items:center;width:36px;height:38px;flex:none;margin-left:-9px}
+.task-name{flex:1;min-width:0}
+.task-name summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:7px 8px;min-height:38px;text-align:left;overflow-wrap:anywhere;border-radius:6px}
+.task-name summary::-webkit-details-marker{display:none}
+.task-name summary:hover,.task-name[open] summary{background:var(--neutral)}
+.task-name summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.task-name svg{color:var(--muted);flex:none}
+.task-name[open] svg{transform:rotate(180deg)}
+.task-endpoint{display:flex;align-items:baseline;gap:9px;padding:6px 8px 11px;color:var(--secondary)}
+.task-endpoint code{overflow-wrap:anywhere;font-size:.8125rem;letter-spacing:0}
+#auxList .task-endpoint .method{color:var(--ink);font-weight:600}
+#auxList .rg-task{grid-column:1/-1;width:100%}
+#auxList>div:has(.rg-task){padding-block:5px}
+#auxList h3.task-context{padding:10px var(--pad);color:var(--muted);background:var(--panel);font-size:.8125rem;font-weight:550;border-bottom:1px solid var(--light)}
 .rg-note{font-size:.875rem;margin:12px 0;color:var(--muted)}
 dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-height:96dvh;--gutter:24px}
 .rg-dialog .dbody{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
@@ -2136,7 +2145,7 @@ dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-h
 .rg-cell:has(input:indeterminate) input{transform:translateY(-3px)}
 .rg-cell.rg-changed{background:#ededed}
 .rg-cell.rg-changed:after{content:'';width:5px;height:5px;border-radius:50%;position:absolute;top:7px;right:9px;background:var(--body)}
-.rg-task .rg-changed{font-weight:650}
+.rg-task .rg-changed+.task-name summary{font-weight:650}
 .rg-tree{background:var(--panel);padding:0 var(--gutter) 0 48px;border-bottom:1px solid var(--line)}
 .rg-tree .rg-work:first-child{border:0}
 .rg-status{justify-content:space-between;font-size:.875rem;padding:13px var(--gutter);background:var(--panel);color:var(--muted);flex:none}
@@ -2153,7 +2162,7 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
  #records[data-section=grants]>.toolbar{grid-template-columns:1fr auto}
  #records[data-section=grants] .global-search{grid-column:1/-1;grid-row:1}
  .rg-grid{grid-template-columns:minmax(110px,30%) 1fr 42px 15px;gap:7px}
- .rg-more .rg-work,.rg-more .rg-task{display:block}
+ .rg-more .rg-work{display:block}
 }
 @container assigned (max-width:500px){
  #records[data-section=grants] #columns{display:none}
@@ -2186,8 +2195,8 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
  .rg-group{padding-block:3px}
  .rg-status{align-items:flex-start;flex-direction:column;padding-block:9px;font-size:.8125rem;gap:4px}
  .rg-tree{padding:0 var(--gutter)}
- .rg-task,.rg-work{display:block}
- .rg-task .api-card{margin-left:22px}
+ .rg-work{display:block}
+
  .rg-dialog .dbottom{padding-bottom:max(12px,env(safe-area-inset-bottom));flex-wrap:nowrap}
  .rg-dialog .dbottom .btn{min-height:40px;padding:0 12px;white-space:nowrap}
 }
@@ -3302,7 +3311,7 @@ function grantedPages(key,ids){
  return grantCatalog(key).filter(p=>set.has(p.id)).map(p=>({...p,all:p.actions,actions:p.actions.filter(a=>set.has(a.id))}));
 }
 function matchesPage(p,q){
- const text=normalize([p.name,p.menu,...p.actions.flatMap(a=>[operations[a.type],a.type,a.api.name,a.api.key,...a.api.request,...a.api.response])].join(' '));
+ const text=normalize([p.name,p.menu,...p.actions.flatMap(a=>[operations[a.type],a.type,a.api.name,a.api.key])].join(' '));
  return normalize(q).split(/\s+/).every(w=>text.includes(w));
 }
 function grantSummary(ids){
@@ -5594,10 +5603,17 @@ function apiCard(a,q='',open=false){
 function menuOptions(pages){
  return '<option value="">전체 메뉴</option>'+[...new Set(pages.map(p=>p.menu))].map(m=>`<option>${esc(m)}</option>`).join('');
 }
-function pageTasks(p,q=''){
+function taskRow(a,q='',control=''){
+ const {name,method,path}=a.api;
+ return `<div class="rg-task">${control?`<label>${control}</label>`:''}<details class="task-name">
+  <summary>${paintHit(name,q)}${icon('down',15)}</summary>
+  <div class="task-endpoint"><span class="method">${paintHit(method,q)}</span><code>${paintHit(path,q)}</code></div>
+ </details></div>`;
+}
+function pageTasks(p,q='',toggle=null){
  return opKeys.map(t=>{
   const tasks=workOf(p,t);if(!tasks.length)return '';
-  return `<div class="rg-work"><strong>${operations[t]} <small>${tasks.length}개</small></strong><div>${tasks.map(a=>`<div class="rg-task"><span>${paintHit(a.api.name,q)}</span>${apiCard(a,q,fieldHit(a.api,q))}</div>`).join('')}</div></div>`;
+  return `<div class="rg-work"><strong>${operations[t]} <small>${tasks.length}개</small></strong><div>${tasks.map(a=>taskRow(a,q,toggle?.([a.id],p.name+' '+operations[t]+' '+a.api.name))).join('')}</div></div>`;
  }).join('')||'<p class="rg-note">페이지 접근만 허용됩니다.</p>';
 }
 function showGrants(){
@@ -5702,11 +5718,7 @@ function drawMatrix(){
   const id='expand-'+p.code,shown=d.advanced&&(d.expanded.has(p.id)||!!q);
   const name=paintHit(p.name,q);
   const title=d.advanced?`<button data-fold="${p.id}" aria-controls="${id}" aria-expanded="${shown}">${icon('right',15)}<span>${name}</span></button>`:`<b>${name}</b>`;
-  const details=d.advanced?`<div class="rg-tree" id="${id}" ${shown?'':'hidden'}>${opKeys.map(t=>{
-   const tasks=workOf(p,t);if(!tasks.length)return '';
-   return `<div class="rg-work"><strong>${operations[t]} <small>${tasks.length}개</small></strong><div>${tasks.map(a=>`<div class="rg-task">
-   <label>${toggle([a.id],p.name+' '+operations[t]+' '+a.api.name)}<span>${paintHit(a.api.name,q)}</span></label>${apiCard(a,q,fieldHit(a.api,q))}</div>`).join('')}</div></div>`;
-  }).join('')}</div>`:'';
+  const details=d.advanced?`<div class="rg-tree" id="${id}" ${shown?'':'hidden'}>${pageTasks(p,q,toggle)}</div>`:'';
   return `<div class="rg-mrow" data-pid="${p.id}"><div>${title}</div><label class="rg-cell">${toggle([p.id],p.name+' 페이지 접근')}</label>${opKeys.map(t=>cell(p,t)).join('')}</div>${details}`;
  };
  $('rgChanged').setAttribute('aria-pressed',String(d.changedOnly));
@@ -5982,7 +5994,7 @@ function exploreData(k){
   const rows=resources.flatMap(r=>{
    if(k==='pages')return [row(r.name,r.menu+' · '+workNames(r))];
    if(k==='tasks')return opKeys.filter(t=>workOf(r,t).length).map(t=>row(r.name+' · '+operations[t],'작업 '+workOf(r,t).length+'개 · '+workOf(r,t).map(a=>a.api.name).join(', ')));
-   return r.actions.map(a=>{
+   return opKeys.flatMap(t=>workOf(r,t)).map(a=>{
     if(!apis.has(a.api.key))apis.set(a.api.key,row(a.api.name,'','','',a));
     const api=apis.get(a.api.key);api.note+=(api.note?' / ':'')+r.name;
     return row(a.api.name,r.name+' · '+operations[a.type],'','',a);
@@ -6017,10 +6029,16 @@ function auxCatalog(){
 }
 function auxDetail(){
  const item=auxRows[auxIndex],q=normalize($('auxSearch').value);
- const rows=item.rows.filter(r=>normalize([r.name,r.note,r.api?.api.key,...(r.api?.api.request||[]),...(r.api?.api.response||[])].join(' ')).includes(q));
+ const rows=item.rows.filter(r=>normalize([r.name,r.note,r.api?.api.key,...(aux==='apis'?[...r.api.api.request,...r.api.api.response]:[])].join(' ')).includes(q));
  $('auxTitle').innerHTML=`<div><h1>${esc(item.name)}</h1><p>${esc(item.sub)}</p></div>${item.jump?`<button class="btn" data-jump="${item.jump}" data-dest="${item.tab}">${explorerNames[aux]==='워크스페이스'?'플랫폼':explorerNames[aux]} 열기</button>`:''}`;
  $('auxLabel').textContent=menuLabel(aux)+'  '+rows.length;
+ let lastContext='';
  $('auxList').innerHTML=rows.map(r=>{
+  if(aux==='ops'){
+   const heading=r.note===lastContext?'':`<h3 class="task-context">${paintHit(r.note,q)}</h3>`;
+   lastContext=r.note;
+   return heading+'<div>'+taskRow(r.api,q)+'</div>';
+  }
  const body=`<strong>${paintHit(r.name,q)}</strong><span>${paintHit(r.note,q)}</span>`;
  return r.jump?`<button data-jump="${r.jump}" data-dest="${r.tab}">${body}${icon('right',15)}</button>`:`<div>${body}${r.api?apiCard(r.api,q,fieldHit(r.api.api,q)):''}</div>`;
  }).join('')||empty('search',q?'일치하는 항목이 없습니다.':'등록된 항목이 없습니다.');

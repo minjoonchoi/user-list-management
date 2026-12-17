@@ -12,9 +12,21 @@ function block(start,end){
  return s.slice(a,b);
 }
 const src=s.slice(0,s.indexOf('const $=id=>'))+
+ block('const esc=v=>','const vectors=')+
+ block('function paintHit','const fieldHit')+
+ block('function taskRow','function showGrants')+
  block('const explorerNames','function openExplorer')+
  block('const accessLabels=','const axState=');
 function verify(){
+ for(const p of Object.values(catalogs).flat())for(const a of p.actions){
+  const row=taskRow(a);
+  const summary=row.match(/<summary>(.*?)<\/summary>/)[1];
+  assert.equal(summary,esc(a.api.name));
+  assert(!row.includes(' open'));
+  assert(row.includes('>'+esc(a.api.method)+'</span><code>'+esc(a.api.path)+'</code>'));
+  assert(!row.includes('schema'));
+ }
+ console.log('Collapsed task names and expanded method/path passed');
  assert.equal(Object.keys(catalogs).length,6);
  assert.equal(Object.values(catalogs).flat().length,34);
  assert.equal(Object.keys(state.grants).length,15);
@@ -86,4 +98,4 @@ function verify(){
  for(const k of Object.keys(explorerNames))for(const x of exploreData(k))assert(x.rows.every(r=>r.name));
  console.log('Page isolation, partial download, removal, undo, membership and explorer passed');
 }
-runInNewContext(src+'\n('+verify.toString()+')()', {assert,console},{timeout:10000});
+runInNewContext(src+'\n('+verify.toString()+')()', {assert,console,icon:()=>""},{timeout:10000});
