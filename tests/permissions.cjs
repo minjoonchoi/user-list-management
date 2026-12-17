@@ -43,15 +43,31 @@ function verify(){
    }
    for(const op of opKeys){
     const ids=workOf(p,op).map(a=>a.id);if(!ids.length)continue;
+    const names=workOf(p,op).map(a=>a.api.name);
+    assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true,sensitivity:'base'})));
+    const reads=workOf(p,'read').map(a=>a.id),write=['create','update','delete'].includes(op);
     const d=newRights(key,false);
     changeRights(d,[p.id],false);
     assert(p.actions.every(a=>!d.next.has(a.id)));
     changeRights(d,ids,true);
     assert(d.next.has(p.id)&&ids.every(id=>d.next.has(id)));
+    if(write){
+     assert(reads.length&&reads.every(id=>d.next.has(id)));
+     changeRights(d,reads,false);
+     assert(reads.every(id=>d.next.has(id)));
+    }else if(op==='download')assert(!reads.some(id=>d.next.has(id)));
     changeRights(d,ids,false);
+    assert(!reads.some(id=>d.next.has(id)));
     assert(d.next.has(p.id)&&ids.every(id=>!d.next.has(id)));
     d.advanced=true;
     changeRights(d,[ids[0]],true);
+    if(write){
+     assert.deepEqual(missingReads(key,d.next).map(p=>p.id),[p.id]);
+     assert.throws(()=>saveRights(d));
+     changeRights(d,[reads[0]],true);
+     assert(validRights(key,d.next));
+     assert.equal(reads.filter(id=>d.next.has(id)).length,1);
+    }
     d.advanced=false;
     assert.equal(ids.filter(id=>d.next.has(id)).length,1);
     assert.deepEqual(effective(key),original);
@@ -75,6 +91,23 @@ function verify(){
  assert.equal(accessOptions(3,['alex','internal','security']).length,0);
  assert.equal(accessOptions(4,['alex','commerce','ops',defaultRole]).length,0);
  const d=newRights(defaultRole,false),[users,orgs]=grantCatalog(defaultRole);
+ const space=grantCatalog(defaultRole).find(p=>p.code==='workspaces');
+ const grant=newRights(defaultRole,true);
+ const idsOf=t=>workOf(space,t).map(a=>a.id);
+ changeRights(grant,[idsOf('read')[0]],true);
+ changeRights(grant,idsOf('create'),true);
+ changeRights(grant,idsOf('delete'),true);
+ changeRights(grant,idsOf('create'),false);
+ assert(idsOf('read').every(id=>grant.next.has(id)));
+ changeRights(grant,idsOf('delete'),false);
+ assert(grant.next.has(idsOf('read')[0])&&!grant.next.has(idsOf('read')[1]));
+ Object.assign(grant,grant.past.pop());
+ assert(grant.autoReads.has(idsOf('read')[1]));
+ assert(idsOf('read').every(id=>grant.next.has(id)));
+ grant.advanced=true;
+ changeRights(grant,[idsOf('read')[1]],false);
+ changeRights(grant,idsOf('delete'),false);
+ assert(grant.next.has(idsOf('read')[0]));
  const downloads=workOf(users,'download').map(a=>a.id);
  assert.equal(downloads.length,2);
  changeRights(d,downloads,true);changeRights(d,[downloads[1]],false);

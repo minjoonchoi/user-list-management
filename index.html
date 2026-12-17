@@ -2205,6 +2205,11 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
  #rgList{flex:none;min-height:180px;height:50dvh}
 }
 
+.rg-cell.rg-required input:disabled{opacity:.83;transform:translateY(-4px)}
+.rg-required small{font-weight:550;color:var(--secondary)}
+.rg-cell.rg-missing{box-shadow:inset 0 0 0 1px #ad6a22}
+#rgRequired:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:10px var(--gutter);font-size:.875rem;line-height:1.5;background:var(--warning-bg);color:var(--warning);word-break:keep-all}
+#rgFindRead{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 </style>
 </head>
@@ -3298,13 +3303,19 @@ const grantOrder=k=>grantCatalog(k).flatMap(p=>[p.id,...p.actions.map(a=>a.id)])
 function seedRights(){
  return Object.fromEntries(Object.entries(initialRights).map(([key,pages])=>[key,grantCatalog(key).flatMap(p=>Object.hasOwn(pages,p.code)?[p.id,...pages[p.code].map(ref=>p.id+':'+ref)]:[])]));
 }
-function validRights(key,set){
+function inPageScope(key,set){
  const allowed=new Set(grantOrder(key));
  return !!initialRights[key]&&[...set].every(id=>allowed.has(id)&&set.has(id.split(':')[0]));
 }
+const validRights=(key,set)=>inPageScope(key,set)&&!missingReads(key,set).length;
 const effective=k=>state.grants[k]||[];
 const activeGrants=()=>effective(roleKey(current().key));
-const workOf=(p,type)=>p.actions.filter(a=>a.type===type);
+const taskNames=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
+const workOf=(p,type)=>p.actions.filter(a=>a.type===type)
+ .sort((a,b)=>taskNames.compare(a.api.name,b.api.name)||a.id.localeCompare(b.id));
+const isWrite=a=>['create','update','delete'].includes(a.type);
+const needsRead=(p,set)=>p.actions.some(a=>isWrite(a)&&set.has(a.id));
+const missingReads=(key,set)=>grantCatalog(key).filter(p=>needsRead(p,set)&&!p.actions.some(a=>a.type==='read'&&set.has(a.id)));
 const workNames=p=>opKeys.filter(t=>workOf(p,t).length).map(t=>operations[t]).join(' · ')||'접근만';
 function grantedPages(key,ids){
  const set=new Set(ids);
@@ -3320,10 +3331,10 @@ function grantSummary(ids){
 }
 function newRights(key,add){
  if(!state.grants[key])throw Error('대상 역할을 확인하세요.');
- return {key,add,base:new Set(effective(key)),next:new Set(effective(key)),past:[],advanced:false,expanded:new Set(),q:'',menu:'',top:0,changedOnly:false};
+ return {key,add,base:new Set(effective(key)),next:new Set(effective(key)),past:[],autoReads:new Set(),advanced:false,expanded:new Set(),q:'',menu:'',top:0,changedOnly:false};
 }
 function changeRights(d,ids,on){
- const next=new Set(d.next);
+ const next=new Set(d.next),autoReads=new Set(d.autoReads);
  for(const id of ids){
   if(on){next.add(id.split(':')[0]);next.add(id)}
   else if(!d.add||!d.base.has(id)){
@@ -3331,9 +3342,29 @@ function changeRights(d,ids,on){
    if(!id.includes(':'))for(const item of next)if(item.startsWith(id+':'))next.delete(item);
   }
  }
- if(!validRights(d.key,next))throw Error('범위 밖의 권한입니다.');
+ // 기본 모드에서 새로 선택한 쓰기 업무만 조회 전체를 동반한다.
+ // 수정하지 않은 페이지와 Advanced의 부분 선택은 그대로 둔다.
+ for(const p of grantCatalog(d.key)){
+  if(!ids.some(id=>id.split(':')[0]===p.id))continue;
+  const reads=workOf(p,'read');
+  if(!next.has(p.id)){
+   for(const a of reads)autoReads.delete(a.id);
+   continue;
+  }
+  const editsRead=reads.some(a=>ids.includes(a.id));
+  if(!d.advanced&&needsRead(p,next)&&editsRead&&!on)return;
+  if(editsRead)for(const a of reads)autoReads.delete(a.id);
+  if(!d.advanced&&on&&p.actions.some(a=>isWrite(a)&&ids.includes(a.id))){
+   for(const a of reads)if(!next.has(a.id)){next.add(a.id);autoReads.add(a.id)}
+  }
+  if(!needsRead(p,next)){
+   for(const a of reads)if(autoReads.delete(a.id))next.delete(a.id);
+  }
+ }
+ if(!inPageScope(d.key,next))throw Error('범위 밖의 권한입니다.');
  if(next.size===d.next.size&&[...next].every(x=>d.next.has(x)))return;
- d.past.push(d.next);if(d.past.length>80)d.past.shift();d.next=next;
+ d.past.push({next:d.next,autoReads:d.autoReads});if(d.past.length>80)d.past.shift();
+ d.next=next;d.autoReads=autoReads;
 }
 function rightDiff(d){
  const plus=[...d.next].filter(id=>!d.base.has(id)),minus=[...d.base].filter(id=>!d.next.has(id));
@@ -5664,6 +5695,7 @@ function openGrantForm(){
  </div>
  <p id="rgHelp"></p>
  <div id="rgList"></div>
+ <div id="rgRequired" role="status" hidden><span></span><button class="link" id="rgFindRead">조회 선택하기</button></div>
  <div class="rg-status"><span id="rgCount" role="status"></span><span id="rgTotal"></span></div>`,
  `<button id="rgUndo" class="quiet">${icon('undo',16)}되돌리기</button>`+cancelBtn()+applyBtn('grantReview','변경 검토',true));
  $('modal').classList.add('rg-dialog');
@@ -5701,8 +5733,16 @@ function openGrantForm(){
   b.setAttribute('aria-expanded',String(!shown));$(b.getAttribute('aria-controls')).hidden=shown;
   if(shown)d.expanded.delete(id);else d.expanded.add(id);
  };
+ $('rgFindRead').onclick=()=>{
+  const page=missingReads(d.key,d.next)[0];if(!page)return;
+  $('rgMenu').value='';$('rgQuery').value='';d.changedOnly=false;
+  d.expanded.add(page.id);d.last=page.id;filter();
+  const row=[...$('rgList').querySelectorAll('[data-pid]')].find(el=>el.dataset.pid===page.id);
+  const read=row.querySelector('[data-op=read] input');
+  row.scrollIntoView({block:'start'});read.focus({preventScroll:true});
+ };
  $('grantReview').onclick=grantReview;
- $('rgUndo').onclick=()=>{if(!d.past.length)return;d.next=d.past.pop();if(d.changedOnly)drawMatrix();else syncMatrix()};
+ $('rgUndo').onclick=()=>{if(!d.past.length)return;Object.assign(d,d.past.pop());if(d.changedOnly)drawMatrix();else syncMatrix()};
  drawMatrix();$('rgList').scrollTop=d.top;
  if(!narrow())$('rgQuery').focus({preventScroll:true});
 }
@@ -5712,7 +5752,7 @@ function drawMatrix(){
  const toggle=(ids,label)=>`<input type="checkbox" data-ids="${ids.join(',')}" aria-label="${esc(label)}">`;
  const cell=(p,t)=>{
   const tasks=workOf(p,t);if(!tasks.length)return '<span class="rg-na" title="지원하지 않는 업무">—</span>';
-  return `<label class="rg-cell" title="${esc(tasks.map(a=>a.api.name).join(' · '))}">${toggle(tasks.map(a=>a.id),p.name+' '+operations[t]+' 전체')}<small></small></label>`;
+  return `<label class="rg-cell" data-op="${t}" title="${esc(tasks.map(a=>a.api.name).join(' · '))}">${toggle(tasks.map(a=>a.id),p.name+' '+operations[t]+' 전체')}<small></small></label>`;
  };
  const row=p=>{
   const id='expand-'+p.code,shown=d.advanced&&(d.expanded.has(p.id)||!!q);
@@ -5722,7 +5762,7 @@ function drawMatrix(){
   return `<div class="rg-mrow" data-pid="${p.id}"><div>${title}</div><label class="rg-cell">${toggle([p.id],p.name+' 페이지 접근')}</label>${opKeys.map(t=>cell(p,t)).join('')}</div>${details}`;
  };
  $('rgChanged').setAttribute('aria-pressed',String(d.changedOnly));
- $('rgHelp').textContent=(d.advanced?'페이지명을 펼쳐 개별 작업을 선택하세요.':'업무를 체크하면 해당 작업 전체와 페이지 접근을 부여합니다.')+(d.add?' 기존 권한은 유지됩니다.':' 접근 해제 시 해당 페이지의 작업도 회수됩니다.');
+ $('rgHelp').textContent=(d.advanced?'생성·수정·삭제에는 조회 작업이 하나 이상 필요합니다.':'업무 선택 시 페이지 접근이, 생성·수정·삭제 선택 시 조회도 함께 부여됩니다.')+(d.add?' 기존 권한은 유지됩니다.':' 접근 해제 시 해당 페이지의 작업도 회수됩니다.');
  if(d.advanced&&!d.expanded.size&&pages.length)d.expanded.add(pages[0].id);
  const menus=[...new Set(pages.map(p=>p.menu))];
  $('rgList').innerHTML=pages.length?`<div class="rg-table"><div class="rg-mrow rg-heading"><span>페이지</span><span>접근</span>${opKeys.map(t=>`<span>${operations[t]}</span>`).join('')}</div>${menus.map(m=>{
@@ -5732,20 +5772,33 @@ function drawMatrix(){
  syncMatrix();
 }
 function syncMatrix(){
- const d=grantDraft,delta=rightDiff(d);
+ const d=grantDraft,delta=rightDiff(d),missing=missingReads(d.key,d.next);
+ const required=new Set(grantCatalog(d.key).filter(p=>needsRead(p,d.next)).map(p=>p.id));
  for(const b of $('rgList').querySelectorAll('input[data-ids]')){
   const ids=b.dataset.ids.split(','),available=ids.filter(id=>!d.add||!d.base.has(id)),n=ids.filter(id=>d.next.has(id)).length;
   b.checked=n===ids.length;b.indeterminate=!!n&&!b.checked;b.disabled=!available.length;
   const label=b.closest('label');
+  if(label.dataset.op==='read'){
+   const pid=label.closest('[data-pid]').dataset.pid,requiredHere=required.has(pid);
+   const locked=requiredHere&&!d.advanced&&b.checked;
+   b.disabled||=locked;
+   label.classList.toggle('rg-required',locked);
+   label.classList.toggle('rg-missing',requiredHere&&!n);
+   if(requiredHere)b.setAttribute('aria-description',locked?'생성·수정·삭제에 필요한 조회 권한입니다.':'조회 작업을 하나 이상 선택하세요.');
+   else b.removeAttribute('aria-description');
+  }
   label.classList.toggle('rg-changed',ids.some(id=>d.next.has(id)!==d.base.has(id)));
-  const note=label.querySelector('small');if(note)note.textContent=b.indeterminate?n+'/'+ids.length:'';
+  const note=label.querySelector('small');
+  if(note)note.textContent=b.indeterminate?n+'/'+ids.length:label.classList.contains('rg-required')?'필수':'';
  }
- $('rgUndo').disabled=!d.past.length;$('grantReview').disabled=!delta.count;
+ $('rgRequired').hidden=!missing.length;
+ if(missing.length)$('rgRequired').querySelector('span').textContent=missing[0].name+(missing.length>1?' 외 '+(missing.length-1)+'개 페이지':'')+' · 조회 작업을 하나 이상 선택하세요.';
+ $('rgUndo').disabled=!d.past.length;$('grantReview').disabled=!delta.count||!!missing.length;
  $('rgCount').textContent=delta.count?'변경 페이지 '+delta.changed.size+'개 · 부여 '+delta.plus.length+'건 · 회수 '+delta.minus.length+'건':'변경 없음';
  $('rgTotal').textContent='적용 후　'+grantSummary(d.next);
 }
 function grantReview(){
- const d=grantDraft,{changed,plus,minus}=rightDiff(d);if(!changed.size)return;
+ const d=grantDraft,{changed,plus,minus}=rightDiff(d);if(!changed.size||!validRights(d.key,d.next))return;
  holdResources();
  const diff=grantCatalog(d.key).filter(p=>changed.has(p.id)).map(p=>`<section><h3>${esc(p.name)}</h3>${[[plus,'부여'],[minus,'회수']].map(([ids,label])=>diffGroups(p,ids).map(x=>`<div><b class="${ids===minus?'rg-loss':''}">${label}</b>${esc(x)}</div>`).join('')).join('')}</section>`).join('');
  openDialog('grantReview','권한 변경 검토',rgPath(d)+`<div class="rg-review">
