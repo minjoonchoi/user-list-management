@@ -2138,10 +2138,14 @@ dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-h
 .rg-group{justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--light);padding:0 var(--gutter);min-height:39px;font-size:.8125rem;color:var(--muted)}
 .rg-group span{font-weight:600;color:var(--secondary)}
 #rgList input[type=checkbox]{margin:0;flex:none}
-.rg-cell,.rg-na{justify-content:center;position:relative;cursor:pointer}
+.rg-cell{justify-content:center;position:relative;cursor:pointer}
 .rg-cell:has(input:enabled):hover{background:var(--neutral)}
 .rg-cell:has(input:disabled){cursor:default}
-.rg-na{display:grid;place-content:center;color:#aaa;cursor:default;font-size:.875rem}
+#rgList .rg-na input:disabled{background:#efefef;border-color:#d5d5d5;opacity:1;cursor:not-allowed}
+.rg-work.rg-no-tasks{align-items:center;color:var(--muted);min-height:46px}
+.rg-no-tasks strong{padding:0;font-weight:500}
+.rg-no-tasks span{width:18px;text-align:center}
+@media(max-width:740px){.rg-work.rg-no-tasks{display:flex;justify-content:space-between}}
 .rg-cell small{position:absolute;top:calc(50% + 9px);font-size:.75rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .rg-cell:has(input:indeterminate) input{transform:translateY(-3px)}
 .rg-cell.rg-changed{background:#ededed}
@@ -2673,7 +2677,7 @@ const pageDefinitions={
    "사용자 관리",
    "사용자·조직",
    [
-    ["a1","read","사용자 목록 조회","GET","/api/internal/ops/users","keyword page size","id nickname email total"],
+    ["a1","read","사용자 목록 조회","GET","/api/internal/ops/users","keyword page size","id nickname email total",{"list":true,"download":{"enabled":true}}],
     ["a2","read","사용자 상세 조회","GET","/api/internal/ops/users/{id}","id","id nickname email updatedAt"],
     ["a3","create","사용자 등록","POST","/api/internal/ops/users","nickname email","id createdAt"],
     ["a4","update","사용자 수정","PATCH","/api/internal/ops/users/{id}","id nickname email","id updatedAt"],
@@ -2694,11 +2698,11 @@ const pageDefinitions={
     ["a6","delete","조직원 제외","DELETE","/api/internal/ops/organizations/{orgId}/users/{userId}","orgId userId","removedAt"],
     ["a7","read","변경 내역 검색","GET","/api/internal/ops/history","targetId from to","actor action changedAt"],
     ["a8","read","변경 전후 비교","GET","/api/internal/ops/history/{eventId}","eventId","before after actor"],
-    ["a9","read","조직 목록 조회","GET","/api/internal/ops/organizations","keyword page size","id name parentId total"],
+    ["a9","read","조직 목록 조회","GET","/api/internal/ops/organizations","keyword page size","id name parentId total",{"list":true,"download":{"enabled":true}}],
     ["a10","read","조직 상세 조회","GET","/api/internal/ops/organizations/{id}","id","id name parentId updatedAt"],
     ["a11","create","조직 등록","POST","/api/internal/ops/organizations","name parentId","id createdAt"],
     ["a12","update","조직 수정","PATCH","/api/internal/ops/organizations/{id}","id name parentId","id updatedAt"],
-    ["a13","read","조직원 목록 조회","GET","/api/internal/ops/organizations/{orgId}/users","orgId keyword","userId nickname email"],
+    ["a13","read","조직원 목록 조회","GET","/api/internal/ops/organizations/{orgId}/users","orgId keyword","userId nickname email",{"list":true,"download":{"enabled":true}}],
     ["export","download","조직 목록 내보내기","POST","/api/internal/ops/orgs/exports","filter format","fileId"],
     ["file","download","내보낸 파일 다운로드","GET","/api/internal/ops/orgs/exports/{fileId}","fileId","fileName content"]
    ]
@@ -2708,7 +2712,7 @@ const pageDefinitions={
    "플랫폼 관리",
    "플랫폼·워크스페이스",
    [
-    ["a14","read","플랫폼 목록 조회","GET","/api/internal/ops/platforms","keyword page size","id name code total"],
+    ["a14","read","플랫폼 목록 조회","GET","/api/internal/ops/platforms","keyword page size","id name code total",{"list":true,"download":{"enabled":true}}],
     ["a15","read","플랫폼 상세 조회","GET","/api/internal/ops/platforms/{id}","id","id name code updatedAt"],
     ["a16","create","플랫폼 등록","POST","/api/internal/ops/platforms","name code","id createdAt"],
     ["a17","update","플랫폼 수정","PATCH","/api/internal/ops/platforms/{id}","id name code","id updatedAt"],
@@ -2722,7 +2726,7 @@ const pageDefinitions={
    "워크스페이스 관리",
    "플랫폼·워크스페이스",
    [
-    ["a21","read","워크스페이스 목록 조회","GET","/api/internal/ops/workspaces","keyword page size","id name platformId total"],
+    ["a21","read","워크스페이스 목록 조회","GET","/api/internal/ops/workspaces","keyword page size","id name platformId total",{"list":true,"download":{"enabled":false}}],
     ["a22","read","워크스페이스 상세 조회","GET","/api/internal/ops/workspaces/{id}","id","id name platformId updatedAt"],
     ["a23","create","워크스페이스 등록","POST","/api/internal/ops/workspaces","name platformId","id createdAt"],
     ["a24","update","워크스페이스 수정","PATCH","/api/internal/ops/workspaces/{id}","id name platformId","id updatedAt"],
@@ -2736,7 +2740,7 @@ const pageDefinitions={
    [
     ["a7","read","변경 내역 검색","GET","/api/internal/ops/history","targetId from to","actor action changedAt"],
     ["a8","read","변경 전후 비교","GET","/api/internal/ops/history/{eventId}","eventId","before after actor"],
-    ["a25","read","역할 목록 조회","GET","/api/internal/ops/roles","keyword page size","id workspaceId name total"],
+    ["a25","read","역할 목록 조회","GET","/api/internal/ops/roles","keyword page size","id workspaceId name total",{"list":true,"download":{"enabled":false}}],
     ["a26","read","역할 상세 조회","GET","/api/internal/ops/roles/{id}","id","id workspaceId name updatedAt"],
     ["a27","create","역할 등록","POST","/api/internal/ops/roles","workspaceId name","id createdAt"],
     ["a28","update","역할 수정","PATCH","/api/internal/ops/roles/{id}","id workspaceId name","id updatedAt"],
@@ -2755,7 +2759,7 @@ const pageDefinitions={
     ["a10","read","조직 상세 조회","GET","/api/internal/ops/organizations/{id}","id","id name parentId updatedAt"],
     ["a31","read","사용자별 역할 조회","GET","/api/internal/ops/users/{id}/roles","id","roleId workspaceId"],
     ["a32","read","조직별 역할 조회","GET","/api/internal/ops/organizations/{id}/roles","id","roleId workspaceId"],
-    ["a33","read","권한 경로 목록 조회","GET","/api/internal/ops/permission-paths","keyword page size","id roleId pageId taskId actionId total"],
+    ["a33","read","권한 경로 목록 조회","GET","/api/internal/ops/permission-paths","keyword page size","id roleId pageId taskId actionId total",{"list":true,"download":{"enabled":false}}],
     ["a34","read","권한 경로 상세 조회","GET","/api/internal/ops/permission-paths/{id}","id","id roleId pageId taskId actionId updatedAt"]
    ]
   ],
@@ -2764,7 +2768,7 @@ const pageDefinitions={
    "서비스 어카운트",
    "서비스 연동",
    [
-    ["a35","read","서비스 어카운트 목록 조회","GET","/api/internal/ops/service-accounts","keyword page size","id name ownerId total"],
+    ["a35","read","서비스 어카운트 목록 조회","GET","/api/internal/ops/service-accounts","keyword page size","id name ownerId total",{"list":true,"download":{"enabled":false}}],
     ["a36","read","서비스 어카운트 상세 조회","GET","/api/internal/ops/service-accounts/{id}","id","id name ownerId updatedAt"],
     ["a37","create","서비스 어카운트 등록","POST","/api/internal/ops/service-accounts","name ownerId","id createdAt"],
     ["a38","update","서비스 어카운트 수정","PATCH","/api/internal/ops/service-accounts/{id}","id name ownerId","id updatedAt"],
@@ -2776,7 +2780,7 @@ const pageDefinitions={
    "API 키 관리",
    "서비스 연동",
    [
-    ["a39","read","API 키 목록 조회","GET","/api/internal/ops/api-keys","keyword page size","id accountId serviceId status total"],
+    ["a39","read","API 키 목록 조회","GET","/api/internal/ops/api-keys","keyword page size","id accountId serviceId status total",{"list":true,"download":{"enabled":false}}],
     ["a40","read","API 키 상세 조회","GET","/api/internal/ops/api-keys/{id}","id","id accountId serviceId status updatedAt"],
     ["a41","read","발급 대상 서비스 조회","GET","/api/internal/ops/services","keyword","serviceId name"],
     ["a42","create","키 발급 신청","POST","/api/internal/ops/api-keys/requests","accountId serviceId reason","requestId status createdAt"],
@@ -2789,11 +2793,11 @@ const pageDefinitions={
    "결재 관리",
    "결재·이력",
    [
-    ["a45","read","결재 목록 조회","GET","/api/internal/ops/approvals","keyword page size","id requester status total"],
+    ["a45","read","결재 목록 조회","GET","/api/internal/ops/approvals","keyword page size","id requester status total",{"list":true,"download":{"enabled":false}}],
     ["a46","read","결재 상세 조회","GET","/api/internal/ops/approvals/{id}","id","id requester status updatedAt"],
     ["a47","create","결재 템플릿 등록","POST","/api/internal/ops/templates","name steps","id createdAt"],
     ["a48","update","결재 템플릿 수정","PATCH","/api/internal/ops/templates/{id}","id name steps","id updatedAt"],
-    ["a49","read","결재 템플릿 목록 조회","GET","/api/internal/ops/templates","keyword page size","id name total"],
+    ["a49","read","결재 템플릿 목록 조회","GET","/api/internal/ops/templates","keyword page size","id name total",{"list":true,"download":{"enabled":false}}],
     ["a50","create","결재 상신","POST","/api/internal/ops/approvals","templateId reason","requestId status"]
    ]
   ],
@@ -2815,7 +2819,7 @@ const pageDefinitions={
    "접근 권한 검토",
    "권한 심사",
    [
-    ["a1","read","검토 대상 목록 조회","GET","/api/internal/security/reviews","keyword page size","id userId roleId total"],
+    ["a1","read","검토 대상 목록 조회","GET","/api/internal/security/reviews","keyword page size","id userId roleId total",{"list":true,"download":{"enabled":true}}],
     ["a2","read","검토 대상 상세 조회","GET","/api/internal/security/reviews/{id}","id","id userId roleId updatedAt"],
     ["a3","update","승인","POST","/api/internal/security/reviews/{id}/approve","id comment","requestId status"],
     ["a4","update","반려","POST","/api/internal/security/reviews/{id}/reject","id comment","requestId status"],
@@ -2828,7 +2832,7 @@ const pageDefinitions={
    "예외 권한",
    "권한 심사",
    [
-    ["a7","read","예외 권한 목록 조회","GET","/api/internal/security/exceptions","keyword page size","id userId expiresAt total"],
+    ["a7","read","예외 권한 목록 조회","GET","/api/internal/security/exceptions","keyword page size","id userId expiresAt total",{"list":true,"download":{"enabled":false}}],
     ["a8","read","예외 권한 상세 조회","GET","/api/internal/security/exceptions/{id}","id","id userId expiresAt updatedAt"],
     ["a9","update","예외 승인","POST","/api/internal/security/exceptions/{id}/approve","id expiresAt","requestId status"],
     ["a10","delete","예외 회수","DELETE","/api/internal/security/exceptions/{id}","id","removedAt"],
@@ -2843,7 +2847,7 @@ const pageDefinitions={
    [
     ["a11","read","변경 내역 검색","GET","/api/internal/security/history","targetId from to","actor action changedAt"],
     ["a12","read","변경 전후 비교","GET","/api/internal/security/history/{eventId}","eventId","before after actor"],
-    ["a13","read","정책 목록 조회","GET","/api/internal/security/policies","keyword page size","id name rule total"],
+    ["a13","read","정책 목록 조회","GET","/api/internal/security/policies","keyword page size","id name rule total",{"list":true,"download":{"enabled":false}}],
     ["a14","read","정책 상세 조회","GET","/api/internal/security/policies/{id}","id","id name rule updatedAt"],
     ["a15","create","정책 등록","POST","/api/internal/security/policies","name rule","id createdAt"],
     ["a16","update","정책 수정","PATCH","/api/internal/security/policies/{id}","id name rule","id updatedAt"]
@@ -2854,7 +2858,7 @@ const pageDefinitions={
    "접근 감사",
    "보안 운영",
    [
-    ["a17","read","접근 이력 목록 조회","GET","/api/internal/security/audits","keyword page size","id actor path result total"],
+    ["a17","read","접근 이력 목록 조회","GET","/api/internal/security/audits","keyword page size","id actor path result total",{"list":true,"download":{"enabled":false}}],
     ["a18","read","접근 이력 상세 조회","GET","/api/internal/security/audits/{id}","id","id actor path result updatedAt"],
     ["a19","download","다운로드 요청","POST","/api/internal/security/audits/exports","from to format","exportId status"],
     ["a20","download","파일 조회","GET","/api/internal/security/audits/exports/{exportId}","exportId","fileName downloadUrl"]
@@ -2865,7 +2869,7 @@ const pageDefinitions={
    "보안 알림",
    "보안 운영",
    [
-    ["a21","read","알림 목록 조회","GET","/api/internal/security/alerts","keyword page size","id subject severity total"],
+    ["a21","read","알림 목록 조회","GET","/api/internal/security/alerts","keyword page size","id subject severity total",{"list":true,"download":{"enabled":false}}],
     ["a22","read","알림 상세 조회","GET","/api/internal/security/alerts/{id}","id","id subject severity updatedAt"],
     ["a23","create","알림 규칙 등록","POST","/api/internal/security/alert-rules","name severity","id createdAt"],
     ["a24","update","알림 규칙 수정","PATCH","/api/internal/security/alert-rules/{id}","id name severity","id updatedAt"],
@@ -2879,7 +2883,7 @@ const pageDefinitions={
    "주문 관리",
    "주문·배송",
    [
-    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total"],
+    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total",{"list":true,"download":{"enabled":true}}],
     ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
     ["a3","update","주문 정보 수정","PATCH","/api/commerce/ops/orders/{id}","id memo","id updatedAt"],
     ["a4","delete","취소 처리","POST","/api/commerce/ops/orders/{id}/cancel","id reason","requestId status"],
@@ -2893,10 +2897,10 @@ const pageDefinitions={
    "배송 관리",
    "주문·배송",
    [
-    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total"],
+    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total",{"list":true,"download":{"enabled":true}}],
     ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
     ["a5","update","배송지 수정","PATCH","/api/commerce/ops/orders/{id}/address","id address postalCode","id updatedAt"],
-    ["a6","read","배송 목록 조회","GET","/api/commerce/ops/deliveries","keyword page size","id orderId status total"],
+    ["a6","read","배송 목록 조회","GET","/api/commerce/ops/deliveries","keyword page size","id orderId status total",{"list":true,"download":{"enabled":false}}],
     ["a7","read","배송 상세 조회","GET","/api/commerce/ops/deliveries/{id}","id","id orderId status updatedAt"],
     ["a8","create","송장 등록","POST","/api/commerce/ops/invoices","orderId trackingNo","id createdAt"],
     ["a9","update","송장 수정","PATCH","/api/commerce/ops/invoices/{id}","id orderId trackingNo","id updatedAt"],
@@ -2910,7 +2914,7 @@ const pageDefinitions={
    "주문·배송",
    [
     ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
-    ["a10","read","반품 목록 조회","GET","/api/commerce/ops/returns","keyword page size","id orderId status total"],
+    ["a10","read","반품 목록 조회","GET","/api/commerce/ops/returns","keyword page size","id orderId status total",{"list":true,"download":{"enabled":false}}],
     ["a11","read","반품 상세 조회","GET","/api/commerce/ops/returns/{id}","id","id orderId status updatedAt"],
     ["a12","create","반품 신청","POST","/api/commerce/ops/returns","orderId reason","requestId status"],
     ["a13","update","환불 처리","POST","/api/commerce/ops/returns/{id}/refund","id amount","requestId status"]
@@ -2921,10 +2925,10 @@ const pageDefinitions={
    "고객 관리",
    "고객 상담",
    [
-    ["a14","read","고객 목록 조회","GET","/api/commerce/ops/customers","keyword page size","id customerId nickname total"],
+    ["a14","read","고객 목록 조회","GET","/api/commerce/ops/customers","keyword page size","id customerId nickname total",{"list":true,"download":{"enabled":false}}],
     ["a15","read","고객 상세 조회","GET","/api/commerce/ops/customers/{id}","id","id customerId nickname updatedAt"],
     ["a16","update","고객 정보 수정","PATCH","/api/commerce/ops/customers/{id}","id nickname","id updatedAt"],
-    ["a17","read","상담 목록 조회","GET","/api/commerce/ops/tickets","keyword page size","id customerId subject status total"],
+    ["a17","read","상담 목록 조회","GET","/api/commerce/ops/tickets","keyword page size","id customerId subject status total",{"list":true,"download":{"enabled":true}}],
     ["a18","read","상담 상세 조회","GET","/api/commerce/ops/tickets/{id}","id","id customerId subject status updatedAt"],
     ["export","download","고객 목록 내보내기","POST","/api/commerce/ops/customers/exports","filter format","fileId"],
     ["file","download","내보낸 파일 다운로드","GET","/api/commerce/ops/customers/exports/{fileId}","fileId","fileName content"]
@@ -2935,11 +2939,11 @@ const pageDefinitions={
    "상담 처리",
    "고객 상담",
    [
-    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total"],
+    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total",{"list":true,"download":{"enabled":true}}],
     ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
-    ["a14","read","고객 목록 조회","GET","/api/commerce/ops/customers","keyword page size","id customerId nickname total"],
+    ["a14","read","고객 목록 조회","GET","/api/commerce/ops/customers","keyword page size","id customerId nickname total",{"list":true,"download":{"enabled":false}}],
     ["a15","read","고객 상세 조회","GET","/api/commerce/ops/customers/{id}","id","id customerId nickname updatedAt"],
-    ["a17","read","상담 목록 조회","GET","/api/commerce/ops/tickets","keyword page size","id customerId subject status total"],
+    ["a17","read","상담 목록 조회","GET","/api/commerce/ops/tickets","keyword page size","id customerId subject status total",{"list":true,"download":{"enabled":true}}],
     ["a18","read","상담 상세 조회","GET","/api/commerce/ops/tickets/{id}","id","id customerId subject status updatedAt"],
     ["a19","create","상담 등록","POST","/api/commerce/ops/tickets","customerId subject memo","id createdAt"],
     ["a20","update","상담 수정","PATCH","/api/commerce/ops/tickets/{id}","id customerId subject memo","id updatedAt"]
@@ -2950,7 +2954,7 @@ const pageDefinitions={
    "상품 관리",
    "상품·재고",
    [
-    ["a21","read","상품 목록 조회","GET","/api/commerce/ops/products","keyword page size","id name price total"],
+    ["a21","read","상품 목록 조회","GET","/api/commerce/ops/products","keyword page size","id name price total",{"list":true,"download":{"enabled":false}}],
     ["a22","read","상품 상세 조회","GET","/api/commerce/ops/products/{id}","id","id name price updatedAt"],
     ["a23","create","상품 등록","POST","/api/commerce/ops/products","name price","id createdAt"],
     ["a24","update","상품 수정","PATCH","/api/commerce/ops/products/{id}","id name price","id updatedAt"],
@@ -2967,7 +2971,7 @@ const pageDefinitions={
    "정산 관리",
    "정산·지급",
    [
-    ["a1","read","정산 목록 조회","GET","/api/commerce/settle/settlements","keyword page size","id month amount total"],
+    ["a1","read","정산 목록 조회","GET","/api/commerce/settle/settlements","keyword page size","id month amount total",{"list":true,"download":{"enabled":true}}],
     ["a2","read","정산 상세 조회","GET","/api/commerce/settle/settlements/{id}","id","id month amount updatedAt"],
     ["a3","read","정산액 확인","GET","/api/commerce/settle/settlements/{id}/amount","id","total fees"],
     ["a4","update","확정 처리","POST","/api/commerce/settle/settlements/{id}/confirm","id","requestId status"],
@@ -2980,7 +2984,7 @@ const pageDefinitions={
    "지급 관리",
    "정산·지급",
    [
-    ["a7","read","지급 목록 조회","GET","/api/commerce/settle/payouts","keyword page size","id amount status total"],
+    ["a7","read","지급 목록 조회","GET","/api/commerce/settle/payouts","keyword page size","id amount status total",{"list":true,"download":{"enabled":false}}],
     ["a8","read","지급 상세 조회","GET","/api/commerce/settle/payouts/{id}","id","id amount status updatedAt"],
     ["a9","update","지급 보류","POST","/api/commerce/settle/payouts/{id}/hold","id reason","requestId status"],
     ["a10","update","보류 해제","POST","/api/commerce/settle/payouts/{id}/release","id","requestId status"]
@@ -2991,9 +2995,9 @@ const pageDefinitions={
    "세금계산서",
    "세무·매출",
    [
-    ["a11","read","세금계산서 목록 조회","GET","/api/commerce/settle/invoices","keyword page size","id companyId amount total"],
+    ["a11","read","세금계산서 목록 조회","GET","/api/commerce/settle/invoices","keyword page size","id companyId amount total",{"list":true,"download":{"enabled":false}}],
     ["a12","read","세금계산서 상세 조회","GET","/api/commerce/settle/invoices/{id}","id","id companyId amount updatedAt"],
-    ["a13","read","사업자 목록 조회","GET","/api/commerce/settle/companies","keyword page size","id name total"],
+    ["a13","read","사업자 목록 조회","GET","/api/commerce/settle/companies","keyword page size","id name total",{"list":true,"download":{"enabled":false}}],
     ["a14","create","발행 신청","POST","/api/commerce/settle/invoices","companyId amount","requestId status"],
     ["a15","download","다운로드 요청","POST","/api/commerce/settle/invoices/exports","from to format","exportId status"],
     ["a16","download","파일 조회","GET","/api/commerce/settle/invoices/exports/{exportId}","exportId","fileName downloadUrl"]
@@ -3004,7 +3008,7 @@ const pageDefinitions={
    "매출 보고서",
    "세무·매출",
    [
-    ["a17","read","매출 목록 조회","GET","/api/commerce/settle/sales","keyword page size","id month total total"],
+    ["a17","read","매출 목록 조회","GET","/api/commerce/settle/sales","keyword page size","id month total total",{"list":true,"download":{"enabled":false}}],
     ["a18","read","매출 상세 조회","GET","/api/commerce/settle/sales/{id}","id","id month total updatedAt"],
     ["a19","download","다운로드 요청","POST","/api/commerce/settle/sales/exports","from to format","exportId status"],
     ["a20","download","파일 조회","GET","/api/commerce/settle/sales/exports/{exportId}","exportId","fileName downloadUrl"]
@@ -3017,11 +3021,11 @@ const pageDefinitions={
    "파트너 멤버",
    "입점 운영",
    [
-    ["a1","read","멤버 목록 조회","GET","/api/partner/ops/members","keyword page size","id nickname email total"],
+    ["a1","read","멤버 목록 조회","GET","/api/partner/ops/members","keyword page size","id nickname email total",{"list":true,"download":{"enabled":false}}],
     ["a2","read","멤버 상세 조회","GET","/api/partner/ops/members/{id}","id","id nickname email updatedAt"],
     ["a3","create","멤버 등록","POST","/api/partner/ops/members","nickname email","id createdAt"],
     ["a4","update","멤버 수정","PATCH","/api/partner/ops/members/{id}","id nickname email","id updatedAt"],
-    ["a5","read","소속 목록 조회","GET","/api/partner/ops/groups","keyword page size","id name total"],
+    ["a5","read","소속 목록 조회","GET","/api/partner/ops/groups","keyword page size","id name total",{"list":true,"download":{"enabled":false}}],
     ["a6","update","멤버 소속 수정","PATCH","/api/partner/ops/members/{id}/group","id groupId","id updatedAt"],
     ["export","download","파트너 멤버 목록 내보내기","POST","/api/partner/ops/members/exports","filter format","fileId"],
     ["file","download","내보낸 파일 다운로드","GET","/api/partner/ops/members/exports/{fileId}","fileId","fileName content"]
@@ -3032,7 +3036,7 @@ const pageDefinitions={
    "입점 상품",
    "입점 운영",
    [
-    ["a7","read","상품 목록 조회","GET","/api/partner/ops/products","keyword page size","id name price total"],
+    ["a7","read","상품 목록 조회","GET","/api/partner/ops/products","keyword page size","id name price total",{"list":true,"download":{"enabled":false}}],
     ["a8","read","상품 상세 조회","GET","/api/partner/ops/products/{id}","id","id name price updatedAt"],
     ["a9","create","상품 등록","POST","/api/partner/ops/products","name price","id createdAt"],
     ["a10","update","상품 수정","PATCH","/api/partner/ops/products/{id}","id name price","id updatedAt"],
@@ -3046,7 +3050,7 @@ const pageDefinitions={
    "연동 관리",
    "서비스 연동",
    [
-    ["a11","read","연동 상태 목록 조회","GET","/api/partner/ops/connections","keyword page size","id serviceId status total"],
+    ["a11","read","연동 상태 목록 조회","GET","/api/partner/ops/connections","keyword page size","id serviceId status total",{"list":true,"download":{"enabled":false}}],
     ["a12","read","연동 상태 상세 조회","GET","/api/partner/ops/connections/{id}","id","id serviceId status updatedAt"],
     ["a13","create","연동 설정 등록","POST","/api/partner/ops/connections","serviceId enabled","id createdAt"],
     ["a14","update","연동 설정 수정","PATCH","/api/partner/ops/connections/{id}","id serviceId enabled","id updatedAt"]
@@ -3057,7 +3061,7 @@ const pageDefinitions={
    "연동 키 관리",
    "서비스 연동",
    [
-    ["a15","read","연동 키 목록 조회","GET","/api/partner/ops/keys","keyword page size","id serviceId status total"],
+    ["a15","read","연동 키 목록 조회","GET","/api/partner/ops/keys","keyword page size","id serviceId status total",{"list":true,"download":{"enabled":false}}],
     ["a16","read","연동 키 상세 조회","GET","/api/partner/ops/keys/{id}","id","id serviceId status updatedAt"],
     ["a17","create","연동 키 발급","POST","/api/partner/ops/keys","serviceId","requestId status"],
     ["a18","update","연동 키 교체","POST","/api/partner/ops/keys/{id}/rotate","id","requestId status"]
@@ -3068,7 +3072,7 @@ const pageDefinitions={
    "연동 이력",
    "서비스 연동",
    [
-    ["a19","read","연동 이력 목록 조회","GET","/api/partner/ops/logs","keyword page size","id serviceId result total"],
+    ["a19","read","연동 이력 목록 조회","GET","/api/partner/ops/logs","keyword page size","id serviceId result total",{"list":true,"download":{"enabled":false}}],
     ["a20","read","연동 이력 상세 조회","GET","/api/partner/ops/logs/{id}","id","id serviceId result updatedAt"],
     ["a21","download","다운로드 요청","POST","/api/partner/ops/logs/exports","from to format","exportId status"],
     ["a22","download","파일 조회","GET","/api/partner/ops/logs/exports/{exportId}","exportId","fileName downloadUrl"]
@@ -3081,11 +3085,11 @@ const pageDefinitions={
    "제휴사 관리",
    "제휴사 심사",
    [
-    ["a1","read","제휴사 목록 조회","GET","/api/partner/partner/companies","keyword page size","id name ownerId total"],
+    ["a1","read","제휴사 목록 조회","GET","/api/partner/partner/companies","keyword page size","id name ownerId total",{"list":true,"download":{"enabled":false}}],
     ["a2","read","제휴사 상세 조회","GET","/api/partner/partner/companies/{id}","id","id name ownerId updatedAt"],
     ["a3","create","제휴사 등록","POST","/api/partner/partner/companies","name","id createdAt"],
     ["a4","update","제휴사 수정","PATCH","/api/partner/partner/companies/{id}","id name","id updatedAt"],
-    ["a5","read","담당자 목록 조회","GET","/api/partner/partner/contacts","keyword page size","id nickname total"],
+    ["a5","read","담당자 목록 조회","GET","/api/partner/partner/contacts","keyword page size","id nickname total",{"list":true,"download":{"enabled":false}}],
     ["a6","update","제휴사 담당자 수정","PATCH","/api/partner/partner/companies/{id}/owner","id ownerId","id updatedAt"],
     ["export","download","제휴사 목록 내보내기","POST","/api/partner/partner/companies/exports","filter format","fileId"],
     ["file","download","내보낸 파일 다운로드","GET","/api/partner/partner/companies/exports/{fileId}","fileId","fileName content"]
@@ -3096,7 +3100,7 @@ const pageDefinitions={
    "제휴 심사",
    "제휴사 심사",
    [
-    ["a7","read","제휴 심사 목록 조회","GET","/api/partner/partner/reviews","keyword page size","id companyId result total"],
+    ["a7","read","제휴 심사 목록 조회","GET","/api/partner/partner/reviews","keyword page size","id companyId result total",{"list":true,"download":{"enabled":false}}],
     ["a8","read","제휴 심사 상세 조회","GET","/api/partner/partner/reviews/{id}","id","id companyId result updatedAt"],
     ["a9","read","계약 상세 조회","GET","/api/partner/partner/contracts/{id}","id","id companyId name status updatedAt"],
     ["a10","create","심사 신청","POST","/api/partner/partner/reviews","companyId contractId","requestId status"],
@@ -3110,7 +3114,7 @@ const pageDefinitions={
    "계약·문서",
    [
     ["a9","read","계약 상세 조회","GET","/api/partner/partner/contracts/{id}","id","id companyId name status updatedAt"],
-    ["a13","read","계약 목록 조회","GET","/api/partner/partner/contracts","keyword page size","id companyId name status total"],
+    ["a13","read","계약 목록 조회","GET","/api/partner/partner/contracts","keyword page size","id companyId name status total",{"list":true,"download":{"enabled":true}}],
     ["a14","create","계약 등록","POST","/api/partner/partner/contracts","companyId name","id createdAt"],
     ["a15","update","계약 수정","PATCH","/api/partner/partner/contracts/{id}","id companyId name","id updatedAt"],
     ["a16","delete","종료 처리","POST","/api/partner/partner/contracts/{id}/close","id reason","requestId status"],
@@ -3124,7 +3128,7 @@ const pageDefinitions={
    "계약·문서",
    [
     ["a9","read","계약 상세 조회","GET","/api/partner/partner/contracts/{id}","id","id companyId name status updatedAt"],
-    ["a13","read","계약 목록 조회","GET","/api/partner/partner/contracts","keyword page size","id companyId name status total"],
+    ["a13","read","계약 목록 조회","GET","/api/partner/partner/contracts","keyword page size","id companyId name status total",{"list":true,"download":{"enabled":true}}],
     ["a17","download","계약서 파일 조회","GET","/api/partner/partner/contracts/{id}/file","id","filename downloadUrl"],
     ["a18","create","첨부 등록","POST","/api/partner/partner/contracts/{id}/attachments","id fileId","requestId status"]
    ]
@@ -3401,14 +3405,31 @@ const initialRights={
 const operations={read:'조회',create:'생성',update:'수정',delete:'삭제',download:'다운로드'};
 const opKeys=Object.keys(operations);
 const scopeOf=k=>k.split('/').slice(1,3).join('/');
+const workKey=(pageKey,type)=>pageKey+'-'+type;
+function pageActions(pageKey,tasks){
+ const actions=[];
+ const seen=new Set();
+ function add(ref,type,api,derivedFrom=null){
+  const id=pageKey+':'+ref;
+  if(seen.has(id)||!opKeys.includes(type))throw Error('잘못된 작업 정의 '+id);
+  seen.add(id);
+  actions.push({id,type,workKey:workKey(pageKey,type),api,derivedFrom});
+ }
+ for(const [ref,type,name,method,path,request,response,options={}] of tasks){
+  const api={name,method,path,key:method+' '+path,request:request.split(' ').filter(Boolean),response:response.split(' ').filter(Boolean)};
+  add(ref,type,api);
+  // 목록 조회와 같은 API를 사용해도 다운로드 권한은 별도로 선택하고 회수한다.
+  if(type==='read'&&method==='GET'&&options.list===true&&options.download?.enabled===true){
+   add(ref+'-download','download',{...api,name:name+' 다운로드'},pageKey+':'+ref);
+  }
+ }
+ return actions;
+}
 const catalogs={};
 for(const [scope,rows] of Object.entries(pageDefinitions)){
  catalogs[scope]=rows.map(([code,name,menu,tasks])=>{
   const id=scope+'/'+code;
-  const actions=tasks.map(([ref,type,name,method,path,request,response])=>({
-   id:id+':'+ref,type,api:{name,method,path,key:method+' '+path,request:request.split(' ').filter(Boolean),response:response.split(' ').filter(Boolean)}
-  }));
-  return {id,name,menu,code,actions};
+  return {id,key:id,name,menu,code,actions:pageActions(id,tasks)};
  });
 }
 const grantCatalog=k=>catalogs[scopeOf(k)]||[];
@@ -3435,7 +3456,7 @@ function grantedPages(key,ids){
  return grantCatalog(key).filter(p=>p.actions.some(a=>set.has(a.id))).map(p=>({...p,all:p.actions,actions:p.actions.filter(a=>set.has(a.id))}));
 }
 function matchesPage(p,q){
- const text=normalize([p.name,p.menu,...p.actions.flatMap(a=>[operations[a.type],a.type,a.api.name,a.api.key])].join(' '));
+ const text=normalize([p.name,p.menu,...p.actions.flatMap(a=>[operations[a.type],a.type,a.workKey,a.api.name,a.api.key])].join(' '));
  return normalize(q).split(/\s+/).every(w=>text.includes(w));
 }
 const pageIds=ids=>new Set([...ids].map(id=>id.split(':')[0]));
@@ -5752,7 +5773,8 @@ function taskRow(a,q='',control=''){
 }
 function pageTasks(p,q='',toggle=null){
  return opKeys.map(t=>{
-  const tasks=workOf(p,t);if(!tasks.length)return '';
+  const tasks=workOf(p,t);
+  if(!tasks.length)return toggle?`<div class="rg-work rg-no-tasks"><strong>${operations[t]}</strong><span aria-label="작업 없음">-</span></div>`:'';
   return `<div class="rg-work"><strong>${operations[t]} <small>${tasks.length}개</small></strong><div>${tasks.map(a=>taskRow(a,q,toggle?.([a.id],p.name+' '+operations[t]+' '+a.api.name))).join('')}</div></div>`;
  }).join('');
 }
@@ -5860,7 +5882,8 @@ function drawMatrix(){
  const pages=grantCatalog(d.key).filter(p=>(!d.menu||p.menu===d.menu)&&matchesPage(p,q)&&(!d.changedOnly||changed.has(p.id)));
  const toggle=(ids,label)=>`<input type="checkbox" data-ids="${ids.join(',')}" aria-label="${esc(label)}">`;
  const cell=(p,t)=>{
-  const tasks=workOf(p,t);if(!tasks.length)return '<span class="rg-na" title="지원하지 않는 업무">—</span>';
+  const tasks=workOf(p,t);
+  if(!tasks.length)return `<label class="rg-cell rg-na" title="작업 없음"><input type="checkbox" disabled aria-label="${esc(p.name+' '+operations[t]+' 작업 없음')}"></label>`;
   return `<label class="rg-cell" data-op="${t}" title="${esc(tasks.map(a=>a.api.name).join(' · '))}">${toggle(tasks.map(a=>a.id),p.name+' '+operations[t]+' 전체')}<small></small></label>`;
  };
  const row=p=>{
@@ -6154,11 +6177,12 @@ function exploreData(k){
  return platforms.flatMap(p=>p.spaces.map(s=>{
   const resources=catalogs[p.id+'/'+s.id],apis=new Map();
   const rows=resources.flatMap(r=>{
-   if(k==='pages')return [row(r.name,r.menu+' · '+workNames(r))];
-   if(k==='tasks')return opKeys.filter(t=>workOf(r,t).length).map(t=>row(r.name+' · '+operations[t],'작업 '+workOf(r,t).length+'개 · '+workOf(r,t).map(a=>a.api.name).join(', ')));
+   if(k==='pages')return [row(r.name,r.key+' · '+r.menu+' · '+workNames(r))];
+   if(k==='tasks')return opKeys.filter(t=>workOf(r,t).length).map(t=>row(r.name+' · '+operations[t],workKey(r.key,t)+' · 작업 '+workOf(r,t).length+'개 · '+workOf(r,t).map(a=>a.api.name).join(', ')));
    return opKeys.flatMap(t=>workOf(r,t)).map(a=>{
     if(!apis.has(a.api.key))apis.set(a.api.key,row(a.api.name,'','','',a));
-    const api=apis.get(a.api.key);api.note+=(api.note?' / ':'')+r.name;
+    const api=apis.get(a.api.key);
+    if(!api.note.split(' / ').includes(r.name))api.note+=(api.note?' / ':'')+r.name;
     return row(a.api.name,r.name+' · '+operations[a.type],'','',a);
    });
   });
@@ -6262,7 +6286,7 @@ function userAccess(uid){
     const route={role,scope,scopeName,org,source,label,key:role.key+'|'+org};
     for(const page of grantedPages(role.key,effective(role.key))){
      for(const task of page.actions){
-      const search=normalize([scopeName,page.menu,page.name,operations[task.type],task.type,task.api.name,task.api.key,role.name,label,org?'조직 경유 '+teamPath(personById[org].org):''].join(' '));
+      const search=normalize([scopeName,page.menu,page.name,operations[task.type],task.type,task.workKey,task.api.name,task.api.key,role.name,label,org?'조직 경유 '+teamPath(personById[org].org):''].join(' '));
       paths.push({page,task,route,search});
      }
     }

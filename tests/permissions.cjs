@@ -16,6 +16,7 @@ assert(!html.includes('<span>접근</span>'));
 for(const id of ['allMode','pathMode','userBack','axReset','unionRole','unionQ','unionMany']){
  assert.equal(html.split('id="'+id+'"').length,2,id);
 }
+assert(html.includes('type="checkbox" disabled aria-label='));
 const src=s.slice(0,s.indexOf('const $=id=>'))+
  block('const esc=v=>','const vectors=')+
  block('function paintHit','const fieldHit')+
@@ -31,6 +32,13 @@ function verify(){
   assert(!hasPage(d,p));
  };
  for(const p of Object.values(catalogs).flat())for(const a of p.actions){
+  assert.equal(a.workKey,p.key+'-'+a.type);
+  if(a.derivedFrom){
+   const origin=p.actions.find(source=>source.id===a.derivedFrom);
+   assert.equal(origin.type,'read');assert.equal(origin.api.method,'GET');
+   assert.equal(a.type,'download');assert.notEqual(a.id,origin.id);
+   assert.deepEqual(a.api,{...origin.api,name:origin.api.name+' 다운로드'});
+  }
   const row=taskRow(a);
   const summary=row.match(/<summary>(.*?)<\/summary>/)[1];
   assert.equal(summary,esc(a.api.name));
@@ -182,8 +190,36 @@ function verify(){
  changeRights(grant,idsOf('delete'),false);
  assert(grant.next.has(idsOf('read')[0]));
  const downloads=workOf(users,'download').map(a=>a.id);
- assert.equal(downloads.length,2);
- changeRights(d,downloads,true);changeRights(d,[downloads[1]],false);
+ assert.equal(downloads.length,3);
+ const derived=workOf(users,'download').find(a=>a.derivedFrom);
+ assert(derived&&derived.api.name==='사용자 목록 조회 다운로드');
+ assert(!effective(defaultRole).includes(derived.id));
+ assert.equal(workOf(space,'download').length,0);
+ assert(!pageTasks(space).includes('작업 없음'));
+ assert(pageTasks(space,'',()=>'<input>').includes('<strong>다운로드</strong><span aria-label="작업 없음">-</span>'));
+ const sample=['test','read','목록 조회','GET','/items','',''];
+ const options={list:true,download:{enabled:true}};
+ assert.equal(pageActions('example',[[...sample,options]]).length,2);
+ assert.equal(pageActions('example',[[...sample,{...options,list:false}]]).length,1);
+ assert.equal(pageActions('example',[[...sample,{list:true,download:{enabled:false}}]]).length,1);
+ assert.equal(pageActions('example',[[...sample]]).length,1);
+ assert.equal(pageActions('example',[[...sample.slice(0,3),'POST',...sample.slice(4),options]]).length,1);
+ assert(exploreData('tasks')[0].rows.some(r=>r.note.includes('internal/ops/users-download')));
+ const apis=exploreData('apis')[0].rows.filter(r=>r.api.api.key===derived.api.key);
+ assert.equal(apis.length,1);assert.equal(apis[0].note,'사용자 관리');
+ const single=newRights(defaultRole,false);
+ clearPage(single,users);
+ changeRights(single,[derived.id],true);
+ assert(!single.next.has(derived.derivedFrom));
+ saveRights(single);
+ const got=accessOptions(4,path).find(x=>x.id===users.id).resource;
+ assert.equal(got.actions.length,1);
+ assert.equal(got.actions[0].api.key,derived.api.key);
+ assert.deepEqual(workOf(got,'read'),[]);
+ assert.equal(userResults(userAccess('alex'),{role:defaultRole,q:'internal/ops/users-download'}).count,1);
+ assert(rollback());
+ console.log('Empty work, work keys, shared GET and separate download API passed');
+ changeRights(d,downloads,true);changeRights(d,downloads.filter(id=>!id.endsWith(':export')),false);
  assert.equal(rightDiff(d).plus.length,1);
  assert(!accessOptions(4,path).some(x=>accessMatch(x,'/users/exports')));
  saveRights(d);
@@ -199,7 +235,7 @@ function verify(){
  assert(validRights(defaultRole,new Set([downloads[0]])));
  assert(!validRights(defaultRole,new Set([users.id])));
  assert.throws(()=>changeRights(edit,[users.id],true));
- assert.equal(grantSummary(new Set(downloads)),'페이지 1개 · 작업 2개');
+ assert.equal(grantSummary(new Set(downloads)),'페이지 1개 · 작업 3개');
  for(const p of grantCatalog(defaultRole))clearPage(edit,p);
  saveRights(edit);assert.equal(accessOptions(4,path).length,0);assert(rollback());
  state.data[keyForPlatform('internal')]=saved(keyForPlatform('internal')).filter(u=>u!=='alex');
