@@ -1998,253 +1998,6 @@ body:has(#records[data-section=grants]:not([hidden])) #toast{top:max(7px,env(saf
 .space-item mark{color:var(--ink);background:var(--neutral-strong)}
 @media(max-width:420px){.space-item .c0 svg{display:none}}
 
-/* 정책 목록과 적용 범위 */
-#makePolicy{margin-left:auto;flex:none;min-height:38px;font-size:.9rem}
-.objectTitle:has(#makePolicy) h1{overflow-wrap:anywhere;min-width:0}
-[data-section=policies] .record-grid{grid-template-columns:minmax(0,3.5fr) repeat(3,minmax(48px,1fr)) 18px}
-[data-section=policies] .record-actions:empty{display:none}
-.pol-row+.pol-row{border-top:1px solid var(--light)}
-.pol-row summary,.pol-choice summary,.pol-grant summary,.pol-kept>summary{cursor:pointer;list-style:none}
-:is(.pol-row,.pol-choice,.pol-grant,.pol-kept) summary::-webkit-details-marker{display:none}
-:is(.pol-row,.pol-choice,.pol-grant,.pol-kept) summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-:is(.pol-row,.pol-choice,.pol-grant,.pol-kept) details[open]>summary>svg:last-child,.pol-row[open]>summary>svg:last-child,.pol-kept[open]>summary>svg:last-child{transform:rotate(180deg)}
-.pol-row>summary{min-height:74px}
-.pol-row>summary>span:not(:first-child),.pol-role>span:not(:first-child){font-variant-numeric:tabular-nums;font-size:.875rem}
-.pol-label,.pol-choice label,.pol-context,.pol-ack label,.pol-search,.pol-effect,.pol-sub,#pickDelta,.pol-source button{display:flex;align-items:center;gap:12px}
-.pol-label>svg{color:var(--secondary);flex:none}
-.pol-label>span,.pol-choice label>span:first-of-type{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
-.pol-label strong,.pol-choice b{font-weight:620;color:var(--ink)}
-.pol-label small,.pol-choice small,.pol-context small,.pol-grant small,.pol-detail>small{font-size:.8125rem;color:var(--muted);font-weight:400}
-.pol-total{margin-left:auto;font-variant-numeric:tabular-nums}
-.pol-detail{padding:4px var(--pad) 15px;background:var(--panel);font-size:.875rem}
-.pol-detail>.link{margin-top:10px;font-size:.875rem}
-.pol-grant{display:grid;grid-template-columns:minmax(112px,30%) minmax(0,1fr);gap:12px;padding:12px 0;align-items:start;line-height:1.6;font-size:.875rem}
-.pol-grant+.pol-grant,.pol-kept{border-top:1px solid var(--line)}
-.pol-grant>strong{font-weight:600}
-.pol-grant>strong small{display:block}
-.pol-grant summary,.pol-kept>summary{display:flex;align-items:center;gap:8px}
-.pol-grant summary{min-height:28px}
-.pol-grant summary small{margin-left:auto}
-.pol-grant summary:hover,.pol-kept>summary:hover{text-decoration:underline}
-.pol-api{border-left:2px solid var(--line);padding:6px 8px;margin:4px 0}
-.pol-api .api-card{min-width:0;max-width:100%}
-.pol-api .api-card summary{justify-content:flex-start;overflow-wrap:anywhere}
-.pol-source{display:grid;gap:4px;margin-bottom:8px}
-.pol-source button{font-size:.8125rem;line-height:1.5;color:var(--secondary);gap:5px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
-.pol-source button:hover{text-decoration:underline}
-.pol-source svg{flex:none}
-dialog.pol-picker{max-width:min(760px,calc(100vw - 24px));height:min(80dvh,670px)}
-dialog.pol-confirm{max-width:min(660px,calc(100vw - 24px))}
-.pol-picker .dbody{display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden;padding:0}
-.pol-context{font-size:.875rem;color:var(--secondary);padding:0 24px 16px;line-height:1.6}
-.pol-confirm .pol-context{padding-inline:0}
-.pol-context small{margin-left:auto}
-.pol-search{padding:0 24px 14px;gap:18px}
-.pol-sub{justify-content:space-between;padding:10px 24px;font-size:.8125rem;background:var(--panel);color:var(--muted);border-block:1px solid var(--line)}
-.pol-sub strong{color:var(--body);font-weight:600}
-#pickList{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-#pickList .empty{min-height:150px}
-.pol-choice{position:relative;border-bottom:1px solid var(--light);font-size:.9375rem}
-.pol-choice label{cursor:pointer;min-height:76px;padding:12px 106px 12px 24px;line-height:1.45}
-.pol-choice label:hover{background:var(--hover)}
-.pol-choice:has(input:checked)>label{background:var(--neutral)}
-.pol-choice label input{flex:none}
-.pol-choice.covered label{cursor:default;color:var(--muted)}
-.pol-choice.covered label b{color:var(--muted)}
-.pol-choice>details>summary{position:absolute;right:20px;top:18px;height:40px;padding:0 6px;display:flex;gap:5px;align-items:center;font-size:.875rem;color:var(--secondary);border-radius:6px}
-.pol-choice>details>summary:hover{background:var(--line)}
-.pol-numbers{margin-left:auto;flex:none;font-size:.875rem;color:var(--secondary)}
-#pickDelta{border-top:1px solid var(--line);padding:14px 24px;min-height:54px;line-height:1.5;color:var(--secondary);font-size:.875rem;flex-wrap:wrap;gap:4px 16px}
-#pickDelta strong{color:var(--ink)}
-#clearPick{margin-right:auto;font-size:.875rem}
-.pol-stats{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:18px 0}
-.pol-stats div{text-align:center;color:var(--muted);font-size:.8125rem}
-.pol-stats div+div{border-left:1px solid var(--line)}
-.pol-stats b{display:block;color:var(--ink);margin-top:4px;font-size:1rem;font-weight:600}
-.pol-review h3,.pol-kept>summary{font-size:.9375rem;font-weight:600;margin:15px 0 0}
-.pol-review p,.pol-note,.pol-ack,.pol-fields p{font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}
-.pol-note,.pol-fields p{color:var(--secondary);margin-top:14px}
-.pol-ack{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
-.pol-ack label{margin-top:12px;cursor:pointer}
-.pol-ack input{flex:none}
-.pol-effect{justify-content:space-between;color:var(--secondary);margin-top:6px}
-.pol-fields,.pol-fields label{display:grid;gap:10px;font-size:.9375rem}
-.pol-fields{gap:20px}
-.pol-fields select{width:100%;height:44px;padding-inline:12px 30px;border:1px solid var(--field-line);border-radius:8px}
-.pol-fields p{margin:0}
-@media(max-width:720px){
- .pol-choice label{display:grid;grid-template-columns:18px 1fr;gap:3px 10px;padding:12px 75px 12px 16px}
- .pol-choice label input{grid-row:1/3}
- .pol-numbers{grid-column:2;margin:0;font-size:.8125rem}
- .pol-choice>details>summary{right:8px}
- .pol-context,.pol-search,.pol-sub,#pickDelta{padding-inline:16px}
- .pol-context small,.pol-label>svg,.pol-sub>span{display:none}
- .pol-grant{grid-template-columns:1fr;gap:4px}
- .pol-search{gap:8px}
- .pol-search .toggle{font-size:.8125rem}
- .pol-detail{padding-inline:16px}
- .pol-total{margin-left:0}
- .pol-row>summary{min-height:66px}
- [data-section=policies] .record-grid{grid-template-columns:minmax(0,1fr) 42px 38px 38px 16px;gap:4px;padding-inline:12px}
- .pol-label{font-size:.875rem}
- .pol-label small{display:none}
- .pol-stats b{font-size:.875rem}
- .pol-ack label{align-items:flex-start}
- .pol-ack label input{margin-top:2px}
- .pol-picker .dbottom{gap:8px;padding:10px 14px}
- #makePolicy{font-size:.8125rem;padding-inline:8px}
- .objectTitle:has(#makePolicy){gap:8px}
- .objectTitle:has(#makePolicy) h1{font-size:1.15rem}
-}
-@media(max-height:550px){dialog.pol-picker .dbody{overflow:auto}#pickList{min-height:200px}}
-.pol-numbers{text-align:right;line-height:1.6;color:var(--muted);font-size:.8125rem}
-.pol-numbers>span{display:block;color:var(--body);font-size:.875rem;font-weight:550}
-.pol-attention{background:var(--panel);border-left:3px solid var(--ink);padding:12px 16px;margin-bottom:12px;font-size:.875rem}
-.pol-attention p{margin-top:4px;color:var(--secondary)}
-@media(max-width:720px){.pol-numbers{text-align:left}.pol-numbers>span{font-size:.8125rem}}
-/* 정책의 독립 리소스와 통합 선택 내역 */
-dialog.resource-dialog{max-width:min(980px,calc(100vw - 32px));height:min(86dvh,760px);max-height:96dvh}
-.resource-dialog .dbody,.res-browser,.res-basket{min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
-.resource-dialog .dbody{padding:0;flex:1}
-.res-context,.res-switch,.res-modes,.res-filters,.res-basket-head,#resCart h4,#resCart section>div,.res-menu label,.res-option label,.res-summary h4,.res-section h3,.res-origin,.res-rel{display:flex;align-items:center;gap:10px}
-.res-context{padding:0 24px 16px;font-size:.875rem;color:var(--secondary);overflow-wrap:anywhere}
-.res-context svg,.res-option input,.res-menu input{flex:none}
-.res-review .res-context{padding:0}
-.res-review .pol-ack{margin-top:16px}
-.res-work{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 33%;min-height:0;border-top:1px solid var(--line)}
-.res-switch,.res-modes{flex:none;gap:20px;overflow:auto;padding:0 22px;scrollbar-width:thin}
-.res-switch{border-bottom:1px solid var(--line)}
-.res-switch button,.res-modes button{height:52px;border-radius:0;border-block:2px solid transparent;color:var(--muted);font-size:.9375rem;font-weight:550;padding:0 4px}
-.res-switch button[aria-pressed=true],.res-modes button[aria-pressed=true]{border-bottom-color:var(--ink);color:var(--ink);font-weight:650}
-.res-switch button span,.res-modes button span{padding:2px 6px;border-radius:6px;background:var(--neutral);font-size:.8125rem}
-.res-switch button[aria-pressed=true] span,.res-modes button[aria-pressed=true] span{background:var(--ink);color:var(--surface)}
-.res-switch button:focus-visible,.res-modes button:focus-visible,.res-work summary:focus-visible,.res-entry summary:focus-visible,.res-summary summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.res-filters{padding:16px 22px;flex:none}
-.res-filters .field,.res-filters select{height:40px;font-size:.875rem}
-.res-filters select{max-width:162px;text-overflow:ellipsis;padding:0 30px 0 10px;border-radius:8px}
-.res-work summary,.res-entry summary,.res-summary summary{cursor:pointer;list-style:none;font-size:.875rem}
-:is(.res-work,.res-entry,.res-summary) summary::-webkit-details-marker{display:none}
-.res-option details[open]>summary>svg:last-child,.res-entry[open]>summary>svg:last-child,.res-summary details[open]>summary>svg:last-child{transform:rotate(180deg)}
-#resList,#resCart{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
-#resList{border-top:1px solid var(--line)}
-#resList input{margin:0;scroll-margin-block:60px}
-#resList label{cursor:pointer}
-.res-menu{position:sticky;top:0;z-index:1;background:#f5f5f5;border-bottom:1px solid var(--light)}
-.res-menu label{padding:9px 22px;font-size:.875rem;font-weight:600}
-.res-menu label span,#resCart h4 span,.res-summary h4 span,.res-section h3 span{font-size:.8125rem;color:var(--muted);font-weight:500}
-.res-option{position:relative;border-bottom:1px solid var(--light)}
-.res-option>label{padding:10px 138px 10px 48px;min-height:52px;font-size:.9375rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
-.res-option>label:hover,.res-action label:hover,.res-entry>summary:hover,.res-summary details>summary:hover{background:var(--hover)}
-.res-option>label:has(:checked),.res-option>label:has(:indeterminate){background:var(--neutral);font-weight:600}
-.res-option>details>summary{position:absolute;right:16px;top:7px;display:flex;gap:6px;align-items:center;min-height:38px;border-radius:6px;padding:4px 7px;color:var(--secondary);font-size:.8125rem}
-.res-option>details>summary:hover{background:var(--line)}
-.res-inside{padding:10px 22px 12px 74px;background:var(--panel)}
-.res-action label{font-size:.875rem;min-height:34px;font-weight:550}
-.res-action .api-card{margin:0 0 4px 22px}
-.res-action+.res-action,.res-api+.res-api{border-top:1px solid var(--line);padding-top:6px}
-.res-rel,.res-origin{align-items:baseline;line-height:1.65;font-size:.875rem;color:var(--secondary)}
-.res-rel>span:first-child,.res-origin>span{flex:none;color:var(--muted);font-size:.8125rem}
-.res-rel:not(:last-child){margin-bottom:8px}
-.res-origin .pol-source{display:flex;flex-wrap:wrap;gap:4px 12px}
-.res-origin button{white-space:normal}
-.res-basket{border-left:1px solid var(--line);background:var(--panel)}
-.res-basket-head{min-height:53px;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 18px;font-size:.9375rem}
-.res-basket-head .link{font-size:.8125rem}
-#resCart{padding:0 18px 12px}
-#resCart h4,.res-summary h4,.res-section h3{gap:7px;font-weight:600;font-size:.875rem;margin:0}
-#resCart h4{padding:18px 0 10px}
-#resCart section>div{padding:8px 8px 8px 12px;justify-content:space-between;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:.875rem;line-height:1.45;margin-bottom:6px}
-#resCart .ic{height:28px;width:28px;flex:none}
-#resCart small{display:block;font-size:.8125rem;color:var(--muted);margin-top:1px}
-.res-blank{display:grid;justify-items:center;align-content:center;text-align:center;gap:9px;height:90%;font-size:.875rem;color:var(--muted);line-height:1.65;word-break:keep-all}
-.res-blank b{color:var(--secondary);font-weight:550}
-.res-blank span{font-size:.8125rem}
-#resError{margin:0;font-size:.875rem;padding:10px 22px;color:var(--ink);border-top:1px solid var(--line);overflow-wrap:anywhere}
-.resource-dialog .dbottom{gap:10px}
-#grantUndo{margin-right:auto;font-size:.875rem}
-#records[data-section=grants] #columns{background:var(--surface)}
-.res-modes{padding:0 var(--gx)}
-.res-modes button{height:44px;font-size:.875rem}
-.res-section h3{position:sticky;top:0;background:#f5f5f5;border-bottom:1px solid var(--line);min-height:39px;padding:0 var(--gx);z-index:1}
-.res-entry{border-bottom:1px solid var(--light)}
-.res-entry>summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(96px,auto) 16px;align-items:center;min-height:52px;gap:12px;padding:10px var(--gx);line-height:1.55}
-.res-entry>summary>b{font-weight:550;font-size:.9375rem}
-.res-entry>summary span,.res-entry>summary small,.res-simple small,.res-summary summary small{color:var(--secondary);font-size:.8125rem}
-.res-entry>summary small{text-align:right}
-.res-more{padding:12px var(--gx);background:var(--panel)}
-.res-api{padding-block:6px;font-size:.875rem}
-.res-api b{font-weight:550}
-.res-summary{padding:12px 0}
-.res-summary+.res-summary{border-top:1px solid var(--line)}
-.res-summary h4{padding-bottom:6px}
-.res-summary>details>summary,.res-simple{display:flex;align-items:center;justify-content:space-between;padding:6px 0 6px 24px;gap:8px;line-height:1.5;font-size:.875rem}
-.res-summary>details>summary small{margin-left:auto}
-.res-summary>details>.res-api,.res-summary>details>.res-rel{margin-left:24px}
-.pol-stats{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
-.res-work mark,.res-entry mark{color:var(--ink);background:var(--neutral-strong)}
-@container assigned (max-width:530px){
- .res-entry>summary{grid-template-columns:1fr auto 16px;gap:1px 8px}
- .res-entry>summary span{grid-area:2/1}
- .res-entry>summary small{grid-area:1/2/3/3}
- .res-entry>summary>svg{grid-area:1/3/3/4}
- .res-modes{gap:10px}
-}
-@media(max-width:720px){
- dialog.resource-dialog{max-width:calc(100vw - 10px);height:96dvh}
- .resource-dialog .dtop{padding:12px 14px 6px}
- .resource-dialog .dtop h2{font-size:1.125rem}
- .res-context{padding:0 14px 10px;font-size:.8125rem;line-height:1.5}
- .res-work{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) clamp(122px,24%,196px)}
- .res-switch{padding:0 14px;gap:14px}
- .res-switch button{height:42px}
- .res-filters{padding:10px;gap:6px}
- .res-filters .field{min-width:0}
- .res-filters select{width:100px;font-size:.8125rem}
- .res-menu label{padding:8px 14px}
- .res-option>label{font-size:.875rem;padding-left:24px;padding-right:114px;min-height:48px}
- .res-option>details>summary{font-size:.8125rem;gap:2px;right:4px;top:5px}
- .res-inside{padding:10px 14px 10px 24px}
- .res-action .api-card{margin-left:0}
- .res-basket{border-left:0;border-top:1px solid var(--line)}
- .res-basket-head{min-height:37px;padding:0 14px;font-size:.875rem}
- #resCart{padding:4px 12px}
- #resCart h4{padding:5px 0;font-size:.8125rem}
- #resCart section>div{font-size:.8125rem;margin:2px;padding:2px 4px 2px 8px;display:inline-flex}
- #resCart small{display:inline;margin-left:4px;font-size:.75rem}
- .res-blank{gap:0}
- .res-blank svg,.res-blank b{display:none}
- .resource-dialog .dbottom{padding:10px 12px;gap:6px}
- .resource-dialog .dbottom button{font-size:.875rem}
-}
-@media(max-height:495px){.resource-dialog .dbody{overflow:auto}.res-work{min-height:420px}}
-
-/* 업무를 최상위 그룹으로 표시하고 작업별 선택을 제공한다. */
-.task-set{border-bottom:1px solid var(--line)}
-.task-set-head,.task-set-head label,.task-set-item label{display:flex;align-items:center;gap:10px}
-.task-set-head{position:sticky;top:0;z-index:1;min-height:44px;background:#f5f5f5;border-bottom:1px solid var(--line);padding:0 16px 0 22px}
-.task-set-head label{align-self:stretch;flex:1;font-size:.9375rem}
-.task-set-head b{font-weight:620}
-.task-set-head button{padding:6px 8px;min-height:34px;font-size:.8125rem;color:var(--secondary)}
-.task-set-head button:hover{background:var(--line)}
-.task-set-head button[aria-expanded=true] svg{transform:rotate(180deg)}
-.task-set-item{display:grid;grid-template-columns:minmax(142px,0.85fr) minmax(0,1.15fr);align-items:start;gap:10px;padding:6px 18px 6px 50px;line-height:1.5}
-.task-set-item+.task-set-item{border-top:1px solid var(--light)}
-.task-set-item label{font-size:.875rem;min-height:36px}
-.task-set-item:has(:checked){background:var(--neutral)}
-.task-set-item:hover{background:var(--hover)}
-.task-set-item .api-card summary{min-height:36px}
-.task-set-item .api-card code{font-size:.75rem}
-.task-set-item .api-card:not([open]) summary code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:left}
-.task-set-item .schema-line{display:block}
-.task-set-item .schema-line span{margin-top:4px}
-#resCart small+small{margin-top:4px;line-height:1.45}
-@media(max-width:920px){
- .task-set-item{display:block;padding:4px 14px 6px 28px}
- .task-set-head{padding:0 10px 0 14px}
- .task-set-item .api-card{margin:0 0 0 23px}
- .task-set-item .api-card summary{min-height:30px;padding:3px}
-}
-@media(max-width:720px){#resCart small+small{display:none}}
 /* 권한 탐색 */
 #accessView,.access-mode>#directory,.access-mode>.detailPane{display:none!important}
 :root #main.access-mode{display:block;width:min(1600px,100% - 56px)}
@@ -2316,6 +2069,134 @@ dialog.resource-dialog{max-width:min(980px,calc(100vw - 32px));height:min(86dvh,
  #axEvidence{padding:10px}#axEvidence div:nth-child(2){font-weight:400;color:var(--muted)}
 }
 
+
+/* 역할 권한 목록과 편집 */
+#records[data-section=grants] #columns{background:var(--panel);height:auto;min-height:0}
+.rg-grid{display:grid;align-items:center;grid-template-columns:minmax(140px,30%) 1fr 56px 16px;gap:12px;padding:12px var(--gx);text-align:left}
+.rg-grid>span:nth-child(3){text-align:right}
+.rg-cap{font-size:.8125rem;font-weight:550;color:var(--muted)}
+.rg-row{border-bottom:1px solid var(--light)}
+.rg-row summary.rg-grid{list-style:none;cursor:pointer;min-height:68px;font-size:.875rem}
+.rg-row summary.rg-grid:hover,.rg-row[open] summary.rg-grid{background:var(--hover)}
+.rg-row summary::-webkit-details-marker{display:none}
+.rg-row[open] .rg-grid>svg{transform:rotate(180deg)}
+.rg-row b{font-size:.9375rem;font-weight:600;color:var(--ink)}
+.rg-row small{display:block;font-size:.8125rem;color:var(--muted);margin-top:4px}
+.rg-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:var(--muted);font-size:.8125rem}
+.rg-badges span{background:var(--neutral);color:var(--body);border:1px solid transparent;border-radius:6px;padding:3px 7px;font-weight:500}
+.rg-badges span.partial{background:white;border:1px dashed var(--control-line)}
+.rg-more{padding:0 var(--gx) 8px}
+.rg-work{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--light);font-size:.875rem}
+.rg-work strong{padding-top:8px;font-weight:600}
+.rg-work strong small{display:inline-block;font-size:.8125rem;color:var(--muted);font-weight:400;margin:0 0 0 5px}
+.rg-task{display:grid;align-items:baseline;grid-template-columns:minmax(130px,42%) minmax(0,1fr);gap:8px;line-height:1.5}
+.rg-task label,.rg-task>span{display:flex;align-items:center;gap:9px;min-height:38px;padding:6px 0;cursor:pointer}
+.rg-task>span{cursor:default}
+.rg-task .api-card summary{min-height:36px}
+.rg-task .schema-line{display:block}
+.rg-task .schema-line span{margin-top:5px}
+.rg-note{font-size:.875rem;margin:12px 0;color:var(--muted)}
+dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-height:96dvh;--gutter:24px}
+.rg-dialog .dbody{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.rg-dialog .dtop,.rg-confirm .dtop{padding-bottom:8px}
+.rg-dialog .dbottom{gap:10px;flex:none}
+.rg-dialog #rgUndo{margin-right:auto;font-size:.875rem;gap:6px}
+.rg-path{display:flex;align-items:center;gap:9px;color:var(--secondary);font-size:.875rem;line-height:1.5}
+.rg-dialog .rg-path{padding:0 var(--gutter) 17px;border-bottom:1px solid var(--light)}
+.rg-tools,.rg-status,.rg-group,.rg-group span,.rg-group label,.rg-mrow button,.rg-mrow label{display:flex;align-items:center;gap:8px}
+.rg-tools{padding:16px var(--gutter) 10px;flex:none;gap:10px;font-size:.875rem}
+.rg-tools select,.rg-tools .field,#rgChanged{height:40px;border-radius:9px;font-size:.875rem}
+.rg-tools select{padding:0 28px 0 12px;max-width:165px;text-overflow:ellipsis;border-color:var(--field-line)}
+.rg-tools .field{flex:1;min-width:0}
+#rgChanged{padding:0 13px;border:1px solid var(--field-line);font-weight:500}
+#rgChanged[aria-pressed=true]{background:var(--primary);color:white;border-color:var(--primary)}
+.rg-tools .toggle{color:var(--ink);margin-left:9px;font-weight:550}
+#rgHelp{padding:0 var(--gutter) 14px;font-size:.875rem;color:var(--muted);line-height:1.55;word-break:keep-all}
+#rgList{overflow:auto;flex:1;min-height:0;border-block:1px solid var(--line);overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-top:46px}
+.rg-mrow{display:grid;grid-template-columns:minmax(194px,2.5fr) repeat(6,minmax(70px,1fr));border-bottom:1px solid var(--light);min-height:52px;align-items:stretch;font-size:.9375rem}
+.rg-mrow>div:first-child{padding:4px 8px 4px var(--gutter);display:flex;align-items:center}
+.rg-mrow b,.rg-mrow button{font-size:.9375rem;font-weight:550;text-align:left;line-height:1.4}
+.rg-mrow button{min-height:38px;justify-content:flex-start;width:100%}
+.rg-mrow button[aria-expanded=true] svg{transform:rotate(90deg)}
+.rg-mrow:not(.rg-heading):hover{background:var(--panel)}
+.rg-heading{color:var(--secondary);font-size:.875rem;font-weight:550;position:sticky;top:0;z-index:2;background:#f7f7f7;min-height:42px;border-color:var(--line)}
+.rg-heading span{display:flex;align-items:center;justify-content:center}
+.rg-heading span:first-child{justify-content:flex-start;padding-left:var(--gutter)}
+.rg-mrow>:nth-child(2){border-right:1px solid var(--line)}
+.rg-group{justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--light);padding:0 var(--gutter);min-height:39px;font-size:.8125rem;color:var(--muted)}
+.rg-group span{font-weight:600;color:var(--secondary)}
+.rg-group label{cursor:pointer;min-height:35px}
+#rgList input[type=checkbox]{margin:0;flex:none}
+#rgList .rg-group input{height:16px;width:16px}
+.rg-cell,.rg-na{justify-content:center;position:relative;cursor:pointer}
+.rg-cell:has(input:enabled):hover{background:var(--neutral)}
+.rg-cell:has(input:disabled){cursor:default}
+.rg-na{display:grid;place-content:center;color:#aaa;cursor:default;font-size:.875rem}
+.rg-cell small{position:absolute;top:calc(50% + 9px);font-size:.75rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.rg-cell:has(input:indeterminate) input{transform:translateY(-3px)}
+.rg-cell.rg-changed{background:#ededed}
+.rg-cell.rg-changed:after{content:'';width:5px;height:5px;border-radius:50%;position:absolute;top:7px;right:9px;background:var(--body)}
+.rg-task .rg-changed{font-weight:650}
+.rg-tree{background:var(--panel);padding:0 var(--gutter) 0 48px;border-bottom:1px solid var(--line)}
+.rg-tree .rg-work:first-child{border:0}
+.rg-status{justify-content:space-between;font-size:.875rem;padding:13px var(--gutter);background:var(--panel);color:var(--muted);flex:none}
+#rgCount{font-weight:550;color:var(--ink)}
+dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
+.rg-confirm .dbody:has(.ax-inspect){padding:0}
+.rg-review{margin-top:17px;font-size:.9375rem;line-height:1.6}
+.rg-review section{padding:14px 0;border-top:1px solid var(--line);margin-top:13px}
+.rg-review h3{font-size:1rem;margin-bottom:8px}
+.rg-review section div{display:flex;gap:12px;align-items:baseline;margin:7px 0;font-size:.875rem}
+.rg-review section b{font-weight:600;font-size:.8125rem;background:var(--neutral);padding:2px 7px;border-radius:5px;flex:none}
+.rg-loss,#rgError{color:#a12f28}
+@container assigned (max-width:720px){
+ #records[data-section=grants]>.toolbar{grid-template-columns:1fr auto}
+ #records[data-section=grants] .global-search{grid-column:1/-1;grid-row:1}
+ .rg-grid{grid-template-columns:minmax(110px,30%) 1fr 42px 15px;gap:7px}
+ .rg-more .rg-work,.rg-more .rg-task{display:block}
+}
+@container assigned (max-width:500px){
+ #records[data-section=grants] #columns{display:none}
+ #records[data-section=grants] .toolbar{grid-template-columns:minmax(0,1fr) auto}
+ #records[data-section=grants] .record-actions .btn{padding-inline:7px;white-space:nowrap}
+ #records[data-section=grants] .record-actions svg{display:none}
+ .rg-grid{grid-template-columns:1fr 44px 15px}
+ .rg-badges{grid-column:1/-1;grid-row:2}
+ .rg-row small{display:inline;margin-left:6px}
+}
+@media(max-width:740px){
+ dialog.rg-dialog{max-width:100vw;width:100%;height:100dvh;max-height:100dvh;--gutter:14px;border-radius:0}
+ .rg-dialog .dtop,.rg-dialog .dbottom{padding:12px var(--gutter)}
+ .rg-dialog .dtop h2{font-size:1.2rem}
+ .rg-dialog .rg-path{padding-bottom:10px;font-size:.8125rem}
+ .rg-tools{display:grid;grid-template-columns:1fr auto;gap:8px;padding-block:10px}
+ .rg-tools .field{grid-column:1/-1;grid-row:1}
+ .rg-tools .toggle{justify-self:end;grid-column:2;grid-row:2;font-size:.8125rem}
+ .rg-tools .select{grid-row:2;max-width:100%}
+ .rg-tools select{width:100%}
+ #rgChanged{grid-column:1/-1;height:32px;font-size:.8125rem}
+ #rgHelp{font-size:.8125rem;padding-bottom:9px}
+ .rg-mrow{grid-template-columns:repeat(6,minmax(0,1fr));min-height:36px}
+ .rg-mrow>:first-child{grid-column:1/-1}
+ .rg-heading span:first-child{display:none}
+ .rg-heading{font-size:.8125rem}
+ .rg-mrow>div:first-child{padding-block:8px 0}
+ .rg-mrow button{min-height:28px}
+ .rg-cell{height:48px}
+ .rg-group{padding-block:3px}
+ .rg-status{align-items:flex-start;flex-direction:column;padding-block:9px;font-size:.8125rem;gap:4px}
+ .rg-tree{padding:0 var(--gutter)}
+ .rg-task,.rg-work{display:block}
+ .rg-task .api-card{margin-left:22px}
+ .rg-dialog .dbottom{padding-bottom:max(12px,env(safe-area-inset-bottom));flex-wrap:nowrap}
+ .rg-dialog .dbottom .btn{min-height:40px;padding:0 12px;white-space:nowrap}
+}
+@media(max-height:540px){
+ .rg-dialog .dbody{overflow-y:auto}
+ #rgList{flex:none;min-height:180px;height:50dvh}
+}
+
+
 </style>
 </head>
 <body>
@@ -2374,7 +2255,7 @@ dialog.resource-dialog{max-width:min(980px,calc(100vw - 32px));height:min(86dvh,
     <div class="infoBlock" id="info" hidden></div>
     <div class="record-block" id="records">
      <div class="toolbar">
-      <span class="select assigned-scope"><select id="assignedMenu" aria-label="리소스 메뉴 필터"></select><span data-icon="down"></span></span>
+      <span class="select assigned-scope"><select id="assignedMenu" aria-label="페이지 메뉴 필터"></select><span data-icon="down"></span></span>
       <div class="field global-search"><span data-icon="search"></span><input type="text" id="globalSearch" autocapitalize="off" autocomplete="off" spellcheck="false"><kbd id="globalKey">/</kbd><button id="globalX" class="ic" aria-label="검색 지우기" data-icon="x" hidden></button></div>
       <div class="record-actions" id="ownerActions"></div>
      </div>
@@ -2388,7 +2269,7 @@ dialog.resource-dialog{max-width:min(980px,calc(100vw - 32px));height:min(86dvh,
 </main>
 <section id="compareBox" class="lab-pop" popover="manual" aria-label="배치 비교 설정">
  <div class="lab-head"><h2>화면 배치 비교</h2><button id="labClose" aria-label="비교 닫기" class="ic"></button></div>
- <div id="menuDensity"><span>메뉴 수</span><button data-many="0">기본 6개</button><button data-many="1">확장 12개</button></div>
+ <div id="menuDensity"><span>메뉴 수</span><button data-many="0">기본 5개</button><button data-many="1">확장 11개</button></div>
  <div id="labChoices"></div>
  <div class="lab-bottom"><div><b id="labInfo"></b><small>Alt + 2 / 4</small></div><button id="saveLab" class="btn primary">기본 배치로 저장</button></div>
 </section>
@@ -2406,7 +2287,6 @@ dialog.resource-dialog{max-width:min(980px,calc(100vw - 32px));height:min(86dvh,
 'use strict';
 /* 예시 디렉터리. 사용자 식별자와 대상 식별자는 분리한다. */
 const kinds = {
- policy:{tab:'정책',icon:'clip',label:'정책',title:'정책'},
  org:      {tab:'조직 소속',icon:'tree',label:'대상 조직',title:'조직원',attached:'소속 중',add:'추가',remove:'제외'},
  platform: {tab:'플랫폼 멤버',icon:'layers',label:'플랫폼',title:'멤버',attached:'등록됨',add:'등록',remove:'제외'},
  role:     {tab:'역할 연결',icon:'shield',label:'역할',title:'사용자',attached:'연결됨',add:'연결',remove:'해제'},
@@ -2658,644 +2538,823 @@ function decide(run,index,actor,db=state.data){
 
 
 
-const resourceData={
- "internal/ops":{
-  pages:[
-   ["users","사용자 관리","사용자·조직"],
-   ["orgs","조직 관리","사용자·조직"],
-   ["platforms","플랫폼 관리","플랫폼·워크스페이스"],
-   ["workspaces","워크스페이스 관리","플랫폼·워크스페이스"],
-   ["roles","역할 관리","역할·권한"],
-   ["explore","권한 탐색","역할·권한"],
-   ["accounts","서비스 어카운트","서비스 연동"],
-   ["keys","API 키 관리","서비스 연동"],
-   ["approvals","결재 관리","결재·이력"],
-   ["history","변경 이력","결재·이력"]
+const pageDefinitions={
+ "internal/ops": [
+  [
+   "users",
+   "사용자 관리",
+   "사용자·조직",
+   [
+    ["a1","read","사용자 목록 조회","GET","/api/internal/ops/users","keyword page size","id nickname email total"],
+    ["a2","read","사용자 상세 조회","GET","/api/internal/ops/users/{id}","id","id nickname email updatedAt"],
+    ["a3","create","사용자 등록","POST","/api/internal/ops/users","nickname email","id createdAt"],
+    ["a4","update","사용자 수정","PATCH","/api/internal/ops/users/{id}","id nickname email","id updatedAt"],
+    ["a5","create","조직원 추가","POST","/api/internal/ops/organizations/{orgId}/users","orgId userId","orgId userId"],
+    ["a6","delete","조직원 제외","DELETE","/api/internal/ops/organizations/{orgId}/users/{userId}","orgId userId","removedAt"],
+    ["a7","read","변경 내역 검색","GET","/api/internal/ops/history","targetId from to","actor action changedAt"],
+    ["a8","read","변경 전후 비교","GET","/api/internal/ops/history/{eventId}","eventId","before after actor"],
+    ["export","download","사용자 목록 내보내기","POST","/api/internal/ops/users/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/internal/ops/users/exports/{fileId}","fileId","fileName content"]
+   ]
   ],
-  tasks:[
-   ["t1","사용자 조회","사용자·조직",["a1","a2"]],
-   ["t2","사용자 등록·수정","사용자·조직",["a2","a3","a4"]],
-   ["t3","소속 조직 변경","사용자·조직",["a2","a5","a6"]],
-   ["t4","사용자 변경 이력 조회","사용자·조직",["a7","a8"]],
-   ["t5","조직 조회","사용자·조직",["a9","a10"]],
-   ["t6","조직 생성·수정","사용자·조직",["a11","a12"]],
-   ["t7","조직원 관리","사용자·조직",["a13","a5","a6"]],
-   ["t8","조직 변경 이력 조회","사용자·조직",["a7","a8"]],
-   ["t9","플랫폼 조회","플랫폼·워크스페이스",["a14","a15"]],
-   ["t10","플랫폼 생성·수정","플랫폼·워크스페이스",["a16","a17"]],
-   ["t11","플랫폼 멤버 관리","플랫폼·워크스페이스",["a18","a19","a20"]],
-   ["t12","워크스페이스 조회","플랫폼·워크스페이스",["a21","a22"]],
-   ["t13","워크스페이스 생성·수정","플랫폼·워크스페이스",["a23","a24"]],
-   ["t14","역할 조회","역할·권한",["a25","a26"]],
-   ["t15","역할 생성·수정","역할·권한",["a27","a28"]],
-   ["t16","역할 정책 연결·해제","역할·권한",["a29","a30"]],
-   ["t17","역할 변경 이력 조회","역할·권한",["a7","a8"]],
-   ["t18","사용자 권한 조회","역할·권한",["a2","a31"]],
-   ["t19","조직 권한 조회","역할·권한",["a10","a32"]],
-   ["t20","권한 경로 조회","역할·권한",["a33","a34"]],
-   ["t21","서비스 어카운트 조회","서비스 연동",["a35","a36"]],
-   ["t22","서비스 어카운트 등록·수정","서비스 연동",["a37","a38"]],
-   ["t23","API 키 조회","서비스 연동",["a39","a40"]],
-   ["t24","API 키 발급 요청","서비스 연동",["a41","a42"]],
-   ["t25","API 키 교체·폐기 요청","서비스 연동",["a43","a44"]],
-   ["t26","결재 내역 조회","결재·이력",["a45","a46"]],
-   ["t27","결재 템플릿 관리","결재·이력",["a47","a48"]],
-   ["t28","결재 요청","결재·이력",["a49","a50"]],
-   ["t29","변경 이력 조회","결재·이력",["a7","a8"]],
-   ["t30","변경 이력 다운로드","결재·이력",["a51","a52"]]
+  [
+   "orgs",
+   "조직 관리",
+   "사용자·조직",
+   [
+    ["a5","create","조직원 추가","POST","/api/internal/ops/organizations/{orgId}/users","orgId userId","orgId userId"],
+    ["a6","delete","조직원 제외","DELETE","/api/internal/ops/organizations/{orgId}/users/{userId}","orgId userId","removedAt"],
+    ["a7","read","변경 내역 검색","GET","/api/internal/ops/history","targetId from to","actor action changedAt"],
+    ["a8","read","변경 전후 비교","GET","/api/internal/ops/history/{eventId}","eventId","before after actor"],
+    ["a9","read","조직 목록 조회","GET","/api/internal/ops/organizations","keyword page size","id name parentId total"],
+    ["a10","read","조직 상세 조회","GET","/api/internal/ops/organizations/{id}","id","id name parentId updatedAt"],
+    ["a11","create","조직 등록","POST","/api/internal/ops/organizations","name parentId","id createdAt"],
+    ["a12","update","조직 수정","PATCH","/api/internal/ops/organizations/{id}","id name parentId","id updatedAt"],
+    ["a13","read","조직원 목록 조회","GET","/api/internal/ops/organizations/{orgId}/users","orgId keyword","userId nickname email"],
+    ["export","download","조직 목록 내보내기","POST","/api/internal/ops/orgs/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/internal/ops/orgs/exports/{fileId}","fileId","fileName content"]
+   ]
   ],
-  related:[
-   ["users","t1"],
-   ["users","t2"],
-   ["users","t3"],
-   ["users","t4"],
-   ["orgs","t5"],
-   ["orgs","t6"],
-   ["orgs","t7"],
-   ["orgs","t8"],
-   ["platforms","t9"],
-   ["platforms","t10"],
-   ["platforms","t11"],
-   ["workspaces","t12"],
-   ["workspaces","t13"],
-   ["roles","t14"],
-   ["roles","t15"],
-   ["roles","t16"],
-   ["roles","t17"],
-   ["explore","t18"],
-   ["explore","t19"],
-   ["explore","t20"],
-   ["accounts","t21"],
-   ["accounts","t22"],
-   ["keys","t23"],
-   ["keys","t24"],
-   ["keys","t25"],
-   ["approvals","t26"],
-   ["approvals","t27"],
-   ["approvals","t28"],
-   ["history","t29"],
-   ["history","t30"]
+  [
+   "platforms",
+   "플랫폼 관리",
+   "플랫폼·워크스페이스",
+   [
+    ["a14","read","플랫폼 목록 조회","GET","/api/internal/ops/platforms","keyword page size","id name code total"],
+    ["a15","read","플랫폼 상세 조회","GET","/api/internal/ops/platforms/{id}","id","id name code updatedAt"],
+    ["a16","create","플랫폼 등록","POST","/api/internal/ops/platforms","name code","id createdAt"],
+    ["a17","update","플랫폼 수정","PATCH","/api/internal/ops/platforms/{id}","id name code","id updatedAt"],
+    ["a18","read","멤버 조회","GET","/api/internal/ops/platforms/{id}/members","id keyword","nickname email"],
+    ["a19","create","멤버 등록","POST","/api/internal/ops/platforms/{id}/members","id userId","userId joinedAt"],
+    ["a20","delete","멤버 제외","DELETE","/api/internal/ops/platforms/{id}/members/{userId}","id userId","removedAt"]
+   ]
   ],
-  actions:[
-   ["a1","사용자 목록 조회","GET","/api/internal/ops/users","keyword page size","id nickname email total"],
-   ["a2","사용자 상세 조회","GET","/api/internal/ops/users/{id}","id","id nickname email updatedAt"],
-   ["a3","사용자 등록","POST","/api/internal/ops/users","nickname email","id createdAt"],
-   ["a4","사용자 수정","PATCH","/api/internal/ops/users/{id}","id nickname email","id updatedAt"],
-   ["a5","조직원 추가","POST","/api/internal/ops/organizations/{orgId}/users","orgId userId","orgId userId"],
-   ["a6","조직원 제외","DELETE","/api/internal/ops/organizations/{orgId}/users/{userId}","orgId userId","removedAt"],
-   ["a7","변경 내역 검색","GET","/api/internal/ops/history","targetId from to","actor action changedAt"],
-   ["a8","변경 전후 비교","GET","/api/internal/ops/history/{eventId}","eventId","before after actor"],
-   ["a9","조직 목록 조회","GET","/api/internal/ops/organizations","keyword page size","id name parentId total"],
-   ["a10","조직 상세 조회","GET","/api/internal/ops/organizations/{id}","id","id name parentId updatedAt"],
-   ["a11","조직 등록","POST","/api/internal/ops/organizations","name parentId","id createdAt"],
-   ["a12","조직 수정","PATCH","/api/internal/ops/organizations/{id}","id name parentId","id updatedAt"],
-   ["a13","조직원 목록 조회","GET","/api/internal/ops/organizations/{orgId}/users","orgId keyword","userId nickname email"],
-   ["a14","플랫폼 목록 조회","GET","/api/internal/ops/platforms","keyword page size","id name code total"],
-   ["a15","플랫폼 상세 조회","GET","/api/internal/ops/platforms/{id}","id","id name code updatedAt"],
-   ["a16","플랫폼 등록","POST","/api/internal/ops/platforms","name code","id createdAt"],
-   ["a17","플랫폼 수정","PATCH","/api/internal/ops/platforms/{id}","id name code","id updatedAt"],
-   ["a18","멤버 조회","GET","/api/internal/ops/platforms/{id}/members","id keyword","nickname email"],
-   ["a19","멤버 등록","POST","/api/internal/ops/platforms/{id}/members","id userId","userId joinedAt"],
-   ["a20","멤버 제외","DELETE","/api/internal/ops/platforms/{id}/members/{userId}","id userId","removedAt"],
-   ["a21","워크스페이스 목록 조회","GET","/api/internal/ops/workspaces","keyword page size","id name platformId total"],
-   ["a22","워크스페이스 상세 조회","GET","/api/internal/ops/workspaces/{id}","id","id name platformId updatedAt"],
-   ["a23","워크스페이스 등록","POST","/api/internal/ops/workspaces","name platformId","id createdAt"],
-   ["a24","워크스페이스 수정","PATCH","/api/internal/ops/workspaces/{id}","id name platformId","id updatedAt"],
-   ["a25","역할 목록 조회","GET","/api/internal/ops/roles","keyword page size","id workspaceId name total"],
-   ["a26","역할 상세 조회","GET","/api/internal/ops/roles/{id}","id","id workspaceId name updatedAt"],
-   ["a27","역할 등록","POST","/api/internal/ops/roles","workspaceId name","id createdAt"],
-   ["a28","역할 수정","PATCH","/api/internal/ops/roles/{id}","id workspaceId name","id updatedAt"],
-   ["a29","역할 정책 연결","POST","/api/internal/ops/roles/{id}/policies","id policyId","policyId"],
-   ["a30","역할 정책 해제","DELETE","/api/internal/ops/roles/{id}/policies/{policyId}","id policyId","removedAt"],
-   ["a31","사용자별 역할 조회","GET","/api/internal/ops/users/{id}/roles","id","roleId workspaceId"],
-   ["a32","조직별 역할 조회","GET","/api/internal/ops/organizations/{id}/roles","id","roleId workspaceId"],
-   ["a33","권한 경로 목록 조회","GET","/api/internal/ops/permission-paths","keyword page size","id roleId pageId taskId actionId total"],
-   ["a34","권한 경로 상세 조회","GET","/api/internal/ops/permission-paths/{id}","id","id roleId pageId taskId actionId updatedAt"],
-   ["a35","서비스 어카운트 목록 조회","GET","/api/internal/ops/service-accounts","keyword page size","id name ownerId total"],
-   ["a36","서비스 어카운트 상세 조회","GET","/api/internal/ops/service-accounts/{id}","id","id name ownerId updatedAt"],
-   ["a37","서비스 어카운트 등록","POST","/api/internal/ops/service-accounts","name ownerId","id createdAt"],
-   ["a38","서비스 어카운트 수정","PATCH","/api/internal/ops/service-accounts/{id}","id name ownerId","id updatedAt"],
-   ["a39","API 키 목록 조회","GET","/api/internal/ops/api-keys","keyword page size","id accountId serviceId status total"],
-   ["a40","API 키 상세 조회","GET","/api/internal/ops/api-keys/{id}","id","id accountId serviceId status updatedAt"],
-   ["a41","발급 대상 서비스 조회","GET","/api/internal/ops/services","keyword","serviceId name"],
-   ["a42","키 발급 신청","POST","/api/internal/ops/api-keys/requests","accountId serviceId reason","requestId status createdAt"],
-   ["a43","키 교체 신청","POST","/api/internal/ops/api-keys/{keyId}/rotate","keyId reason","requestId status"],
-   ["a44","키 폐기 신청","POST","/api/internal/ops/api-keys/{keyId}/revoke","keyId reason","requestId status"],
-   ["a45","결재 목록 조회","GET","/api/internal/ops/approvals","keyword page size","id requester status total"],
-   ["a46","결재 상세 조회","GET","/api/internal/ops/approvals/{id}","id","id requester status updatedAt"],
-   ["a47","결재 템플릿 등록","POST","/api/internal/ops/templates","name steps","id createdAt"],
-   ["a48","결재 템플릿 수정","PATCH","/api/internal/ops/templates/{id}","id name steps","id updatedAt"],
-   ["a49","결재 템플릿 목록 조회","GET","/api/internal/ops/templates","keyword page size","id name total"],
-   ["a50","결재 상신","POST","/api/internal/ops/approvals","templateId reason","requestId status"],
-   ["a51","다운로드 요청","POST","/api/internal/ops/history/exports","from to format","exportId status"],
-   ["a52","파일 조회","GET","/api/internal/ops/history/exports/{exportId}","exportId","fileName downloadUrl"]
+  [
+   "workspaces",
+   "워크스페이스 관리",
+   "플랫폼·워크스페이스",
+   [
+    ["a21","read","워크스페이스 목록 조회","GET","/api/internal/ops/workspaces","keyword page size","id name platformId total"],
+    ["a22","read","워크스페이스 상세 조회","GET","/api/internal/ops/workspaces/{id}","id","id name platformId updatedAt"],
+    ["a23","create","워크스페이스 등록","POST","/api/internal/ops/workspaces","name platformId","id createdAt"],
+    ["a24","update","워크스페이스 수정","PATCH","/api/internal/ops/workspaces/{id}","id name platformId","id updatedAt"],
+    ["remove","delete","워크스페이스 삭제","DELETE","/api/internal/ops/workspaces/{id}","id","deletedAt"]
+   ]
+  ],
+  [
+   "roles",
+   "역할 관리",
+   "역할·권한",
+   [
+    ["a7","read","변경 내역 검색","GET","/api/internal/ops/history","targetId from to","actor action changedAt"],
+    ["a8","read","변경 전후 비교","GET","/api/internal/ops/history/{eventId}","eventId","before after actor"],
+    ["a25","read","역할 목록 조회","GET","/api/internal/ops/roles","keyword page size","id workspaceId name total"],
+    ["a26","read","역할 상세 조회","GET","/api/internal/ops/roles/{id}","id","id workspaceId name updatedAt"],
+    ["a27","create","역할 등록","POST","/api/internal/ops/roles","workspaceId name","id createdAt"],
+    ["a28","update","역할 수정","PATCH","/api/internal/ops/roles/{id}","id workspaceId name","id updatedAt"],
+    ["a29","create","역할 권한 부여","POST","/api/internal/ops/roles/{id}/permissions","id pageId taskIds","roleId permissionIds"],
+    ["a30","delete","역할 권한 회수","DELETE","/api/internal/ops/roles/{id}/permissions/{permissionId}","id pageId taskIds","roleId permissionIds"],
+    ["export","download","역할 목록 내보내기","POST","/api/internal/ops/roles/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/internal/ops/roles/exports/{fileId}","fileId","fileName content"]
+   ]
+  ],
+  [
+   "explore",
+   "권한 탐색",
+   "역할·권한",
+   [
+    ["a2","read","사용자 상세 조회","GET","/api/internal/ops/users/{id}","id","id nickname email updatedAt"],
+    ["a10","read","조직 상세 조회","GET","/api/internal/ops/organizations/{id}","id","id name parentId updatedAt"],
+    ["a31","read","사용자별 역할 조회","GET","/api/internal/ops/users/{id}/roles","id","roleId workspaceId"],
+    ["a32","read","조직별 역할 조회","GET","/api/internal/ops/organizations/{id}/roles","id","roleId workspaceId"],
+    ["a33","read","권한 경로 목록 조회","GET","/api/internal/ops/permission-paths","keyword page size","id roleId pageId taskId actionId total"],
+    ["a34","read","권한 경로 상세 조회","GET","/api/internal/ops/permission-paths/{id}","id","id roleId pageId taskId actionId updatedAt"]
+   ]
+  ],
+  [
+   "accounts",
+   "서비스 어카운트",
+   "서비스 연동",
+   [
+    ["a35","read","서비스 어카운트 목록 조회","GET","/api/internal/ops/service-accounts","keyword page size","id name ownerId total"],
+    ["a36","read","서비스 어카운트 상세 조회","GET","/api/internal/ops/service-accounts/{id}","id","id name ownerId updatedAt"],
+    ["a37","create","서비스 어카운트 등록","POST","/api/internal/ops/service-accounts","name ownerId","id createdAt"],
+    ["a38","update","서비스 어카운트 수정","PATCH","/api/internal/ops/service-accounts/{id}","id name ownerId","id updatedAt"],
+    ["remove","delete","서비스 어카운트 삭제","DELETE","/api/internal/ops/accounts/{id}","id","deletedAt"]
+   ]
+  ],
+  [
+   "keys",
+   "API 키 관리",
+   "서비스 연동",
+   [
+    ["a39","read","API 키 목록 조회","GET","/api/internal/ops/api-keys","keyword page size","id accountId serviceId status total"],
+    ["a40","read","API 키 상세 조회","GET","/api/internal/ops/api-keys/{id}","id","id accountId serviceId status updatedAt"],
+    ["a41","read","발급 대상 서비스 조회","GET","/api/internal/ops/services","keyword","serviceId name"],
+    ["a42","create","키 발급 신청","POST","/api/internal/ops/api-keys/requests","accountId serviceId reason","requestId status createdAt"],
+    ["a43","update","키 교체 신청","POST","/api/internal/ops/api-keys/{keyId}/rotate","keyId reason","requestId status"],
+    ["a44","delete","키 폐기 신청","POST","/api/internal/ops/api-keys/{keyId}/revoke","keyId reason","requestId status"]
+   ]
+  ],
+  [
+   "approvals",
+   "결재 관리",
+   "결재·이력",
+   [
+    ["a45","read","결재 목록 조회","GET","/api/internal/ops/approvals","keyword page size","id requester status total"],
+    ["a46","read","결재 상세 조회","GET","/api/internal/ops/approvals/{id}","id","id requester status updatedAt"],
+    ["a47","create","결재 템플릿 등록","POST","/api/internal/ops/templates","name steps","id createdAt"],
+    ["a48","update","결재 템플릿 수정","PATCH","/api/internal/ops/templates/{id}","id name steps","id updatedAt"],
+    ["a49","read","결재 템플릿 목록 조회","GET","/api/internal/ops/templates","keyword page size","id name total"],
+    ["a50","create","결재 상신","POST","/api/internal/ops/approvals","templateId reason","requestId status"]
+   ]
+  ],
+  [
+   "history",
+   "변경 이력",
+   "결재·이력",
+   [
+    ["a7","read","변경 내역 검색","GET","/api/internal/ops/history","targetId from to","actor action changedAt"],
+    ["a8","read","변경 전후 비교","GET","/api/internal/ops/history/{eventId}","eventId","before after actor"],
+    ["a51","download","다운로드 요청","POST","/api/internal/ops/history/exports","from to format","exportId status"],
+    ["a52","download","파일 조회","GET","/api/internal/ops/history/exports/{exportId}","exportId","fileName downloadUrl"]
+   ]
+  ]
+ ],
+ "internal/security": [
+  [
+   "reviews",
+   "접근 권한 검토",
+   "권한 심사",
+   [
+    ["a1","read","검토 대상 목록 조회","GET","/api/internal/security/reviews","keyword page size","id userId roleId total"],
+    ["a2","read","검토 대상 상세 조회","GET","/api/internal/security/reviews/{id}","id","id userId roleId updatedAt"],
+    ["a3","update","승인","POST","/api/internal/security/reviews/{id}/approve","id comment","requestId status"],
+    ["a4","update","반려","POST","/api/internal/security/reviews/{id}/reject","id comment","requestId status"],
+    ["a5","download","다운로드 요청","POST","/api/internal/security/reviews/exports","from to format","exportId status"],
+    ["a6","download","파일 조회","GET","/api/internal/security/reviews/exports/{exportId}","exportId","fileName downloadUrl"]
+   ]
+  ],
+  [
+   "exceptions",
+   "예외 권한",
+   "권한 심사",
+   [
+    ["a7","read","예외 권한 목록 조회","GET","/api/internal/security/exceptions","keyword page size","id userId expiresAt total"],
+    ["a8","read","예외 권한 상세 조회","GET","/api/internal/security/exceptions/{id}","id","id userId expiresAt updatedAt"],
+    ["a9","update","예외 승인","POST","/api/internal/security/exceptions/{id}/approve","id expiresAt","requestId status"],
+    ["a10","delete","예외 회수","DELETE","/api/internal/security/exceptions/{id}","id","removedAt"],
+    ["a11","read","변경 내역 검색","GET","/api/internal/security/history","targetId from to","actor action changedAt"],
+    ["a12","read","변경 전후 비교","GET","/api/internal/security/history/{eventId}","eventId","before after actor"]
+   ]
+  ],
+  [
+   "policies",
+   "보안 정책",
+   "보안 운영",
+   [
+    ["a11","read","변경 내역 검색","GET","/api/internal/security/history","targetId from to","actor action changedAt"],
+    ["a12","read","변경 전후 비교","GET","/api/internal/security/history/{eventId}","eventId","before after actor"],
+    ["a13","read","정책 목록 조회","GET","/api/internal/security/policies","keyword page size","id name rule total"],
+    ["a14","read","정책 상세 조회","GET","/api/internal/security/policies/{id}","id","id name rule updatedAt"],
+    ["a15","create","정책 등록","POST","/api/internal/security/policies","name rule","id createdAt"],
+    ["a16","update","정책 수정","PATCH","/api/internal/security/policies/{id}","id name rule","id updatedAt"]
+   ]
+  ],
+  [
+   "audits",
+   "접근 감사",
+   "보안 운영",
+   [
+    ["a17","read","접근 이력 목록 조회","GET","/api/internal/security/audits","keyword page size","id actor path result total"],
+    ["a18","read","접근 이력 상세 조회","GET","/api/internal/security/audits/{id}","id","id actor path result updatedAt"],
+    ["a19","download","다운로드 요청","POST","/api/internal/security/audits/exports","from to format","exportId status"],
+    ["a20","download","파일 조회","GET","/api/internal/security/audits/exports/{exportId}","exportId","fileName downloadUrl"]
+   ]
+  ],
+  [
+   "alerts",
+   "보안 알림",
+   "보안 운영",
+   [
+    ["a21","read","알림 목록 조회","GET","/api/internal/security/alerts","keyword page size","id subject severity total"],
+    ["a22","read","알림 상세 조회","GET","/api/internal/security/alerts/{id}","id","id subject severity updatedAt"],
+    ["a23","create","알림 규칙 등록","POST","/api/internal/security/alert-rules","name severity","id createdAt"],
+    ["a24","update","알림 규칙 수정","PATCH","/api/internal/security/alert-rules/{id}","id name severity","id updatedAt"],
+    ["remove","delete","보안 알림 삭제","DELETE","/api/internal/security/alerts/{id}","id","deletedAt"]
+   ]
+  ]
+ ],
+ "commerce/ops": [
+  [
+   "orders",
+   "주문 관리",
+   "주문·배송",
+   [
+    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total"],
+    ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
+    ["a3","update","주문 정보 수정","PATCH","/api/commerce/ops/orders/{id}","id memo","id updatedAt"],
+    ["a4","delete","취소 처리","POST","/api/commerce/ops/orders/{id}/cancel","id reason","requestId status"],
+    ["a5","update","배송지 수정","PATCH","/api/commerce/ops/orders/{id}/address","id address postalCode","id updatedAt"],
+    ["export","download","주문 목록 내보내기","POST","/api/commerce/ops/orders/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/commerce/ops/orders/exports/{fileId}","fileId","fileName content"]
+   ]
+  ],
+  [
+   "deliveries",
+   "배송 관리",
+   "주문·배송",
+   [
+    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total"],
+    ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
+    ["a5","update","배송지 수정","PATCH","/api/commerce/ops/orders/{id}/address","id address postalCode","id updatedAt"],
+    ["a6","read","배송 목록 조회","GET","/api/commerce/ops/deliveries","keyword page size","id orderId status total"],
+    ["a7","read","배송 상세 조회","GET","/api/commerce/ops/deliveries/{id}","id","id orderId status updatedAt"],
+    ["a8","create","송장 등록","POST","/api/commerce/ops/invoices","orderId trackingNo","id createdAt"],
+    ["a9","update","송장 수정","PATCH","/api/commerce/ops/invoices/{id}","id orderId trackingNo","id updatedAt"],
+    ["export","download","배송 목록 내보내기","POST","/api/commerce/ops/deliveries/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/commerce/ops/deliveries/exports/{fileId}","fileId","fileName content"]
+   ]
+  ],
+  [
+   "returns",
+   "반품·교환",
+   "주문·배송",
+   [
+    ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
+    ["a10","read","반품 목록 조회","GET","/api/commerce/ops/returns","keyword page size","id orderId status total"],
+    ["a11","read","반품 상세 조회","GET","/api/commerce/ops/returns/{id}","id","id orderId status updatedAt"],
+    ["a12","create","반품 신청","POST","/api/commerce/ops/returns","orderId reason","requestId status"],
+    ["a13","update","환불 처리","POST","/api/commerce/ops/returns/{id}/refund","id amount","requestId status"]
+   ]
+  ],
+  [
+   "customers",
+   "고객 관리",
+   "고객 상담",
+   [
+    ["a14","read","고객 목록 조회","GET","/api/commerce/ops/customers","keyword page size","id customerId nickname total"],
+    ["a15","read","고객 상세 조회","GET","/api/commerce/ops/customers/{id}","id","id customerId nickname updatedAt"],
+    ["a16","update","고객 정보 수정","PATCH","/api/commerce/ops/customers/{id}","id nickname","id updatedAt"],
+    ["a17","read","상담 목록 조회","GET","/api/commerce/ops/tickets","keyword page size","id customerId subject status total"],
+    ["a18","read","상담 상세 조회","GET","/api/commerce/ops/tickets/{id}","id","id customerId subject status updatedAt"],
+    ["export","download","고객 목록 내보내기","POST","/api/commerce/ops/customers/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/commerce/ops/customers/exports/{fileId}","fileId","fileName content"]
+   ]
+  ],
+  [
+   "help",
+   "상담 처리",
+   "고객 상담",
+   [
+    ["a1","read","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total"],
+    ["a2","read","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
+    ["a14","read","고객 목록 조회","GET","/api/commerce/ops/customers","keyword page size","id customerId nickname total"],
+    ["a15","read","고객 상세 조회","GET","/api/commerce/ops/customers/{id}","id","id customerId nickname updatedAt"],
+    ["a17","read","상담 목록 조회","GET","/api/commerce/ops/tickets","keyword page size","id customerId subject status total"],
+    ["a18","read","상담 상세 조회","GET","/api/commerce/ops/tickets/{id}","id","id customerId subject status updatedAt"],
+    ["a19","create","상담 등록","POST","/api/commerce/ops/tickets","customerId subject memo","id createdAt"],
+    ["a20","update","상담 수정","PATCH","/api/commerce/ops/tickets/{id}","id customerId subject memo","id updatedAt"]
+   ]
+  ],
+  [
+   "goods",
+   "상품 관리",
+   "상품·재고",
+   [
+    ["a21","read","상품 목록 조회","GET","/api/commerce/ops/products","keyword page size","id name price total"],
+    ["a22","read","상품 상세 조회","GET","/api/commerce/ops/products/{id}","id","id name price updatedAt"],
+    ["a23","create","상품 등록","POST","/api/commerce/ops/products","name price","id createdAt"],
+    ["a24","update","상품 수정","PATCH","/api/commerce/ops/products/{id}","id name price","id updatedAt"],
+    ["a25","update","재고 수량 수정","PATCH","/api/commerce/ops/products/{id}/stock","id quantity","id updatedAt"],
+    ["export","download","상품 목록 내보내기","POST","/api/commerce/ops/goods/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/commerce/ops/goods/exports/{fileId}","fileId","fileName content"],
+    ["remove","delete","상품 삭제","DELETE","/api/commerce/ops/goods/{id}","id","deletedAt"]
+   ]
+  ]
+ ],
+ "commerce/settle": [
+  [
+   "settle",
+   "정산 관리",
+   "정산·지급",
+   [
+    ["a1","read","정산 목록 조회","GET","/api/commerce/settle/settlements","keyword page size","id month amount total"],
+    ["a2","read","정산 상세 조회","GET","/api/commerce/settle/settlements/{id}","id","id month amount updatedAt"],
+    ["a3","read","정산액 확인","GET","/api/commerce/settle/settlements/{id}/amount","id","total fees"],
+    ["a4","update","확정 처리","POST","/api/commerce/settle/settlements/{id}/confirm","id","requestId status"],
+    ["a5","download","다운로드 요청","POST","/api/commerce/settle/settlements/exports","from to format","exportId status"],
+    ["a6","download","파일 조회","GET","/api/commerce/settle/settlements/exports/{exportId}","exportId","fileName downloadUrl"]
+   ]
+  ],
+  [
+   "payout",
+   "지급 관리",
+   "정산·지급",
+   [
+    ["a7","read","지급 목록 조회","GET","/api/commerce/settle/payouts","keyword page size","id amount status total"],
+    ["a8","read","지급 상세 조회","GET","/api/commerce/settle/payouts/{id}","id","id amount status updatedAt"],
+    ["a9","update","지급 보류","POST","/api/commerce/settle/payouts/{id}/hold","id reason","requestId status"],
+    ["a10","update","보류 해제","POST","/api/commerce/settle/payouts/{id}/release","id","requestId status"]
+   ]
+  ],
+  [
+   "invoice",
+   "세금계산서",
+   "세무·매출",
+   [
+    ["a11","read","세금계산서 목록 조회","GET","/api/commerce/settle/invoices","keyword page size","id companyId amount total"],
+    ["a12","read","세금계산서 상세 조회","GET","/api/commerce/settle/invoices/{id}","id","id companyId amount updatedAt"],
+    ["a13","read","사업자 목록 조회","GET","/api/commerce/settle/companies","keyword page size","id name total"],
+    ["a14","create","발행 신청","POST","/api/commerce/settle/invoices","companyId amount","requestId status"],
+    ["a15","download","다운로드 요청","POST","/api/commerce/settle/invoices/exports","from to format","exportId status"],
+    ["a16","download","파일 조회","GET","/api/commerce/settle/invoices/exports/{exportId}","exportId","fileName downloadUrl"]
+   ]
+  ],
+  [
+   "reports",
+   "매출 보고서",
+   "세무·매출",
+   [
+    ["a17","read","매출 목록 조회","GET","/api/commerce/settle/sales","keyword page size","id month total total"],
+    ["a18","read","매출 상세 조회","GET","/api/commerce/settle/sales/{id}","id","id month total updatedAt"],
+    ["a19","download","다운로드 요청","POST","/api/commerce/settle/sales/exports","from to format","exportId status"],
+    ["a20","download","파일 조회","GET","/api/commerce/settle/sales/exports/{exportId}","exportId","fileName downloadUrl"]
+   ]
+  ]
+ ],
+ "partner/ops": [
+  [
+   "members",
+   "파트너 멤버",
+   "입점 운영",
+   [
+    ["a1","read","멤버 목록 조회","GET","/api/partner/ops/members","keyword page size","id nickname email total"],
+    ["a2","read","멤버 상세 조회","GET","/api/partner/ops/members/{id}","id","id nickname email updatedAt"],
+    ["a3","create","멤버 등록","POST","/api/partner/ops/members","nickname email","id createdAt"],
+    ["a4","update","멤버 수정","PATCH","/api/partner/ops/members/{id}","id nickname email","id updatedAt"],
+    ["a5","read","소속 목록 조회","GET","/api/partner/ops/groups","keyword page size","id name total"],
+    ["a6","update","멤버 소속 수정","PATCH","/api/partner/ops/members/{id}/group","id groupId","id updatedAt"],
+    ["export","download","파트너 멤버 목록 내보내기","POST","/api/partner/ops/members/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/partner/ops/members/exports/{fileId}","fileId","fileName content"]
+   ]
+  ],
+  [
+   "products",
+   "입점 상품",
+   "입점 운영",
+   [
+    ["a7","read","상품 목록 조회","GET","/api/partner/ops/products","keyword page size","id name price total"],
+    ["a8","read","상품 상세 조회","GET","/api/partner/ops/products/{id}","id","id name price updatedAt"],
+    ["a9","create","상품 등록","POST","/api/partner/ops/products","name price","id createdAt"],
+    ["a10","update","상품 수정","PATCH","/api/partner/ops/products/{id}","id name price","id updatedAt"],
+    ["export","download","입점 상품 목록 내보내기","POST","/api/partner/ops/products/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/partner/ops/products/exports/{fileId}","fileId","fileName content"],
+    ["remove","delete","입점 상품 삭제","DELETE","/api/partner/ops/products/{id}","id","deletedAt"]
+   ]
+  ],
+  [
+   "connections",
+   "연동 관리",
+   "서비스 연동",
+   [
+    ["a11","read","연동 상태 목록 조회","GET","/api/partner/ops/connections","keyword page size","id serviceId status total"],
+    ["a12","read","연동 상태 상세 조회","GET","/api/partner/ops/connections/{id}","id","id serviceId status updatedAt"],
+    ["a13","create","연동 설정 등록","POST","/api/partner/ops/connections","serviceId enabled","id createdAt"],
+    ["a14","update","연동 설정 수정","PATCH","/api/partner/ops/connections/{id}","id serviceId enabled","id updatedAt"]
+   ]
+  ],
+  [
+   "keys",
+   "연동 키 관리",
+   "서비스 연동",
+   [
+    ["a15","read","연동 키 목록 조회","GET","/api/partner/ops/keys","keyword page size","id serviceId status total"],
+    ["a16","read","연동 키 상세 조회","GET","/api/partner/ops/keys/{id}","id","id serviceId status updatedAt"],
+    ["a17","create","연동 키 발급","POST","/api/partner/ops/keys","serviceId","requestId status"],
+    ["a18","update","연동 키 교체","POST","/api/partner/ops/keys/{id}/rotate","id","requestId status"]
+   ]
+  ],
+  [
+   "logs",
+   "연동 이력",
+   "서비스 연동",
+   [
+    ["a19","read","연동 이력 목록 조회","GET","/api/partner/ops/logs","keyword page size","id serviceId result total"],
+    ["a20","read","연동 이력 상세 조회","GET","/api/partner/ops/logs/{id}","id","id serviceId result updatedAt"],
+    ["a21","download","다운로드 요청","POST","/api/partner/ops/logs/exports","from to format","exportId status"],
+    ["a22","download","파일 조회","GET","/api/partner/ops/logs/exports/{exportId}","exportId","fileName downloadUrl"]
+   ]
+  ]
+ ],
+ "partner/partner": [
+  [
+   "companies",
+   "제휴사 관리",
+   "제휴사 심사",
+   [
+    ["a1","read","제휴사 목록 조회","GET","/api/partner/partner/companies","keyword page size","id name ownerId total"],
+    ["a2","read","제휴사 상세 조회","GET","/api/partner/partner/companies/{id}","id","id name ownerId updatedAt"],
+    ["a3","create","제휴사 등록","POST","/api/partner/partner/companies","name","id createdAt"],
+    ["a4","update","제휴사 수정","PATCH","/api/partner/partner/companies/{id}","id name","id updatedAt"],
+    ["a5","read","담당자 목록 조회","GET","/api/partner/partner/contacts","keyword page size","id nickname total"],
+    ["a6","update","제휴사 담당자 수정","PATCH","/api/partner/partner/companies/{id}/owner","id ownerId","id updatedAt"],
+    ["export","download","제휴사 목록 내보내기","POST","/api/partner/partner/companies/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/partner/partner/companies/exports/{fileId}","fileId","fileName content"]
+   ]
+  ],
+  [
+   "evaluation",
+   "제휴 심사",
+   "제휴사 심사",
+   [
+    ["a7","read","제휴 심사 목록 조회","GET","/api/partner/partner/reviews","keyword page size","id companyId result total"],
+    ["a8","read","제휴 심사 상세 조회","GET","/api/partner/partner/reviews/{id}","id","id companyId result updatedAt"],
+    ["a9","read","계약 상세 조회","GET","/api/partner/partner/contracts/{id}","id","id companyId name status updatedAt"],
+    ["a10","create","심사 신청","POST","/api/partner/partner/reviews","companyId contractId","requestId status"],
+    ["a11","create","심사 결과 등록","POST","/api/partner/partner/results","reviewId result","id createdAt"],
+    ["a12","update","심사 결과 수정","PATCH","/api/partner/partner/results/{id}","id reviewId result","id updatedAt"]
+   ]
+  ],
+  [
+   "contracts",
+   "계약 관리",
+   "계약·문서",
+   [
+    ["a9","read","계약 상세 조회","GET","/api/partner/partner/contracts/{id}","id","id companyId name status updatedAt"],
+    ["a13","read","계약 목록 조회","GET","/api/partner/partner/contracts","keyword page size","id companyId name status total"],
+    ["a14","create","계약 등록","POST","/api/partner/partner/contracts","companyId name","id createdAt"],
+    ["a15","update","계약 수정","PATCH","/api/partner/partner/contracts/{id}","id companyId name","id updatedAt"],
+    ["a16","delete","종료 처리","POST","/api/partner/partner/contracts/{id}/close","id reason","requestId status"],
+    ["export","download","계약 목록 내보내기","POST","/api/partner/partner/contracts/exports","filter format","fileId"],
+    ["file","download","내보낸 파일 다운로드","GET","/api/partner/partner/contracts/exports/{fileId}","fileId","fileName content"]
+   ]
+  ],
+  [
+   "files",
+   "계약 문서",
+   "계약·문서",
+   [
+    ["a9","read","계약 상세 조회","GET","/api/partner/partner/contracts/{id}","id","id companyId name status updatedAt"],
+    ["a13","read","계약 목록 조회","GET","/api/partner/partner/contracts","keyword page size","id companyId name status total"],
+    ["a17","download","계약서 파일 조회","GET","/api/partner/partner/contracts/{id}/file","id","filename downloadUrl"],
+    ["a18","create","첨부 등록","POST","/api/partner/partner/contracts/{id}/attachments","id fileId","requestId status"]
+   ]
+  ]
+ ]
+};
+const initialRights={
+ "role/internal/ops/admin": {
+  "users": [
+   "a1",
+   "a2",
+   "a3",
+   "a4",
+   "a5",
+   "a6"
+  ],
+  "orgs": [
+   "a5",
+   "a6",
+   "a9",
+   "a10",
+   "a11",
+   "a12",
+   "a13"
+  ],
+  "platforms": [
+   "a14",
+   "a15"
+  ],
+  "roles": [
+   "a25",
+   "a26"
+  ],
+  "history": []
+ },
+ "role/internal/ops/dev": {
+  "users": [
+   "a1",
+   "a2"
+  ],
+  "platforms": [
+   "a14",
+   "a15"
+  ],
+  "accounts": [
+   "a35",
+   "a36",
+   "a37",
+   "a38"
+  ],
+  "keys": [
+   "a39",
+   "a40",
+   "a41",
+   "a42",
+   "a43",
+   "a44"
   ]
  },
- "internal/security":{
-  pages:[
-   ["reviews","접근 권한 검토","권한 심사"],
-   ["exceptions","예외 권한","권한 심사"],
-   ["policies","보안 정책","보안 운영"],
-   ["audits","접근 감사","보안 운영"],
-   ["alerts","보안 알림","보안 운영"]
+ "role/internal/ops/reader": {
+  "users": [
+   "a1",
+   "a2"
   ],
-  tasks:[
-   ["t1","검토 대상 조회","권한 심사",["a1","a2"]],
-   ["t2","접근 권한 승인·반려","권한 심사",["a3","a4"]],
-   ["t3","검토 결과 다운로드","권한 심사",["a5","a6"]],
-   ["t4","예외 권한 조회","권한 심사",["a7","a8"]],
-   ["t5","예외 승인·회수","권한 심사",["a9","a10"]],
-   ["t6","예외 권한 변경 이력 조회","권한 심사",["a11","a12"]],
-   ["t7","정책 조회","보안 운영",["a13","a14"]],
-   ["t8","정책 생성·수정","보안 운영",["a15","a16"]],
-   ["t9","정책 변경 이력 조회","보안 운영",["a11","a12"]],
-   ["t10","접근 이력 조회","보안 운영",["a17","a18"]],
-   ["t11","접근 이력 다운로드","보안 운영",["a19","a20"]],
-   ["t12","알림 조회","보안 운영",["a21","a22"]],
-   ["t13","알림 규칙 관리","보안 운영",["a23","a24"]]
+  "roles": [
+   "a25",
+   "a26"
   ],
-  related:[
-   ["reviews","t1"],
-   ["reviews","t2"],
-   ["reviews","t3"],
-   ["exceptions","t4"],
-   ["exceptions","t5"],
-   ["exceptions","t6"],
-   ["policies","t7"],
-   ["policies","t8"],
-   ["policies","t9"],
-   ["audits","t10"],
-   ["audits","t11"],
-   ["alerts","t12"],
-   ["alerts","t13"]
-  ],
-  actions:[
-   ["a1","검토 대상 목록 조회","GET","/api/internal/security/reviews","keyword page size","id userId roleId total"],
-   ["a2","검토 대상 상세 조회","GET","/api/internal/security/reviews/{id}","id","id userId roleId updatedAt"],
-   ["a3","승인","POST","/api/internal/security/reviews/{id}/approve","id comment","requestId status"],
-   ["a4","반려","POST","/api/internal/security/reviews/{id}/reject","id comment","requestId status"],
-   ["a5","다운로드 요청","POST","/api/internal/security/reviews/exports","from to format","exportId status"],
-   ["a6","파일 조회","GET","/api/internal/security/reviews/exports/{exportId}","exportId","fileName downloadUrl"],
-   ["a7","예외 권한 목록 조회","GET","/api/internal/security/exceptions","keyword page size","id userId expiresAt total"],
-   ["a8","예외 권한 상세 조회","GET","/api/internal/security/exceptions/{id}","id","id userId expiresAt updatedAt"],
-   ["a9","예외 승인","POST","/api/internal/security/exceptions/{id}/approve","id expiresAt","requestId status"],
-   ["a10","예외 회수","DELETE","/api/internal/security/exceptions/{id}","id","removedAt"],
-   ["a11","변경 내역 검색","GET","/api/internal/security/history","targetId from to","actor action changedAt"],
-   ["a12","변경 전후 비교","GET","/api/internal/security/history/{eventId}","eventId","before after actor"],
-   ["a13","정책 목록 조회","GET","/api/internal/security/policies","keyword page size","id name rule total"],
-   ["a14","정책 상세 조회","GET","/api/internal/security/policies/{id}","id","id name rule updatedAt"],
-   ["a15","정책 등록","POST","/api/internal/security/policies","name rule","id createdAt"],
-   ["a16","정책 수정","PATCH","/api/internal/security/policies/{id}","id name rule","id updatedAt"],
-   ["a17","접근 이력 목록 조회","GET","/api/internal/security/audits","keyword page size","id actor path result total"],
-   ["a18","접근 이력 상세 조회","GET","/api/internal/security/audits/{id}","id","id actor path result updatedAt"],
-   ["a19","다운로드 요청","POST","/api/internal/security/audits/exports","from to format","exportId status"],
-   ["a20","파일 조회","GET","/api/internal/security/audits/exports/{exportId}","exportId","fileName downloadUrl"],
-   ["a21","알림 목록 조회","GET","/api/internal/security/alerts","keyword page size","id subject severity total"],
-   ["a22","알림 상세 조회","GET","/api/internal/security/alerts/{id}","id","id subject severity updatedAt"],
-   ["a23","알림 규칙 등록","POST","/api/internal/security/alert-rules","name severity","id createdAt"],
-   ["a24","알림 규칙 수정","PATCH","/api/internal/security/alert-rules/{id}","id name severity","id updatedAt"]
+  "explore": [
+   "a2",
+   "a10",
+   "a31",
+   "a32",
+   "a33",
+   "a34"
   ]
  },
- "commerce/ops":{
-  pages:[
-   ["orders","주문 관리","주문·배송"],
-   ["deliveries","배송 관리","주문·배송"],
-   ["returns","반품·교환","주문·배송"],
-   ["customers","고객 관리","고객 상담"],
-   ["help","상담 처리","고객 상담"],
-   ["goods","상품 관리","상품·재고"]
+ "role/internal/security/admin": {
+  "reviews": [
+   "a1",
+   "a2",
+   "a3",
+   "a4"
   ],
-  tasks:[
-   ["t1","주문 조회","주문·배송",["a1","a2"]],
-   ["t2","주문 변경","주문·배송",["a2","a3"]],
-   ["t3","주문 취소","주문·배송",["a2","a4"]],
-   ["t4","배송지 변경","주문·배송",["a2","a5"]],
-   ["t5","배송 조회","주문·배송",["a6","a7"]],
-   ["t6","배송 송장 등록·수정","주문·배송",["a8","a9"]],
-   ["t7","반품 조회","주문·배송",["a10","a11"]],
-   ["t8","반품 접수","주문·배송",["a2","a12"]],
-   ["t9","환불 승인","주문·배송",["a2","a13"]],
-   ["t10","고객 조회","고객 상담",["a14","a15"]],
-   ["t11","고객 정보 수정","고객 상담",["a15","a16"]],
-   ["t12","상담 이력 조회","고객 상담",["a17","a18"]],
-   ["t13","상담 등록·수정","고객 상담",["a19","a20"]],
-   ["t14","상품 조회","상품·재고",["a21","a22"]],
-   ["t15","상품 등록·수정","상품·재고",["a23","a24"]],
-   ["t16","재고 변경","상품·재고",["a22","a25"]]
+  "policies": [
+   "a13",
+   "a14",
+   "a15",
+   "a16"
   ],
-  related:[
-   ["orders","t1"],
-   ["orders","t2"],
-   ["orders","t3"],
-   ["orders","t4"],
-   ["deliveries","t1"],
-   ["deliveries","t5"],
-   ["deliveries","t6"],
-   ["deliveries","t4"],
-   ["returns","t7"],
-   ["returns","t8"],
-   ["returns","t9"],
-   ["customers","t10"],
-   ["customers","t11"],
-   ["customers","t12"],
-   ["help","t10"],
-   ["help","t1"],
-   ["help","t12"],
-   ["help","t13"],
-   ["goods","t14"],
-   ["goods","t15"],
-   ["goods","t16"]
-  ],
-  actions:[
-   ["a1","주문 목록 조회","GET","/api/commerce/ops/orders","keyword page size","id orderNo amount status total"],
-   ["a2","주문 상세 조회","GET","/api/commerce/ops/orders/{id}","id","id orderNo amount status updatedAt"],
-   ["a3","주문 정보 수정","PATCH","/api/commerce/ops/orders/{id}","id memo","id updatedAt"],
-   ["a4","취소 처리","POST","/api/commerce/ops/orders/{id}/cancel","id reason","requestId status"],
-   ["a5","배송지 수정","PATCH","/api/commerce/ops/orders/{id}/address","id address postalCode","id updatedAt"],
-   ["a6","배송 목록 조회","GET","/api/commerce/ops/deliveries","keyword page size","id orderId status total"],
-   ["a7","배송 상세 조회","GET","/api/commerce/ops/deliveries/{id}","id","id orderId status updatedAt"],
-   ["a8","송장 등록","POST","/api/commerce/ops/invoices","orderId trackingNo","id createdAt"],
-   ["a9","송장 수정","PATCH","/api/commerce/ops/invoices/{id}","id orderId trackingNo","id updatedAt"],
-   ["a10","반품 목록 조회","GET","/api/commerce/ops/returns","keyword page size","id orderId status total"],
-   ["a11","반품 상세 조회","GET","/api/commerce/ops/returns/{id}","id","id orderId status updatedAt"],
-   ["a12","반품 신청","POST","/api/commerce/ops/returns","orderId reason","requestId status"],
-   ["a13","환불 처리","POST","/api/commerce/ops/returns/{id}/refund","id amount","requestId status"],
-   ["a14","고객 목록 조회","GET","/api/commerce/ops/customers","keyword page size","id customerId nickname total"],
-   ["a15","고객 상세 조회","GET","/api/commerce/ops/customers/{id}","id","id customerId nickname updatedAt"],
-   ["a16","고객 정보 수정","PATCH","/api/commerce/ops/customers/{id}","id nickname","id updatedAt"],
-   ["a17","상담 목록 조회","GET","/api/commerce/ops/tickets","keyword page size","id customerId subject status total"],
-   ["a18","상담 상세 조회","GET","/api/commerce/ops/tickets/{id}","id","id customerId subject status updatedAt"],
-   ["a19","상담 등록","POST","/api/commerce/ops/tickets","customerId subject memo","id createdAt"],
-   ["a20","상담 수정","PATCH","/api/commerce/ops/tickets/{id}","id customerId subject memo","id updatedAt"],
-   ["a21","상품 목록 조회","GET","/api/commerce/ops/products","keyword page size","id name price total"],
-   ["a22","상품 상세 조회","GET","/api/commerce/ops/products/{id}","id","id name price updatedAt"],
-   ["a23","상품 등록","POST","/api/commerce/ops/products","name price","id createdAt"],
-   ["a24","상품 수정","PATCH","/api/commerce/ops/products/{id}","id name price","id updatedAt"],
-   ["a25","재고 수량 수정","PATCH","/api/commerce/ops/products/{id}/stock","id quantity","id updatedAt"]
+  "audits": [
+   "a17",
+   "a18"
   ]
  },
- "commerce/settle":{
-  pages:[
-   ["settle","정산 관리","정산·지급"],
-   ["payout","지급 관리","정산·지급"],
-   ["invoice","세금계산서","세무·매출"],
-   ["reports","매출 보고서","세무·매출"]
+ "role/internal/security/keeper": {
+  "exceptions": [
+   "a7",
+   "a8"
   ],
-  tasks:[
-   ["t1","정산 내역 조회","정산·지급",["a1","a2"]],
-   ["t2","정산 확정","정산·지급",["a3","a4"]],
-   ["t3","정산 내역 다운로드","정산·지급",["a5","a6"]],
-   ["t4","지급 내역 조회","정산·지급",["a7","a8"]],
-   ["t5","지급 보류·해제","정산·지급",["a9","a10"]],
-   ["t6","세금계산서 조회","세무·매출",["a11","a12"]],
-   ["t7","세금계산서 발행 요청","세무·매출",["a13","a14"]],
-   ["t8","세금계산서 내역 다운로드","세무·매출",["a15","a16"]],
-   ["t9","매출 조회","세무·매출",["a17","a18"]],
-   ["t10","매출 내역 다운로드","세무·매출",["a19","a20"]]
+  "policies": [
+   "a13",
+   "a14"
   ],
-  related:[
-   ["settle","t1"],
-   ["settle","t2"],
-   ["settle","t3"],
-   ["payout","t4"],
-   ["payout","t5"],
-   ["invoice","t6"],
-   ["invoice","t7"],
-   ["invoice","t8"],
-   ["reports","t9"],
-   ["reports","t10"]
-  ],
-  actions:[
-   ["a1","정산 목록 조회","GET","/api/commerce/settle/settlements","keyword page size","id month amount total"],
-   ["a2","정산 상세 조회","GET","/api/commerce/settle/settlements/{id}","id","id month amount updatedAt"],
-   ["a3","정산액 확인","GET","/api/commerce/settle/settlements/{id}/amount","id","total fees"],
-   ["a4","확정 처리","POST","/api/commerce/settle/settlements/{id}/confirm","id","requestId status"],
-   ["a5","다운로드 요청","POST","/api/commerce/settle/settlements/exports","from to format","exportId status"],
-   ["a6","파일 조회","GET","/api/commerce/settle/settlements/exports/{exportId}","exportId","fileName downloadUrl"],
-   ["a7","지급 목록 조회","GET","/api/commerce/settle/payouts","keyword page size","id amount status total"],
-   ["a8","지급 상세 조회","GET","/api/commerce/settle/payouts/{id}","id","id amount status updatedAt"],
-   ["a9","지급 보류","POST","/api/commerce/settle/payouts/{id}/hold","id reason","requestId status"],
-   ["a10","보류 해제","POST","/api/commerce/settle/payouts/{id}/release","id","requestId status"],
-   ["a11","세금계산서 목록 조회","GET","/api/commerce/settle/invoices","keyword page size","id companyId amount total"],
-   ["a12","세금계산서 상세 조회","GET","/api/commerce/settle/invoices/{id}","id","id companyId amount updatedAt"],
-   ["a13","사업자 목록 조회","GET","/api/commerce/settle/companies","keyword page size","id name total"],
-   ["a14","발행 신청","POST","/api/commerce/settle/invoices","companyId amount","requestId status"],
-   ["a15","다운로드 요청","POST","/api/commerce/settle/invoices/exports","from to format","exportId status"],
-   ["a16","파일 조회","GET","/api/commerce/settle/invoices/exports/{exportId}","exportId","fileName downloadUrl"],
-   ["a17","매출 목록 조회","GET","/api/commerce/settle/sales","keyword page size","id month total total"],
-   ["a18","매출 상세 조회","GET","/api/commerce/settle/sales/{id}","id","id month total updatedAt"],
-   ["a19","다운로드 요청","POST","/api/commerce/settle/sales/exports","from to format","exportId status"],
-   ["a20","파일 조회","GET","/api/commerce/settle/sales/exports/{exportId}","exportId","fileName downloadUrl"]
+  "alerts": [
+   "a21",
+   "a22",
+   "a23",
+   "a24"
   ]
  },
- "partner/ops":{
-  pages:[
-   ["members","파트너 멤버","입점 운영"],
-   ["products","입점 상품","입점 운영"],
-   ["connections","연동 관리","서비스 연동"],
-   ["keys","연동 키 관리","서비스 연동"],
-   ["logs","연동 이력","서비스 연동"]
+ "role/internal/security/reader": {
+  "reviews": [
+   "a1",
+   "a2"
   ],
-  tasks:[
-   ["t1","멤버 조회","입점 운영",["a1","a2"]],
-   ["t2","멤버 등록·수정","입점 운영",["a3","a4"]],
-   ["t3","멤버 소속 변경","입점 운영",["a5","a6"]],
-   ["t4","상품 조회","입점 운영",["a7","a8"]],
-   ["t5","상품 등록·수정","입점 운영",["a9","a10"]],
-   ["t6","연동 상태 조회","서비스 연동",["a11","a12"]],
-   ["t7","연동 설정 변경","서비스 연동",["a13","a14"]],
-   ["t8","연동 키 조회","서비스 연동",["a15","a16"]],
-   ["t9","연동 키 발급·교체","서비스 연동",["a17","a18"]],
-   ["t10","연동 이력 조회","서비스 연동",["a19","a20"]],
-   ["t11","연동 이력 다운로드","서비스 연동",["a21","a22"]]
-  ],
-  related:[
-   ["members","t1"],
-   ["members","t2"],
-   ["members","t3"],
-   ["products","t4"],
-   ["products","t5"],
-   ["connections","t6"],
-   ["connections","t7"],
-   ["keys","t8"],
-   ["keys","t9"],
-   ["logs","t10"],
-   ["logs","t11"]
-  ],
-  actions:[
-   ["a1","멤버 목록 조회","GET","/api/partner/ops/members","keyword page size","id nickname email total"],
-   ["a2","멤버 상세 조회","GET","/api/partner/ops/members/{id}","id","id nickname email updatedAt"],
-   ["a3","멤버 등록","POST","/api/partner/ops/members","nickname email","id createdAt"],
-   ["a4","멤버 수정","PATCH","/api/partner/ops/members/{id}","id nickname email","id updatedAt"],
-   ["a5","소속 목록 조회","GET","/api/partner/ops/groups","keyword page size","id name total"],
-   ["a6","멤버 소속 수정","PATCH","/api/partner/ops/members/{id}/group","id groupId","id updatedAt"],
-   ["a7","상품 목록 조회","GET","/api/partner/ops/products","keyword page size","id name price total"],
-   ["a8","상품 상세 조회","GET","/api/partner/ops/products/{id}","id","id name price updatedAt"],
-   ["a9","상품 등록","POST","/api/partner/ops/products","name price","id createdAt"],
-   ["a10","상품 수정","PATCH","/api/partner/ops/products/{id}","id name price","id updatedAt"],
-   ["a11","연동 상태 목록 조회","GET","/api/partner/ops/connections","keyword page size","id serviceId status total"],
-   ["a12","연동 상태 상세 조회","GET","/api/partner/ops/connections/{id}","id","id serviceId status updatedAt"],
-   ["a13","연동 설정 등록","POST","/api/partner/ops/connections","serviceId enabled","id createdAt"],
-   ["a14","연동 설정 수정","PATCH","/api/partner/ops/connections/{id}","id serviceId enabled","id updatedAt"],
-   ["a15","연동 키 목록 조회","GET","/api/partner/ops/keys","keyword page size","id serviceId status total"],
-   ["a16","연동 키 상세 조회","GET","/api/partner/ops/keys/{id}","id","id serviceId status updatedAt"],
-   ["a17","연동 키 발급","POST","/api/partner/ops/keys","serviceId","requestId status"],
-   ["a18","연동 키 교체","POST","/api/partner/ops/keys/{id}/rotate","id","requestId status"],
-   ["a19","연동 이력 목록 조회","GET","/api/partner/ops/logs","keyword page size","id serviceId result total"],
-   ["a20","연동 이력 상세 조회","GET","/api/partner/ops/logs/{id}","id","id serviceId result updatedAt"],
-   ["a21","다운로드 요청","POST","/api/partner/ops/logs/exports","from to format","exportId status"],
-   ["a22","파일 조회","GET","/api/partner/ops/logs/exports/{exportId}","exportId","fileName downloadUrl"]
+  "audits": [
+   "a17",
+   "a18"
   ]
  },
- "partner/partner":{
-  pages:[
-   ["companies","제휴사 관리","제휴사 심사"],
-   ["evaluation","제휴 심사","제휴사 심사"],
-   ["contracts","계약 관리","계약·문서"],
-   ["files","계약 문서","계약·문서"]
+ "role/commerce/ops/admin": {
+  "orders": [
+   "a1",
+   "a2",
+   "a3",
+   "a4"
   ],
-  tasks:[
-   ["t1","제휴사 조회","제휴사 심사",["a1","a2"]],
-   ["t2","제휴사 등록·수정","제휴사 심사",["a3","a4"]],
-   ["t3","제휴사 담당자 지정","제휴사 심사",["a5","a6"]],
-   ["t4","심사 내역 조회","제휴사 심사",["a7","a8"]],
-   ["t5","제휴 심사 요청","제휴사 심사",["a9","a10"]],
-   ["t6","심사 결과 등록","제휴사 심사",["a11","a12"]],
-   ["t7","계약 조회","계약·문서",["a13","a9"]],
-   ["t8","계약 등록·수정","계약·문서",["a14","a15"]],
-   ["t9","계약 종료","계약·문서",["a9","a16"]],
-   ["t10","계약서 다운로드","계약·문서",["a9","a17"]],
-   ["t11","계약 첨부 자료 등록","계약·문서",["a9","a18"]]
+  "deliveries": [
+   "a1",
+   "a2",
+   "a6",
+   "a7"
   ],
-  related:[
-   ["companies","t1"],
-   ["companies","t2"],
-   ["companies","t3"],
-   ["evaluation","t4"],
-   ["evaluation","t5"],
-   ["evaluation","t6"],
-   ["contracts","t7"],
-   ["contracts","t8"],
-   ["contracts","t9"],
-   ["files","t7"],
-   ["files","t10"],
-   ["files","t11"]
+  "customers": [
+   "a14",
+   "a15",
+   "a16"
   ],
-  actions:[
-   ["a1","제휴사 목록 조회","GET","/api/partner/partner/companies","keyword page size","id name ownerId total"],
-   ["a2","제휴사 상세 조회","GET","/api/partner/partner/companies/{id}","id","id name ownerId updatedAt"],
-   ["a3","제휴사 등록","POST","/api/partner/partner/companies","name","id createdAt"],
-   ["a4","제휴사 수정","PATCH","/api/partner/partner/companies/{id}","id name","id updatedAt"],
-   ["a5","담당자 목록 조회","GET","/api/partner/partner/contacts","keyword page size","id nickname total"],
-   ["a6","제휴사 담당자 수정","PATCH","/api/partner/partner/companies/{id}/owner","id ownerId","id updatedAt"],
-   ["a7","제휴 심사 목록 조회","GET","/api/partner/partner/reviews","keyword page size","id companyId result total"],
-   ["a8","제휴 심사 상세 조회","GET","/api/partner/partner/reviews/{id}","id","id companyId result updatedAt"],
-   ["a9","계약 상세 조회","GET","/api/partner/partner/contracts/{id}","id","id companyId name status updatedAt"],
-   ["a10","심사 신청","POST","/api/partner/partner/reviews","companyId contractId","requestId status"],
-   ["a11","심사 결과 등록","POST","/api/partner/partner/results","reviewId result","id createdAt"],
-   ["a12","심사 결과 수정","PATCH","/api/partner/partner/results/{id}","id reviewId result","id updatedAt"],
-   ["a13","계약 목록 조회","GET","/api/partner/partner/contracts","keyword page size","id companyId name status total"],
-   ["a14","계약 등록","POST","/api/partner/partner/contracts","companyId name","id createdAt"],
-   ["a15","계약 수정","PATCH","/api/partner/partner/contracts/{id}","id companyId name","id updatedAt"],
-   ["a16","종료 처리","POST","/api/partner/partner/contracts/{id}/close","id reason","requestId status"],
-   ["a17","계약서 파일 조회","GET","/api/partner/partner/contracts/{id}/file","id","filename downloadUrl"],
-   ["a18","첨부 등록","POST","/api/partner/partner/contracts/{id}/attachments","id fileId","requestId status"]
+  "goods": [
+   "a21",
+   "a22",
+   "a23",
+   "a24"
+  ]
+ },
+ "role/commerce/ops/order": {
+  "orders": [
+   "a1",
+   "a2",
+   "a3",
+   "a4",
+   "a5"
+  ],
+  "deliveries": [
+   "a1",
+   "a2",
+   "a5",
+   "a6",
+   "a7",
+   "a8",
+   "a9"
+  ],
+  "returns": [
+   "a10",
+   "a11"
+  ]
+ },
+ "role/commerce/ops/cs": {
+  "orders": [
+   "a1",
+   "a2"
+  ],
+  "customers": [
+   "a14",
+   "a15"
+  ],
+  "help": [
+   "a1",
+   "a2",
+   "a14",
+   "a15"
+  ]
+ },
+ "role/commerce/settle/finance": {
+  "settle": [
+   "a1",
+   "a2",
+   "a3",
+   "a4"
+  ],
+  "payout": [
+   "a7",
+   "a8",
+   "a9",
+   "a10"
+  ],
+  "invoice": [
+   "a11",
+   "a12"
+  ]
+ },
+ "role/commerce/settle/reader": {
+  "settle": [
+   "a1",
+   "a2"
+  ],
+  "reports": [
+   "a17",
+   "a18"
+  ]
+ },
+ "role/partner/ops/admin": {
+  "members": [
+   "a1",
+   "a2",
+   "a3",
+   "a4"
+  ],
+  "products": [
+   "a7",
+   "a8"
+  ],
+  "connections": [
+   "a11",
+   "a12"
+  ]
+ },
+ "role/partner/ops/dev": {
+  "connections": [
+   "a11",
+   "a12",
+   "a13",
+   "a14"
+  ],
+  "keys": [
+   "a15",
+   "a16",
+   "a17",
+   "a18"
+  ],
+  "logs": [
+   "a19",
+   "a20"
+  ]
+ },
+ "role/partner/partner/partner": {
+  "companies": [
+   "a1",
+   "a2",
+   "a3",
+   "a4",
+   "a5",
+   "a6"
+  ],
+  "contracts": [
+   "a9",
+   "a13",
+   "a14",
+   "a15"
+  ]
+ },
+ "role/partner/partner/reader": {
+  "contracts": [
+   "a9",
+   "a13"
+  ],
+  "files": [
+   "a9",
+   "a13"
   ]
  }
 };
-const seededPolicies=[
-   ["policy/internal/ops/p1","사용자·조직 운영",["page/users","task/t1:a1","task/t1:a2","task/t2:a2","task/t2:a3","task/t2:a4","task/t3:a2","task/t3:a5","task/t3:a6","page/orgs","task/t5:a9","task/t5:a10","task/t6:a11","task/t6:a12","task/t7:a13","task/t7:a5","task/t7:a6"]],
-   ["policy/internal/ops/p2","플랫폼 조회",["page/platforms","task/t9:a14","task/t9:a15"]],
-   ["policy/internal/ops/p3","역할 조회",["page/roles","task/t14:a25","task/t14:a26"]],
-   ["policy/internal/ops/p4","변경 이력 열람",["page/history"]],
-   ["policy/internal/ops/p5","사용자 조회",["page/users","task/t1:a1","task/t1:a2"]],
-   ["policy/internal/ops/p6","서비스 계정·키 관리",["page/accounts","task/t21:a35","task/t21:a36","task/t22:a37","task/t22:a38","page/keys","task/t23:a39","task/t23:a40","task/t24:a41","task/t24:a42","task/t25:a43","task/t25:a44"]],
-   ["policy/internal/ops/p7","권한 경로 조회",["page/roles","task/t14:a25","task/t14:a26","page/explore","task/t18:a2","task/t18:a31","task/t19:a10","task/t19:a32","task/t20:a33","task/t20:a34"]],
-   ["policy/internal/security/p8","권한 심사 관리",["page/reviews","task/t1:a1","task/t1:a2","task/t2:a3","task/t2:a4"]],
-   ["policy/internal/security/p9","보안 정책·감사 관리",["page/policies","task/t7:a13","task/t7:a14","task/t8:a15","task/t8:a16","page/audits","task/t10:a17","task/t10:a18"]],
-   ["policy/internal/security/p10","예외 내역 조회",["page/exceptions","task/t4:a7","task/t4:a8"]],
-   ["policy/internal/security/p11","보안 경보 대응",["page/policies","task/t7:a13","task/t7:a14","page/alerts","task/t12:a21","task/t12:a22","task/t13:a23","task/t13:a24"]],
-   ["policy/internal/security/p12","권한 심사 조회",["page/reviews","task/t1:a1","task/t1:a2"]],
-   ["policy/internal/security/p13","감사 내역 조회",["page/audits","task/t10:a17","task/t10:a18"]],
-   ["policy/commerce/ops/p14","주문·배송 관리",["page/orders","task/t1:a1","task/t1:a2","task/t2:a2","task/t2:a3","task/t3:a2","task/t3:a4","page/deliveries","task/t5:a6","task/t5:a7"]],
-   ["policy/commerce/ops/p15","고객 정보 관리",["page/customers","task/t10:a14","task/t10:a15","task/t11:a15","task/t11:a16"]],
-   ["policy/commerce/ops/p16","상품 운영",["page/goods","task/t14:a21","task/t14:a22","task/t15:a23","task/t15:a24"]],
-   ["policy/commerce/ops/p17","주문 처리·반품 접수",["page/orders","task/t1:a1","task/t1:a2","task/t2:a2","task/t2:a3","task/t3:a2","task/t3:a4","task/t4:a2","task/t4:a5","page/deliveries","task/t5:a6","task/t5:a7","task/t6:a8","task/t6:a9","page/returns","task/t7:a10","task/t7:a11"]],
-   ["policy/commerce/ops/p18","주문 조회",["page/orders","task/t1:a1","task/t1:a2"]],
-   ["policy/commerce/ops/p19","고객 상담 처리",["page/customers","task/t10:a14","task/t10:a15","page/help","task/t1:a1","task/t1:a2"]],
-   ["policy/commerce/settle/p20","정산·지급 운영",["page/settle","task/t1:a1","task/t1:a2","task/t2:a3","task/t2:a4","page/payout","task/t4:a7","task/t4:a8","task/t5:a9","task/t5:a10"]],
-   ["policy/commerce/settle/p21","세금계산서 조회",["page/invoice","task/t6:a11","task/t6:a12"]],
-   ["policy/commerce/settle/p22","정산 조회",["page/settle","task/t1:a1","task/t1:a2"]],
-   ["policy/commerce/settle/p23","매출 조회",["page/reports","task/t9:a17","task/t9:a18"]],
-   ["policy/partner/ops/p24","입점사·상품 운영",["page/members","task/t1:a1","task/t1:a2","task/t2:a3","task/t2:a4","page/products","task/t4:a7","task/t4:a8"]],
-   ["policy/partner/ops/p25","연동 조회",["page/connections","task/t6:a11","task/t6:a12"]],
-   ["policy/partner/ops/p26","서비스 연동 관리",["page/connections","task/t6:a11","task/t6:a12","task/t7:a13","task/t7:a14","page/keys","task/t8:a15","task/t8:a16","task/t9:a17","task/t9:a18","page/logs","task/t10:a19","task/t10:a20"]],
-   ["policy/partner/partner/p27","제휴사 심사 처리",["page/companies","task/t1:a1","task/t1:a2","task/t2:a3","task/t2:a4","task/t3:a5","task/t3:a6"]],
-   ["policy/partner/partner/p28","계약 운영",["page/contracts","task/t7:a13","task/t7:a9","task/t8:a14","task/t8:a15"]],
-   ["policy/partner/partner/p29","계약·문서 조회",["page/contracts","task/t7:a13","task/t7:a9","page/files"]]
-  ];
-const seededLinks={"role/internal/ops/admin":["policy/internal/ops/p1","policy/internal/ops/p2","policy/internal/ops/p3","policy/internal/ops/p4"],"role/internal/ops/dev":["policy/internal/ops/p5","policy/internal/ops/p2","policy/internal/ops/p6"],"role/internal/ops/reader":["policy/internal/ops/p5","policy/internal/ops/p7"],"role/internal/security/admin":["policy/internal/security/p8","policy/internal/security/p9"],"role/internal/security/keeper":["policy/internal/security/p10","policy/internal/security/p11"],"role/internal/security/reader":["policy/internal/security/p12","policy/internal/security/p13"],"role/commerce/ops/admin":["policy/commerce/ops/p14","policy/commerce/ops/p15","policy/commerce/ops/p16"],"role/commerce/ops/order":["policy/commerce/ops/p17"],"role/commerce/ops/cs":["policy/commerce/ops/p18","policy/commerce/ops/p19"],"role/commerce/settle/finance":["policy/commerce/settle/p20","policy/commerce/settle/p21"],"role/commerce/settle/reader":["policy/commerce/settle/p22","policy/commerce/settle/p23"],"role/partner/ops/admin":["policy/partner/ops/p24","policy/partner/ops/p25"],"role/partner/ops/dev":["policy/partner/ops/p26"],"role/partner/partner/partner":["policy/partner/partner/p27","policy/partner/partner/p28"],"role/partner/partner/reader":["policy/partner/partner/p29"]};
-// 리소스 정의와 정책 연결은 별개다. 관계 테이블은 조회·표시용이며 권한 계산에 사용하지 않는다.
-// 독립 리소스는 유형과 워크스페이스별 [코드, 이름, 메뉴] 목록을 등록한다.
-// 작업 묶음은 네 번째 필드에 작업 코드를 제공해 일부 선택을 지원한다.
-const resourceTypes=[
- {id:'pages',kind:'page',name:'페이지',icon:'webpage',search:'페이지 이름, 메뉴 검색'},
- {id:'tasks',kind:'task',name:'업무',icon:'layers',search:'업무, 작업, API, 필드 검색'}
-];
-const typeOfResource=kind=>resourceTypes.find(t=>t.kind===kind);
-const workspaces={},catalogs={};
-for(const [scope,source] of Object.entries(resourceData)){
- const endpoints=new Map(source.actions.map(([code,name,method,path,request,response])=>[code,{name,method,path,key:method+' '+path,request:request.split(' ').filter(Boolean),response:response.split(' ').filter(Boolean)}]));
- const list=resourceTypes.flatMap(({id,kind})=>(source[id]||[]).map(([code,name,menu,ops])=>{
-  const id=scope+'/'+kind+'/'+code;
-  const actions=(ops||[]).map(ref=>({id:id+':'+ref,api:endpoints.get(ref)}));
-  return {id,kind,code,name,menu,scope,actions,units:actions.length?actions.map(a=>a.id):[id],related:[]};
- }));
- workspaces[scope]=list;
- catalogs[scope]=list.filter(x=>x.kind==='page');
- const refs=new Map(list.map(r=>[r.id,r]));
- for(const [p,t] of source.related){
-  const page=refs.get(scope+'/page/'+p),task=refs.get(scope+'/task/'+t);
-  page.related.push(task.id);task.related.push(page.id);
- }
-}
-const scopeOf=key=>key.split('/').slice(1,3).join('/');
-const grantRoleKey=(t=current())=>roleKey(t.key);
-const grantCatalog=key=>workspaces[scopeOf(key)]||[];
-const grantOrder=key=>grantCatalog(key).flatMap(r=>r.units);
-const grantSorted=(key,values)=>grantOrder(key).filter(id=>values.has(id));
-const isOp=id=>id.includes(':');
-const relatedResources=r=>workspaces[r.scope].filter(x=>r.related.includes(x.id));
-function checkGrants(key,ids){
- if(!grantCatalog(key).length||!Array.isArray(ids))return false;
- const valid=new Set(grantOrder(key));
- return new Set(ids).size===ids.length&&ids.every(id=>valid.has(id));
-}
-function resourceMatch(r,query){
- const terms=normalize(query).split(/\s+/).filter(Boolean);
- const text=[r.name,r.menu,r.code,...r.actions.flatMap(a=>[a.api.name,a.api.key,...a.api.request,...a.api.response])].join(' ').toLowerCase();
- return terms.every(w=>text.includes(w));
-}
-function projectResources(key,ids,query=''){
- const set=ids==null?null:new Set(ids);
- return grantCatalog(key).flatMap(r=>{
-  const units=r.units.filter(id=>!set||set.has(id));
-  if(!units.length)return [];
-  const selected={...r,units,total:r.units.length,actions:r.actions.filter(a=>!set||set.has(a.id))};
-  return !query||resourceMatch(selected,query)?[selected]:[];
+// 작업 키에 페이지 경로를 포함한다. 같은 API를 호출하는 다른 페이지의 권한과 독립적이다.
+const operations={read:'조회',create:'생성',update:'수정',delete:'삭제',download:'다운로드'};
+const opKeys=Object.keys(operations);
+const scopeOf=k=>k.split('/').slice(1,3).join('/');
+const catalogs={};
+for(const [scope,rows] of Object.entries(pageDefinitions)){
+ catalogs[scope]=rows.map(([code,name,menu,tasks])=>{
+  const id=scope+'/'+code;
+  const actions=tasks.map(([ref,type,name,method,path,request,response])=>({
+   id:id+':'+ref,type,api:{name,method,path,key:method+' '+path,request:request.split(' ').filter(Boolean),response:response.split(' ').filter(Boolean)}
+  }));
+  return {id,name,menu,code,actions};
  });
 }
-function grantTotals(rows){
- const actions=rows.flatMap(r=>r.actions);
- return {...Object.fromEntries(resourceTypes.map(t=>[t.id,rows.filter(r=>r.kind===t.kind).length])),actions:actions.length,apis:new Set(actions.map(a=>a.api.key)).size};
+const grantCatalog=k=>catalogs[scopeOf(k)]||[];
+const grantOrder=k=>grantCatalog(k).flatMap(p=>[p.id,...p.actions.map(a=>a.id)]);
+function seedRights(){
+ return Object.fromEntries(Object.entries(initialRights).map(([key,pages])=>[key,grantCatalog(key).flatMap(p=>Object.hasOwn(pages,p.code)?[p.id,...pages[p.code].map(ref=>p.id+':'+ref)]:[])]));
 }
-const typeStats=n=>resourceTypes.map(t=>t.name+' '+n[t.id]).join(' · ');
-const totalsText=n=>typeStats(n)+' · 작업 '+n.actions+' · API '+n.apis;
-function grantSummary(ids,key=grantRoleKey()){return totalsText(grantTotals(projectResources(key,ids)))}
-function newGrantDraft(key,remove=false,name=''){
- if(!key.startsWith('policy/'))throw Error('정책에서만 편집할 수 있습니다.');
- const policy=state.policies[key],source=policy?.ids||[];
- if(!checkGrants(key,source))throw Error('정책 구성을 확인해 주세요.');
- const filters=Object.fromEntries(resourceTypes.map(t=>[t.kind,{q:'',menu:'',top:0}]));
- return {key,name:policy?.name||name,creating:!policy,remove,base:new Set(source),chosen:new Set(),filters,kind:resourceTypes[0].kind,past:[],opened:new Set(),cartTop:0};
+function validRights(key,set){
+ const allowed=new Set(grantOrder(key));
+ return !!initialRights[key]&&[...set].every(id=>allowed.has(id)&&set.has(id.split(':')[0]));
 }
-function projectedGrants(d){
- const after=new Set(d.base);
- for(const id of d.chosen)d.remove?after.delete(id):after.add(id);
- return grantSorted(d.key,after);
+const effective=k=>state.grants[k]||[];
+const activeGrants=()=>effective(roleKey(current().key));
+const workOf=(p,type)=>p.actions.filter(a=>a.type===type);
+const workNames=p=>opKeys.filter(t=>workOf(p,t).length).map(t=>operations[t]).join(' · ')||'접근만';
+function grantedPages(key,ids){
+ const set=new Set(ids);
+ return grantCatalog(key).filter(p=>set.has(p.id)).map(p=>({...p,all:p.actions,actions:p.actions.filter(a=>set.has(a.id))}));
 }
-function chooseGrants(d,ids,checked){
- const allowed=new Set(grantOrder(d.key)),next=new Set(d.chosen);
+function matchesPage(p,q){
+ const text=normalize([p.name,p.menu,...p.actions.flatMap(a=>[operations[a.type],a.type,a.api.name,a.api.key,...a.api.request,...a.api.response])].join(' '));
+ return normalize(q).split(/\s+/).every(w=>text.includes(w));
+}
+function grantSummary(ids){
+ const tasks=[...ids].filter(x=>x.includes(':')).length;
+ return '페이지 '+((ids.size??ids.length)-tasks)+'개 · 작업 '+tasks+'개';
+}
+function newRights(key,add){
+ if(!state.grants[key])throw Error('대상 역할을 확인하세요.');
+ return {key,add,base:new Set(effective(key)),next:new Set(effective(key)),past:[],advanced:false,expanded:new Set(),q:'',menu:'',top:0,changedOnly:false};
+}
+function changeRights(d,ids,on){
+ const next=new Set(d.next);
  for(const id of ids){
-  if(!allowed.has(id)||d.base.has(id)!==d.remove)continue;
-  if(checked)next.add(id);else next.delete(id);
+  if(on){next.add(id.split(':')[0]);next.add(id)}
+  else if(!d.add||!d.base.has(id)){
+   next.delete(id);
+   if(!id.includes(':'))for(const item of next)if(item.startsWith(id+':'))next.delete(item);
+  }
  }
- if(next.size===d.chosen.size&&[...next].every(id=>d.chosen.has(id)))return false;
- d.past.push(d.chosen);if(d.past.length>80)d.past.shift();
- d.chosen=next;return true;
+ if(!validRights(d.key,next))throw Error('범위 밖의 권한입니다.');
+ if(next.size===d.next.size&&[...next].every(x=>d.next.has(x)))return;
+ d.past.push(d.next);if(d.past.length>80)d.past.shift();d.next=next;
 }
-function policySeed(){
- const policies={};
- for(const [key,name,items] of seededPolicies){
-  const ids=items.map(id=>scopeOf(key)+'/'+id);
-  if(!checkGrants(key,ids))throw Error('잘못된 정책 구성 · '+name);
-  policies[key]={key,name,ids};
+function rightDiff(d){
+ const plus=[...d.next].filter(id=>!d.base.has(id)),minus=[...d.base].filter(id=>!d.next.has(id));
+ return {plus,minus,count:plus.length+minus.length,changed:new Set([...plus,...minus].map(x=>x.split(':')[0]))};
+}
+function diffGroups(p,ids){
+ const rows=ids.includes(p.id)?['페이지 접근']:[];
+ for(const t of opKeys){
+  const list=workOf(p,t).filter(a=>ids.includes(a.id));
+  if(list.length)rows.push(operations[t]+' · '+list.map(a=>a.api.name).join(', '));
  }
- return {policies,links:clone(seededLinks)};
+ return rows;
 }
-const policyRoles=key=>cases.filter(r=>r.kind==='role'&&state.links[r.key].includes(key));
-const inScope=key=>Object.values(state.policies).filter(p=>scopeOf(p.key)===scopeOf(key));
-function policyPath(key,name){
- const [,platform,space]=key.split('/'),p=platforms.find(p=>p.id===platform);
- return [p.name,p.spaces.find(s=>s.id===space).name,name];
-}
-function syncPolicies(){
- for(const key of Object.keys(targets))if(key.startsWith('policy/'))delete targets[key];
- for(const {key,name} of Object.values(state.policies)){
-  const [,platform,space]=key.split('/');
-  register(key,'policy',policyPath(key,name),{platform,space});
- }
- if(!state.policies[state.remember.policy])state.remember.policy=Object.keys(state.policies)[0];
-}
-function effective(key,links=state.links[key],policies=state.policies){
- if(targets[key]?.kind!=='role'||!Array.isArray(links)||new Set(links).size!==links.length)throw Error('역할의 정책을 확인해 주세요.');
- const ids=new Set();
- for(const id of links){
-  const policy=policies[id];
-  if(!policy||scopeOf(id)!==scopeOf(key)||!checkGrants(id,policy.ids)||!policy.ids.length)throw Error('같은 워크스페이스의 유효한 정책만 연결할 수 있습니다.');
-  policy.ids.forEach(x=>ids.add(x));
- }
- return grantSorted(key,ids);
-}
-function linkChange(key,chosen,remove){
- const before=state.links[key],pick=[...chosen];
- if(!pick.length||pick.some(id=>before.includes(id)!==remove))throw Error('정책 선택을 다시 확인해 주세요.');
- const links=remove?before.filter(id=>!chosen.has(id)):before.concat(pick);
- const old=effective(key),next=effective(key,links);
- if(!remove)for(const id of pick){
-  const other=new Set(effective(key,links.filter(v=>v!==id)));
-  if(state.policies[id].ids.every(v=>other.has(v)))throw Error(state.policies[id].name+' 정책의 권한이 모두 겹칩니다. 해당 정책을 선택 해제해 주세요.');
- }
- const delta=(remove?old:next).filter(x=>!(remove?next:old).includes(x));
- const kept=[...new Set(pick.flatMap(id=>state.policies[id].ids))].filter(x=>old.includes(x)&&next.includes(x));
- return {links,old,next,delta,kept};
-}
-function policySnapshot(){
- return {grant:true,prior:clone({policies:state.policies,links:state.links})};
-}
-function recordPolicy(snapshot,title,text){
- state.rollback=snapshot;state.logs.unshift({directory:true,grant:true,title,text,time:Date.now()});
+function saveRights(d){
+ const key=d.key,prev=effective(key),{count,minus,plus}=rightDiff(d);
+ if(state.key!==key||!count||!validRights(key,d.next)||d.add&&minus.length||prev.length!==d.base.size||prev.some(x=>!d.base.has(x)))throw Error('역할 또는 권한이 변경되었습니다. 다시 확인하세요.');
+ const lines=grantCatalog(key).flatMap(p=>[...diffGroups(p,plus).map(x=>p.name+' 부여 · '+x),...diffGroups(p,minus).map(x=>p.name+' 회수 · '+x)]);
+ state.rollback={grant:true,key,prev};
+ state.grants[key]=grantOrder(key).filter(x=>d.next.has(x));
+ state.logs.unshift({directory:true,grant:true,title:'역할 권한 변경 · '+fullTitle(targets[key]),text:lines.join('\n'),time:Date.now()});
  state.logs.length=Math.min(state.logs.length,40);persist();
 }
-function commitPolicyLinks(key,chosen,remove){
- if(current().kind!=='role'||current().key!==key)throw Error('선택한 역할이 변경되었습니다.');
- const {links,old,next}=linkChange(key,chosen,remove),snapshot=policySnapshot();
- state.links[key]=links;
- recordPolicy(snapshot,'정책 '+(remove?'해제':'연결')+' · '+fullTitle(targets[key]),[...chosen].map(id=>state.policies[id].name).join(', ')+'\n'+grantSummary(old,key)+' → '+grantSummary(next,key));
-}
-function saveGrants(d){
- const prev=state.policies[d.key],next=projectedGrants(d);
- if(area!=='policy'||!d.key.startsWith('policy/')||!d.creating&&current().key!==d.key)throw Error('정책에서만 권한을 편집할 수 있습니다.');
- if(d.creating?!!prev:!prev||prev.ids.length!==d.base.size||prev.ids.some(id=>!d.base.has(id)))throw Error('정책이 변경되었습니다. 다시 확인해 주세요.');
- if(!d.chosen.size||!next.length||!checkGrants(d.key,next)||[...d.chosen].some(id=>!grantOrder(d.key).includes(id)||d.base.has(id)!==d.remove))throw Error('정책에 포함할 권한을 확인해 주세요.');
- if(inScope(d.key).some(p=>p.key!==d.key&&sameSet(p.ids,next)))throw Error('권한 구성이 같은 정책이 이미 있습니다.');
- if(!d.name||inScope(d.key).some(p=>p.key!==d.key&&normalize(p.name)===normalize(d.name)))throw Error('정책 이름을 확인해 주세요.');
- const snapshot=policySnapshot(),action=d.creating?'생성':d.remove?'회수':'추가';
- state.policies[d.key]={key:d.key,name:d.name,ids:next};
- syncPolicies();
- const changed=projectResources(d.key,d.chosen);
- recordPolicy(snapshot,'정책 '+action+' · '+fullTitle(targets[d.key]),changed.map(r=>typeOfResource(r.kind).name+' · '+r.name+(r.actions.length?' · '+r.actions.map(a=>a.api.name).join(', '):'')).join('\n')+'\n연결 역할 '+policyRoles(d.key).length+'개');
- return {action};
-}
-const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
 function undoGrantChange(){
  const rb=state.rollback;if(!rb?.grant)return false;
- Object.assign(state,rb.prior);state.rollback=null;syncPolicies();
+ state.grants[rb.key]=rb.prev;state.rollback=null;
  state.logs.unshift({...state.logs[0],undo:true,time:Date.now()});
  state.logs.length=Math.min(state.logs.length,40);persist();return true;
 }
 
-const blankState=()=>({...policySeed(),approvalSchema:1,runs:{},key:initKey,remember:{org:initKey,platform:'platform/internal',role:defaultRole,roleOrg:groupKey(defaultRole),line:'line/key'},data:init(),drafts:{},logs:[],rollback:null});
+const blankState=()=>({grants:seedRights(),approvalSchema:1,runs:{},key:initKey,remember:{org:initKey,platform:'platform/internal',role:defaultRole,roleOrg:groupKey(defaultRole),line:'line/key'},data:init(),drafts:{},logs:[],rollback:null});
 function checkData(d){
  for(const t of cases){
   const arr=d[t.key];if(t.kind==='line'){if(!goodLine(arr))return false;continue}
@@ -3306,7 +3365,7 @@ function checkData(d){
  }
  return true;
 }
-let state=blankState();syncPolicies();
+let state=blankState();
 let canStore=true;
 function persist(){}
 const current=()=>targets[state.key], kind=()=>current().kind, spec=()=>kinds[kind()];
@@ -3721,12 +3780,12 @@ const ownerMeta={
 /* 상세 화면에서 선택한 객체와 탭이 모달의 수정 범위를 고정한다. */
 const areas={
  org:{name:'사용자',tabs:['org']},platform:{name:'플랫폼',tabs:['platform','spaces']},
- role:{name:'역할',tabs:['role','roleOrg','policies','grants']},policy:{name:'정책',tabs:['grants','linked']},line:{name:'결재 템플릿',tabs:['line']}
+ role:{name:'역할',tabs:['role','roleOrg','grants']},line:{name:'결재 템플릿',tabs:['line']}
 };
 const sectionOf=k=>k==='roleOrg'?'role':k;
 if(location.hash==='#approval')state.key=state.remember.line='line/key';
 if(!['#users','#approval'].includes(location.hash))state.key=state.remember.role;
-let area=sectionOf(kind()),tabName=kind()==='role'?'policies':kind(),pageNo=1;
+let area=sectionOf(kind()),tabName=kind()==='role'?'grants':kind(),pageNo=1;
 const expandedKeys=new Set(['co','tech','product','biz','internal','internal/ops']);
 const pageSize=8;
 const pageKey=()=>state.remember[tabName==='roleOrg'?tabName:area];
@@ -3758,13 +3817,13 @@ function catalog(){
   const selected=currentKey===key;
   const fold=exp?`<button class="fold" data-expand="${exp}" aria-expanded="${open}" aria-label="${name} ${open?'접기':'펼치기'}" ${q?'disabled':''}>${icon(open?'down':'right',16)}</button>`:`<span class="foldspace"></span>`;
   return `<div class="cat-entry${selected?' current':''}${!key?' cat-parent':''}" style="--level:${depth}">
-  ${['org','role','policy'].includes(k)?fold:''}<button data-entity="${key||''}" ${!key?`data-expand="${exp}"`:''} ${selected?'aria-current="true"':''} class="cat-key">${icon(ic,17)}<span>${name}</span>${selected?icon('check',16,'chosenCheck'):''}</button></div>`;
+  ${['org','role'].includes(k)?fold:''}<button data-entity="${key||''}" ${!key?`data-expand="${exp}"`:''} ${selected?'aria-current="true"':''} class="cat-key">${icon(ic,17)}<span>${name}</span>${selected?icon('check',16,'chosenCheck'):''}</button></div>`;
  };
  let out='';
  if(k==='org')return userCatalog(q);
- if(k==='role'||k==='policy'){
+ if(k==='role'){
   for(const p of platforms){
-   const relevant=(k==='policy'?Object.values(state.policies).map(v=>targets[v.key]).filter(t=>t.platform===p.id):roleTargets(p.id)).filter(t=>t.path.join(' ').toLowerCase().includes(q));if(!relevant.length)continue;
+   const relevant=roleTargets(p.id).filter(t=>t.path.join(' ').toLowerCase().includes(q));if(!relevant.length)continue;
    const open=!!q||expandedKeys.has(p.id);
    out+=row('',p.name,'layers',0,p.id,open);
    if(open)for(const s of p.spaces){
@@ -3782,10 +3841,10 @@ function catalog(){
 function expandPath(){
  const t=pageObj();
  if(area==='org')rootTeam(t.org).slice(0,-1).forEach(x=>expandedKeys.add(x.id));
- if(area==='role'||area==='policy'){expandedKeys.add(t.platform);expandedKeys.add(t.platform+'/'+t.space)}
+ if(area==='role'){expandedKeys.add(t.platform);expandedKeys.add(t.platform+'/'+t.space)}
 }
 const platformSpaces=()=>platforms.find(p=>p.id===pageObj().platform).spaces;
-const tabTitle=a=>a==='policies'?'정책':a==='linked'?'연결된 역할':a==='grants'&&area==='policy'?'연결 리소스':a==='info'?'기본 정보':a==='grants'?grantsTitle:a==='spaces'?'워크스페이스':kinds[a].title;
+const tabTitle=a=>a==='info'?'기본 정보':a==='grants'?grantsTitle:a==='spaces'?'워크스페이스':kinds[a].title;
 function overview(){
  document.querySelector('.pagekind').append($('drawer'));
  if(area==='org')return userOverview();
@@ -3796,23 +3855,21 @@ function overview(){
  $('pagekind').innerHTML=`<span>${currentTitle()}</span>${t.path.length>1?icon('right',14)+viewPath(t.path.slice(0,-1)):''}`;
  $('objectTitle').innerHTML=`<span class="mark">${icon(kinds[area].icon,26)}</span><h1>${esc(t.name)}</h1>`;
  updateTitleControl();
- if(area==='policy')policyTitle();
  document.title=t.name+' · '+currentTitle()+' · 관리 콘솔';
  const keys=['info',...areas[area].tabs];
  $('detailTabs').setAttribute('aria-label',currentTitle());
  $('detailTabs').innerHTML=keys.map(a=>{
   const sel=tabName===a;
   const txt=tabTitle(a);
-  const amount=a==='policies'?state.links[t.key].length:a==='linked'?policyRoles(t.key).length:a==='info'||a==='grants'?'':a==='spaces'?platformSpaces().length:a==='line'?stepsOf(saved(state.remember[a])).length+'단계':saved(state.remember[a]).length;
+  const amount=a==='info'||a==='grants'?'':a==='spaces'?platformSpaces().length:a==='line'?stepsOf(saved(state.remember[a])).length+'단계':saved(state.remember[a]).length;
   return `<button role="tab" id="detail-${a}" data-tab="${a}" aria-controls="detailBody" aria-selected="${sel}" tabindex="${sel?0:-1}">${txt}${a==='info'||a==='grants'?'':`<span class="count">${amount}</span>`}</button>`;
  }).join('')+'<span class="tabLine" id="tabLine"></span>';
  $('detailBody').setAttribute('aria-labelledby','detail-'+tabName);
  $('info').hidden=tabName!=='info';$('records').hidden=tabName==='info';
  if(tabName==='info'){
   const base=[[areas[area].name+' 이름',esc(t.name)]];
-  if(k==='policy')base.push(['플랫폼',t.path[0]],['워크스페이스',t.path[1]],['정책 권한',grantSummary(activeGrants())],['연결된 역할',policyRoles(t.key).length+'개']);
   if(k==='platform')base.push(['워크스페이스',platformSpaces().length+'개'],['멤버',saved(t.key).length+'명']);
-  if(role)base.push(['플랫폼',t.path[0]],['워크스페이스',t.path[1]],['정책',state.links[roleKey(t.key)].length+'개'],[grantsTitle,grantSummary(activeGrants())],['직접 연결한 사용자',saved(roleKey(t.key)).length+'명'],['연결한 조직',saved(groupKey(t.key)).length+'개'],['역할 보유자',roleUsers(t).length+'명 · 직접 연결과 조직을 통한 획득을 합산하고 중복 사용자를 제외합니다.']);
+  if(role)base.push(['플랫폼',t.path[0]],['워크스페이스',t.path[1]],[grantsTitle,grantSummary(activeGrants())],['직접 연결한 사용자',saved(roleKey(t.key)).length+'명'],['연결한 조직',saved(groupKey(t.key)).length+'개'],['역할 보유자',roleUsers(t).length+'명 · 직접 연결과 조직을 통한 획득을 합산하고 중복 사용자를 제외합니다.']);
   if(k==='line')base.push(['결재 단계',stepsOf(saved(t.key)).length+'단계'],['승인',saved(t.key).filter(u=>u.type==='승인').length+'건'],['합의',saved(t.key).filter(u=>u.type==='합의').length+'건'],['참조',lineReferences(saved(t.key)).length+'건'],['결재선',lineSummary(saved(t.key))]);
   $('info').innerHTML=`<dl>${base.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
  }
@@ -3856,7 +3913,6 @@ function workspaceRows(){
  $('globalX').hidden=!$('globalSearch').value;$('globalKey').hidden=!!$('globalSearch').value;
 }
 function summaryRows(){
- if(['policies','linked'].includes(tabName))return policyRows();
  if(tabName==='spaces')return workspaceRows();
  if(tabName==='grants')return grantRows();
  if(area==='org')return userRows();
@@ -3896,10 +3952,9 @@ function summaryRows(){
 function home(reset=false){
  leaveAccess();aux='';$('main').classList.remove('exploring');
  $('referenceStrip').innerHTML='';$('rosterList').scrollTop=0;
- if(reset){resetAccess();area=location.hash==='#users'?'org':location.hash==='#approval'?'line':'role';tabName=area==='role'?'policies':area;pageNo=1;$('entityQuery').value='';$('globalSearch').value=''}
+ if(reset){resetAccess();area=location.hash==='#users'?'org':location.hash==='#approval'?'line':'role';tabName=area==='role'?'grants':area;pageNo=1;$('entityQuery').value='';$('globalSearch').value=''}
  state.key=pageKey();orgFilter='';detailNav();expandPath();catalog();overview();
  if(area==='org'){userRows();return}
- if(['policies','linked'].includes(tabName)){policyRows();return}
  if(tabName==='grants'){showGrants();return}
  if(tabName==='spaces'){
   $('globalSearch').placeholder='워크스페이스, 역할, 페이지 검색';
@@ -4264,7 +4319,6 @@ function openDialog(view,title,body,footer,initial='dialogClose'){
  const el=$(initial);(el||$('dialogClose')).focus({preventScroll:true});
 }
 function dismiss(back=true){
- policyPick=null;
  grantDraft=null;
  profileDraft=null;
  cancelLine();trial=null;
@@ -4280,15 +4334,9 @@ function dismiss(back=true){
  }
 }
 function escapeDialog(){
- if(dialogView==='policyReview'){pickForm();return}
- if(dialogView==='policyPick'&&policyPick.chosen.size){
-  openDialog('policyDiscard','선택을 취소할까요?','<p>저장하지 않은 정책 선택이 사라집니다.</p>',cancelBtn('계속 선택')+applyBtn('discardPick','선택 취소'));
-  $('discardPick').onclick=()=>dismiss();return;
- }
- if(dialogView==='policyDiscard'){pickForm();return}
  if(dialogView==='grantReview'||dialogView==='grantDiscard'){openGrantForm();return}
  if(dialogView==='grantForm'){
-  if(!grantDraft.chosen.size){dismiss();return}
+  if(!rightDiff(grantDraft).count){dismiss();return}
   holdResources();
   openDialog('grantDiscard','편집 종료','<p>적용하지 않은 권한 변경이 있습니다. 닫으면 선택이 사라집니다.</p>',cancelBtn('계속 편집')+'<button class="btn remove" id="abandonGrants">저장하지 않고 닫기</button>','dialogClose');
   $('abandonGrants').onclick=()=>dismiss();return;
@@ -4457,9 +4505,9 @@ function showKeys(){
  openDialog('keys','키보드 단축키',shortcuts.map(([txt,keys])=>`<div class="keyrow"><span>${txt}</span><span class="keypair">${keys}</span></div>`).join(''),'');
 }
 function showReset(){
- openDialog('reset','예시 데이터 초기화','<p>사용자, 조직, 멤버, 역할과 정책, 결재선과 변경 이력을 처음 상태로 되돌립니다.</p>',goBack('취소')+applyBtn('startOver','초기화'),'goBack');
+ openDialog('reset','예시 데이터 초기화','<p>사용자, 조직, 멤버, 역할 권한, 결재선과 변경 이력을 처음 상태로 되돌립니다.</p>',goBack('취소')+applyBtn('startOver','초기화'),'goBack');
  $('startOver').onclick=()=>{
-  resetDirectory();state=blankState();syncPolicies();undoStack=[];dismiss(false);$('globalSearch').value='';home(true);persist();
+  resetDirectory();state=blankState();undoStack=[];dismiss(false);$('globalSearch').value='';home(true);persist();
   $('profile').focus({preventScroll:true});toast('처음 명단을 복원했습니다.');
  };
 }
@@ -4509,8 +4557,7 @@ $('records').onclick=e=>{
  if(b.hasAttribute('data-clear-list')){$('globalX').click();return}
  if(b.dataset.num){$('rosterList').scrollTop=0;pageNo=+b.dataset.num;summaryRows();$('recordFoot').querySelector('[aria-current]')?.focus({preventScroll:true});return}
  if(b.id==='add-cc'){startEditor('line','add','','',true);return}
- if(b.dataset.openPolicy){goDetail(b.dataset.openPolicy,'grants');return}
- if(b.dataset.openRole){goDetail(b.dataset.openRole,'policies');return}
+ if(b.dataset.openRole){goDetail(b.dataset.openRole,'grants');return}
  if(b.dataset.profile){editPerson(b.dataset.profile);return}
  if(b.hasAttribute('data-new'))startEditor(k,'add');
  if(b.hasAttribute('data-edit-all'))startEditor(k,'edit','',$('globalSearch').value);
@@ -4563,7 +4610,6 @@ document.addEventListener('keydown',e=>{
   if(!mod)pickKey(e);return;
  }
  if(dialogView&&key==='Tab'){trap(e,$('modal'));return}
- if(policyPick&&mod&&key==='Enter'){e.preventDefault();if(!e.repeat)($('pickReview')||$('pickSave'))?.click();return}
  if(grantDraft){handleGrantKeys(e);return}
  if(dialogView==='lineEdit'){
   if(lineDrag&&key==='Escape'){cancelLine();e.preventDefault();return}
@@ -5524,9 +5570,6 @@ function reviewPerson(){
 // 저장된 경로를 탐색하고 변경은 모달에서만 수행한다.
 let grantDraft=null;
 const grantsTitle='적용 권한';
-const activeGrants=(key=grantRoleKey())=>key.startsWith('policy/')?state.policies[key].ids:effective(key);
-const pathSearch='메뉴, 페이지, 업무, 작업, API 검색';
-const pathId=id=>id.replace(/[:/]/g,'-');
 function paintHit(value,q){
  const terms=normalize(q).split(/\s+/).filter(Boolean);
  const lower=value.toLowerCase();
@@ -5548,451 +5591,175 @@ function apiCard(a,q='',open=false){
   <div class="schema">${param.length?row('요청 · 경로',param):''}${rest.length?row('요청 · '+(x.method==='GET'?'쿼리':'본문'),rest):''}${!x.request.length?row('요청',[]):''}${row('응답',x.response)}</div>
  </details>`;
 }
-let policyPick=null;
-function policyIssue(d){
- const next=projectedGrants(d);
- if(!next.length)return '정책에 리소스를 하나 이상 남겨 주세요.';
- const same=inScope(d.key).find(p=>p.key!==d.key&&sameSet(p.ids,next));
- return same?'동일한 정책이 있습니다 · '+same.name:'';
+function menuOptions(pages){
+ return '<option value="">전체 메뉴</option>'+[...new Set(pages.map(p=>p.menu))].map(m=>`<option>${esc(m)}</option>`).join('');
 }
-function policyImpact(d,roles){
- if(!roles.length)return '<p class="pol-note">이 정책은 역할에 연결한 뒤부터 적용됩니다.</p>';
- const next={...state.policies,[d.key]:{...state.policies[d.key],ids:projectedGrants(d)}};
- const users=new Set();
- const details=roles.map(r=>{
-  const a=effective(r.key),b=effective(r.key,state.links[r.key],next),diff=(d.remove?a:b).filter(x=>!(d.remove?b:a).includes(x));
-  const summary=grantTotals(projectResources(r.key,diff));
-  if(diff.length)roleUsers(r).forEach(id=>users.add(id));
-  return `<div class="pol-effect"><b>${esc(r.name)}</b><span>${diff.length?typeStats(summary)+' · 작업 '+summary.actions+'개 '+(d.remove?'회수':'추가'):'적용 권한 변화 없음'}</span></div>`;
- }).join('');
- return `<div class="pol-ack"><strong>연결된 역할 ${roles.length}개에 일괄 적용</strong>${details}
- <label><input type="checkbox" id="policyAck">권한이 바뀌는 역할의 보유자 ${users.size}명과 변경 범위를 확인했습니다.</label></div>`;
+function pageTasks(p,q=''){
+ return opKeys.map(t=>{
+  const tasks=workOf(p,t);if(!tasks.length)return '';
+  return `<div class="rg-work"><strong>${operations[t]} <small>${tasks.length}개</small></strong><div>${tasks.map(a=>`<div class="rg-task"><span>${paintHit(a.api.name,q)}</span>${apiCard(a,q,fieldHit(a.api,q))}</div>`).join('')}</div></div>`;
+ }).join('')||'<p class="rg-note">페이지 접근만 허용됩니다.</p>';
 }
-function policyTitle(){
- $('objectTitle').insertAdjacentHTML('beforeend','<button class="btn" id="makePolicy">'+icon('plus',17)+'정책 만들기</button>');
- $('makePolicy').onclick=createPolicy;
-}
-function createPolicy(){
- const scope=scopeOf(pageKey());
- const scopes=platforms.map(p=>`<optgroup label="${esc(p.name)}">${p.spaces.map(s=>{
-  const id=p.id+'/'+s.id;
-  return `<option value="${id}" ${scope===id?'selected':''}>${esc(p.name)} / ${esc(s.name)}</option>`;
- }).join('')}</optgroup>`).join('');
- openDialog('newPolicy','정책 만들기',`<div class="pol-fields"><label>플랫폼 / 워크스페이스<select id="policyScope">${scopes}</select></label>
- <label>정책 이름<span class="field"><input id="policyName" autocomplete="off" maxlength="36" placeholder="예) 주문 조회 및 배송 관리"></span></label>
- <p id="nameHint" aria-live="polite">같은 워크스페이스의 역할에만 연결할 수 있습니다.</p></div>`,cancelBtn()+applyBtn('chooseResources','리소스 선택',true),'policyName');
- const validate=()=>{
-  const name=$('policyName').value.trim(),scope=$('policyScope').value;
-  const duplicate=inScope('policy/'+scope).some(p=>normalize(p.name)===normalize(name));
-  $('nameHint').textContent=duplicate?'이미 사용 중인 이름입니다.':'같은 워크스페이스의 역할에만 연결할 수 있습니다.';
-  $('chooseResources').disabled=!name||duplicate;
- };
- $('policyName').oninput=$('policyScope').onchange=validate;
- $('policyName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('chooseResources').click()}};
- $('chooseResources').onclick=()=>{
-  const key='policy/'+$('policyScope').value+'/p'+Date.now();
-  grantDraft=newGrantDraft(key,false,$('policyName').value.trim());
-  openGrantForm();
- };
-}
-function policySource(ids){
- return '<div class="pol-source">'+state.links[pageKey()].filter(k=>ids.some(id=>state.policies[k].ids.includes(id))).map(k=>`<button data-open-policy="${k}">${icon('clip',13)}${esc(state.policies[k].name)}</button>`).join('')+'</div>';
-}
-function actionSummary(key,ids){
- const ops=projectResources(key,ids).flatMap(r=>r.actions);
- const changes=ops.filter(a=>a.api.method!=='GET');
- return {label:!ops.length?'작업 없음':!changes.length?'조회 전용':'조회 외 작업 '+changes.length+'개',changes};
-}
-function policyMatches(p,q){
- return !q||normalize(p.name).includes(q)||projectResources(p.key,p.ids,q).length;
-}
-function resourceNames(rows,q){
- const names=rows.slice(0,2).map(r=>paintHit(r.name,q));
- return names.join(' · ')+(rows.length>2?' 외 '+(rows.length-2)+'개':'');
-}
-function resourceGroups(rows,render){
- return resourceTypes.map(t=>{
-  const items=rows.filter(r=>r.kind===t.kind);
-  return items.length?render(t,items):'';
- }).join('');
-}
-function resourceCount(r){
- return r.actions.length?'작업 '+r.actions.length+(r.actions.length<r.total?'/'+r.total:'')+'개':'';
-}
-function resourceOps(r,q=''){
- return r.actions.map(a=>`<div class="res-api"><b>${paintHit(a.api.name,q)}</b>${apiCard(a,q,fieldHit(a.api,q))}</div>`).join('');
-}
-function relatedInfo(r){
- const related=relatedResources(r);
- return resourceGroups(related,(t,items)=>`<div class="res-rel"><span>관련 ${t.name}</span><span>${items.map(x=>esc(x.name)).join(' · ')}</span></div>`);
-}
-function policyContent(key,ids){
- return resourceGroups(projectResources(key,ids),(t,items)=>`<section class="res-summary"><h4>${icon(t.icon,16)}${t.name} <span>${items.length}</span></h4>${items.map(r=>r.actions.length?
- `<details><summary><span>${esc(r.name)}</span><small>${resourceCount(r)}</small>${icon('down',15)}</summary>${resourceOps(r)}${relatedInfo(r)}</details>`:
- `<div class="res-simple">${esc(r.name)}<small>${esc(r.menu)}</small></div>`).join('')}</section>`);
-}
-
-function policyRows(){
- const linked=area==='policy',key=pageKey(),q=normalize($('globalSearch').value),list=$('rosterList');
- $('records').dataset.section='policies';
- const search=linked?'연결된 역할 검색':'정책, 페이지, 업무, API 검색';
- $('globalSearch').placeholder=search;$('globalSearch').setAttribute('aria-label',search);
- $('globalX').hidden=!$('globalSearch').value;$('globalKey').hidden=!!$('globalSearch').value;
- list.setAttribute('aria-label',linked?'연결된 역할':'연결된 정책');
- let rows=[];
- if(linked){
-  $('ownerActions').innerHTML='';
-  $('columns').innerHTML='<span>역할</span><span>사용자</span><span>조직</span><span>보유자</span>';
-  rows=policyRoles(key).filter(r=>normalize(r.name).includes(q)).map(r=>`<button class="home-row record-grid pol-role" data-open-role="${r.key}"><span class="c0">${icon('shield',17)}${paintHit(r.name,q)}</span><span>${saved(r.key).length}명</span><span>${saved(groupKey(r.key)).length}개</span><span>${roleUsers(r).length}명</span>${icon('right',16)}</button>`);
- }else{
-  const assigned=state.links[key];
-  $('ownerActions').innerHTML=`<button class="btn" id="detachPolicy" ${assigned.length?'':'disabled'}>${icon('edit',16)}정책 해제</button><button class="btn primary" id="attachPolicy">${icon('plus',17)}정책 연결</button>`;
-  $('attachPolicy').onclick=()=>openPick(false);$('detachPolicy').onclick=()=>openPick(true);
-  $('columns').innerHTML='<span>연결된 정책</span><span>페이지</span><span>업무</span><span>작업</span>';
-  rows=assigned.map(id=>state.policies[id]).filter(p=>policyMatches(p,q)).map(p=>{
-   const tree=projectResources(key,p.ids),stats=grantTotals(tree);
-   return `<details class="pol-row" ${q&&!normalize(p.name).includes(q)?'open':''}>
-    <summary class="home-row record-grid"><span class="pol-label">${icon('clip',18)}<span><strong>${paintHit(p.name,q)}</strong><small>${resourceNames(tree,q)}</small></span></span>
-    <span>${stats.pages}개</span><span>${stats.tasks}개</span><span>${stats.actions}개</span>${icon('down',16)}</summary>
-    <div class="pol-detail">${policyContent(key,p.ids)}<button class="link" data-open-policy="${p.key}">정책 상세 보기</button></div>
-   </details>`;
-  });
- }
- list.innerHTML=rows.join('')||empty(q?'search':linked?'shield':'clip',q?'검색 결과가 없습니다.':linked?'연결된 역할이 없습니다.':'연결된 정책이 없습니다.',q?'':linked?'역할의 정책 탭에서 이 정책을 연결할 수 있습니다.':'정책을 연결하면 페이지와 업무 권한이 적용됩니다.',q?'<button class="link" data-clear-list>검색어 지우기</button>':'');
- $('recordFoot').innerHTML=`<span class="record-count">${q?'검색 결과':'전체'} <b>${rows.length}</b>개</span>`+(linked||q?'':`<span class="pol-total">적용 권한 · ${grantSummary(effective(key),key)}</span>`);
-}
-function openPick(remove){
- if(area!=='role'||tabName!=='policies')return;
- const key=pageKey();
- policyPick={key,remove,chosen:new Set(),q:'',only:false,open:new Set(),scroll:0};
- pickForm();
-}
-function pickContext(d){
- const t=targets[d.key];
- return `<div class="pol-context">${icon('shield',17)}<span>${t.path.map(esc).join('　›　')}</span><small>보유자 ${roleUsers(t).length}명</small></div>`;
-}
-function pickForm(){
- const d=policyPick,word=d.remove?'해제':'연결';
- openDialog('policyPick','정책 '+word,pickContext(d)+`
- <div class="pol-search"><div class="field">${icon('search',18)}<input type="search" autocomplete="off" id="findPolicy" placeholder="정책, 페이지, 업무, API 검색" aria-label="정책 검색" value="${esc(d.q)}"></div>
- <label class="toggle"><input type="checkbox" id="chosenOnly" ${d.only?'checked':''}><span class="track"></span>선택만 보기</label></div>
- <div class="pol-sub"><strong id="pickTotal"></strong><span>${d.remove?'해제할 정책을 선택하세요.':'같은 워크스페이스의 정책만 표시합니다.'}</span></div>
- <div id="pickList"></div><div id="pickDelta" role="status"></div>`,
- '<button id="clearPick" class="quiet">선택 초기화</button>'+cancelBtn()+applyBtn('pickReview','변경 검토',true),narrow()?'dialogClose':'findPolicy');
- $('modal').classList.add('pol-picker');
- $('findPolicy').oninput=e=>{d.q=e.target.value;drawPick()};
- $('chosenOnly').onchange=e=>{d.only=e.target.checked;drawPick()};
- $('clearPick').onclick=()=>{d.chosen.clear();d.only=false;drawPick();$('findPolicy').focus()};
- $('pickList').onchange=e=>{
-  const id=e.target.dataset.policy;if(!id)return;
-  if(e.target.checked)d.chosen.add(id);else d.chosen.delete(id);
-  if(!d.chosen.size)d.only=false;
-  if(d.only||$('chosenOnly').checked)drawPick(true);else pickDelta();
- };
- $('pickList').addEventListener('toggle',e=>{
-  if(!e.target.isConnected)return;
-  const id=e.target.dataset.preview;if(id)e.target.open?d.open.add(id):d.open.delete(id);
- },true);
- $('pickReview').onclick=pickReview;
- drawPick();$('pickList').scrollTop=d.scroll;
-}
-function drawPick(keep=false){
- const d=policyPick,key=d.key,old=effective(key),q=normalize(d.q);
- const list=$('pickList'),top=list.scrollTop;
- const options=inScope(key).filter(p=>state.links[key].includes(p.key)===d.remove&&(!d.only||d.chosen.has(p.key))&&policyMatches(p,q));
- options.sort((a,b)=>Number(a.ids.every(id=>old.includes(id)))-Number(b.ids.every(id=>old.includes(id))));
- $('pickTotal').textContent=(d.remove?'연결된 정책':'미연결 정책')+' '+options.length;
- list.innerHTML=options.map(p=>{
-  const n=grantTotals(projectResources(key,p.ids)),duplicate=!d.remove&&p.ids.every(id=>old.includes(id));
-  const other=policyRoles(p.key).length,access=actionSummary(key,p.ids);
-  return `<div class="pol-choice ${duplicate?'covered':''}">
-   <label><input type="checkbox" data-policy="${p.key}" aria-label="${esc(p.name)}" ${duplicate?'disabled':''} ${d.chosen.has(p.key)?'checked':''}>
-   <span><b>${paintHit(p.name,q)}</b><small>${resourceNames(projectResources(key,p.ids),q)}</small></span>
-   <span class="pol-numbers">${!duplicate?'<span>'+access.label+'</span>':''}${duplicate?'이미 보유한 권한':`${typeStats(n)} · 작업 ${n.actions}`}</span></label>
-   <details data-preview="${p.key}" ${d.open.has(p.key)||q&&!normalize(p.name).includes(q)?'open':''}><summary aria-label="${esc(p.name)} 권한 상세">상세 ${icon('down',15)}</summary>
-    <div class="pol-detail">${policyContent(key,p.ids)}<small>연결된 역할 ${other}개</small></div></details>
-   </div>`;
- }).join('')||empty('search',q?'검색 결과가 없습니다.':'추가로 연결할 정책이 없습니다.',q?'다른 검색어를 입력해 주세요.':'정책 메뉴에서 새 정책을 만들 수 있습니다.');
- if(keep)list.scrollTop=top;
- pickDelta();
-}
-function pickDelta(){
- const d=policyPick,word=d.remove?'해제':'연결',n=d.chosen.size;
- $('clearPick').disabled=!n;$('chosenOnly').checked=d.only;$('chosenOnly').disabled=!n;
- $('pickReview').disabled=true;
- const info=$('pickDelta');
- if(!n){info.textContent=d.remove?'다른 정책으로 받은 권한은 유지됩니다.':'정책을 선택하면 새로 허용되는 범위를 확인할 수 있습니다.';return}
- try{
-  const {delta,kept}=linkChange(d.key,d.chosen,d.remove);
-  info.innerHTML=`<strong>${n}개 ${word}</strong> <span>${delta.length?(d.remove?'회수':'추가')+' · '+typeStats(grantTotals(projectResources(d.key,delta)))+' · 작업 '+delta.filter(isOp).length+'개':'적용 권한 변화 없음'}${kept.length?' · 중복 '+kept.length+'건 유지':''}</span>`;
-  $('pickReview').disabled=false;
- }catch(e){info.textContent=e.message}
-}
-function pickReview(){
- const d=policyPick;if(!d.chosen.size)return;
- d.scroll=$('pickList').scrollTop;
- const {old,next,delta,kept}=linkChange(d.key,d.chosen,d.remove);
- const word=d.remove?'해제':'연결',before=grantTotals(projectResources(d.key,old)),after=grantTotals(projectResources(d.key,next));
- const actions=actionSummary(d.key,delta).changes;
- const names=[...d.chosen].map(id=>esc(state.policies[id].name)).join(', ');
- const stats=[...resourceTypes.map(t=>[t.name,t.id]),['작업','actions'],['API','apis']].map(([label,k])=>`<div>${label}<b>${before[k]} → ${after[k]}</b></div>`).join('');
- openDialog('policyReview','정책 '+word+' 검토',pickContext(d)+`
- <div class="pol-review"><p><b>${word}할 정책 ${d.chosen.size}개</b>　${names}</p><div class="pol-stats">${stats}</div>
- ${!d.remove&&actions.length?`<div class="pol-attention"><b>새로 허용되는 조회 외 작업 ${actions.length}개</b><p>${[...new Set(actions.map(a=>esc(a.api.name)))].join(' · ')}</p></div>`:''}
- ${!next.length?'<p class="warn">마지막 정책을 해제하면 이 역할로 접근할 수 있는 리소스가 없습니다.</p>':''}
- <h3>${delta.length?(d.remove?'회수되는 권한':'새로 허용되는 권한'):'적용 권한 변화 없음'}</h3>
- ${policyContent(d.key,delta)}
- ${kept.length?`<details class="pol-kept"><summary>다른 정책으로 유지되는 권한 ${kept.length}건 ${icon('down',16)}</summary>${policyContent(d.key,kept)}</details>`:''}
- <p class="pol-note">이 역할의 권한만 비교합니다. 다른 역할로 받은 권한은 유지됩니다.</p></div>`,
- cancelBtn('다시 선택')+applyBtn('pickSave','정책 '+word),'dialogClose');
- $('modal').classList.add('pol-confirm');
- $('pickSave').onclick=()=>{
-  try{commitPolicyLinks(d.key,d.chosen,d.remove)}
-  catch(e){$('pickSave').disabled=true;$('modal').querySelector('.pol-note').textContent=e.message;return}
-  dismiss(false);$('globalSearch').value='';home();
-  $('attachPolicy').focus({preventScroll:true});
-  toast('정책 '+d.chosen.size+'개를 '+word+'했습니다.','실행 취소',undoCommit,8000);
- };
-}
-
-let savedMode='';
 function showGrants(){
  $('records').dataset.section='grants';
- $('globalSearch').placeholder='리소스, 작업, API 검색';
- $('globalSearch').setAttribute('aria-label','연결된 리소스 검색');
- savedMode='';
- const key=grantRoleKey(),ids=activeGrants();
- const menus=[...new Set(projectResources(key,ids).map(r=>r.menu))];
+ $('globalSearch').placeholder='페이지, 업무, 작업, API 검색';
+ $('globalSearch').setAttribute('aria-label',$('globalSearch').placeholder);
+ const key=state.key,ids=effective(key);
  const scope=$('assignedMenu');
- scope.innerHTML='<option value="">전체 메뉴</option>'+menus.map(m=>`<option>${esc(m)}</option>`).join('');
- scope.value='';scope.disabled=!menus.length;
+ scope.innerHTML=menuOptions(grantedPages(key,ids));scope.value='';scope.disabled=!ids.length;
  scope.onchange=homeSearch;
- if(area==='role'){
-  $('ownerActions').innerHTML='<button class="btn" id="viewPolicies">정책 보기</button>';
-  $('viewPolicies').onclick=()=>selectTab('policies');
- }else{
-  $('ownerActions').innerHTML=`<button class="btn" id="editGrants" ${ids.length?'':'disabled'}>리소스 해제</button>
-   <button class="btn primary" id="addGrants" ${ids.length===grantOrder(key).length?'disabled':''}>${icon('plus',17)}리소스 추가</button>`;
-  $('editGrants').onclick=()=>beginGrant(true);$('addGrants').onclick=()=>beginGrant(false);
- }
+ $('ownerActions').innerHTML=`<button class="btn" id="editGrants" ${ids.length?'':'disabled'}>${icon('edit',16)}권한 수정</button><button class="btn primary" id="addGrants" ${ids.length===grantOrder(key).length?'disabled':''}>${icon('plus',17)}권한 부여</button>`;
+ $('editGrants').onclick=()=>beginGrant(false);
+ $('addGrants').onclick=()=>beginGrant(true);
  grantRows();
 }
 function grantRows(){
- const key=grantRoleKey(),q=$('globalSearch').value.trim(),menu=$('assignedMenu').value;
- const matches=projectResources(key,activeGrants(),q).filter(r=>!menu||menu===r.menu);
- const rows=matches.filter(r=>!savedMode||r.kind===savedMode);
- const list=$('rosterList'),stats=grantTotals(rows);
- $('columns').innerHTML=`<div class="res-modes" role="group" aria-label="리소스 유형">${[{kind:'',name:'전체'},...resourceTypes].map(t=>
-  `<button data-filter-kind="${t.kind}" aria-pressed="${t.kind===savedMode}">${t.name}<span>${matches.filter(r=>!t.kind||r.kind===t.kind).length}</span></button>`).join('')}</div>`;
- for(const b of $('columns').querySelectorAll('[data-filter-kind]'))b.onclick=()=>{
-  savedMode=b.dataset.filterKind;homeSearch();$('columns').querySelector('[aria-pressed=true]').focus({preventScroll:true});
- };
- list.setAttribute('aria-label',area==='role'?'정책으로 적용되는 리소스':'정책에 연결된 리소스');
- list.innerHTML=resourceGroups(rows,(t,items)=>`<section class="res-section" aria-label="${t.name}"><h3>${icon(t.icon,16)}${t.name} <span>${items.length}</span></h3>${items.map(r=>{
-  const reveal=q&&!normalize(r.menu+' '+r.name).includes(normalize(q));
-  return `<details class="res-entry" ${reveal?'open':''}><summary>
-   <b>${paintHit(r.name,q)}</b><span>${paintHit(r.menu,q)}</span>
-   <small>${r.actions.length?resourceCount(r):r.kind==='page'?'페이지 접근':''}</small>${icon('down',16)}
-   </summary><div class="res-more">
-    ${area==='role'?`<div class="res-origin"><span>적용 정책</span>${policySource(r.units)}</div>`:''}
-    ${relatedInfo(r)}${resourceOps(r,q)}
-   </div></details>`;
- }).join('')}</section>`)||empty('search',q||menu||savedMode?'조건에 맞는 리소스가 없습니다.':'연결된 리소스가 없습니다.','',q||menu||savedMode?'<button class="link" id="clearGranted">필터와 검색어 지우기</button>':'');
- if($('clearGranted'))$('clearGranted').onclick=()=>{savedMode='';$('assignedMenu').value='';$('globalX').click()};
- $('recordFoot').innerHTML=`<span class="record-count">${q||menu||savedMode?'검색 결과':'전체'} <b>${rows.length}</b>개</span><span class="pol-total">작업 ${stats.actions}개 · API ${stats.apis}개</span>`;
+ const key=state.key,q=$('globalSearch').value.trim(),menu=$('assignedMenu').value;
+ const all=grantedPages(key,effective(key)),pages=all.filter(p=>(!menu||menu===p.menu)&&matchesPage(p,q));
+ const list=$('rosterList');
+ $('columns').innerHTML='<div class="rg-grid rg-cap"><span>페이지</span><span>부여된 업무</span><span>작업</span><i></i></div>';
+ list.setAttribute('aria-label','페이지별 권한');
+ list.innerHTML=pages.map(p=>{
+  const badges=opKeys.map(t=>{
+   const n=workOf(p,t).length,total=p.all.filter(a=>a.type===t).length;
+   if(!n)return '';
+   return `<span class="${n<total?'partial':''}">${operations[t]}${n<total?' '+n+'/'+total:''}</span>`;
+  }).join('');
+  return `<details class="rg-row" ${q&&!normalize(p.menu+' '+p.name).includes(normalize(q))?'open':''}><summary class="rg-grid"><span><b>${paintHit(p.name,q)}</b><small>${paintHit(p.menu,q)}</small></span><span class="rg-badges">${badges||'페이지 접근만'}</span><span>${p.actions.length}개</span>${icon('down',16)}</summary><div class="rg-more">${pageTasks(p,q)}</div></details>`;
+ }).join('')||empty('search',q||menu?'조건에 맞는 페이지가 없습니다.':'부여된 권한이 없습니다.','',q||menu?'<button class="link" id="clearGranted">검색 초기화</button>':'');
+ if($('clearGranted'))$('clearGranted').onclick=()=>{$('assignedMenu').value='';$('globalX').click()};
  $('globalX').hidden=!q;$('globalKey').hidden=!!q;
+ $('recordFoot').innerHTML=`<span>${q||menu?'검색 결과':'전체'} <b>${pages.length}</b>개 페이지</span><span>업무 ${pages.reduce((n,p)=>n+new Set(p.actions.map(a=>a.type)).size,0)}개 · 작업 ${pages.reduce((n,p)=>n+p.actions.length,0)}개</span>`;
 }
-
-function beginGrant(remove){
- if(area!=='policy'||tabName!=='grants')return;
- const d=grantDraft=newGrantDraft(grantRoleKey(),remove);
- const choices=pickable(d);
- d.kind=savedMode&&choices.some(r=>r.kind===savedMode)?savedMode:choices[0]?.kind||resourceTypes[0].kind;
+function beginGrant(add){
+ grantDraft=newRights(state.key,add);
  openGrantForm();
 }
-function pickable(d){
- return projectResources(d.key,d.remove?d.base:grantOrder(d.key).filter(id=>!d.base.has(id)));
-}
-function holdResources(){
- const d=grantDraft;
- if($('resList'))d.filters[d.kind].top=$('resList').scrollTop;
- if($('resCart'))d.cartTop=$('resCart').scrollTop;
-}
-function grantScope(d){
- return `<div class="res-context">${icon('clip',17)}<span>${policyPath(d.key,d.name).map(esc).join('　›　')}</span></div>`;
-}
+function holdResources(){grantDraft.top=$('rgList')?.scrollTop||0}
+const rgPath=d=>`<div class="rg-path">${icon('shield',16)}${targets[d.key].path.map(esc).join('　›　')}</div>`;
 function openGrantForm(){
- const d=grantDraft,verb=d.remove?'해제':'추가';
- openDialog('grantForm',d.creating?'정책 만들기 · 리소스 선택':'리소스 '+verb,grantScope(d)+`
- <div class="res-work"><section class="res-browser">
- <div class="res-switch" role="group" aria-label="검색할 리소스 유형" id="resSwitch"></div>
- <div class="res-filters">
-  <div class="field">${icon('search',17)}<input type="search" autocomplete="off" id="grantSearch" spellcheck="false"></div>
-  <span class="select"><select id="resMenu" aria-label="메뉴 필터"></select>${icon('down',15)}</span>
+ const d=grantDraft;
+ openDialog('grantForm',d.add?'권한 부여':'권한 수정',rgPath(d)+`
+ <div class="rg-tools">
+ <span class="select"><select aria-label="페이지 메뉴" id="rgMenu">${menuOptions(grantCatalog(d.key))}</select>${icon('down',15)}</span>
+ <div class="field">${icon('search',16)}<input id="rgQuery" aria-label="페이지 권한 검색" type="search" placeholder="페이지, 업무, 작업, API 검색" autocomplete="off"></div>
+ <button id="rgChanged" aria-pressed="${d.changedOnly}">변경만 보기</button>
+ <label class="toggle"><input type="checkbox" role="switch" id="rgAdvanced" ${d.advanced?'checked':''}><span class="track"></span>Advanced</label>
  </div>
- <div id="resList"></div></section>
- <section class="res-basket" aria-label="전체 선택 내역">
- <div class="res-basket-head"><b id="resChosen" role="status"></b><button class="link" id="grantReset">초기화</button></div>
- <div id="resCart"></div></section></div>
- <p id="resError" role="alert" hidden></p>`,
- `<button id="grantUndo" class="quiet">${icon('undo',16)}되돌리기</button><button class="btn" data-dismiss>취소</button>${applyBtn('grantReview','변경 검토',true)}`,'dialogClose');
- $('modal').classList.add('resource-dialog');
- $('resSwitch').innerHTML=resourceTypes.map(t=>`<button data-kind="${t.kind}">${icon(t.icon,17)}${t.name}<span></span></button>`).join('');
- $('resSwitch').onclick=e=>{
-  const b=e.target.closest('[data-kind]');if(!b||b.dataset.kind===d.kind)return;
-  holdResources();d.kind=b.dataset.kind;showResourceType();
+ <p id="rgHelp"></p>
+ <div id="rgList"></div>
+ <div class="rg-status"><span id="rgCount" role="status"></span><span id="rgTotal"></span></div>`,
+ `<button id="rgUndo" class="quiet">${icon('undo',16)}되돌리기</button>`+cancelBtn()+applyBtn('grantReview','변경 검토',true));
+ $('modal').classList.add('rg-dialog');
+ $('rgMenu').value=d.menu;$('rgQuery').value=d.q;
+ const filter=()=>{d.q=$('rgQuery').value;d.menu=$('rgMenu').value;drawMatrix();$('rgList').scrollTop=0};
+ $('rgMenu').onchange=filter;$('rgQuery').oninput=filter;
+ $('rgChanged').onclick=()=>{d.changedOnly=!d.changedOnly;filter()};
+ $('rgAdvanced').onchange=e=>{
+  const list=$('rgList'),top=list.getBoundingClientRect().top+42;
+  const visible=[...list.querySelectorAll('[data-pid]')].filter(el=>{
+   const r=el.getBoundingClientRect();return r.bottom>top&&r.top<list.getBoundingClientRect().bottom;
+  });
+  const focus=visible.find(el=>el.dataset.pid===d.last)||visible[0];
+  const anchor=focus?.dataset.pid||d.last;
+  const offset=focus?Math.max(0,focus.getBoundingClientRect().top-top):0;
+  d.advanced=e.target.checked;
+  if(d.advanced&&anchor)d.expanded.add(anchor);
+  drawMatrix();
+  const row=[...list.querySelectorAll('[data-pid]')].find(el=>el.dataset.pid===anchor);
+  if(row)list.scrollTop+=row.getBoundingClientRect().top-top-(d.advanced?0:offset);
  };
- $('grantSearch').oninput=e=>{d.filters[d.kind].q=e.target.value;drawResources()};
- $('resMenu').onchange=e=>{d.filters[d.kind].menu=e.target.value;drawResources()};
- $('grantUndo').onclick=()=>{if(d.past.length){d.chosen=d.past.pop();syncSelections()}};
- $('grantReset').onclick=()=>{chooseGrants(d,[...d.chosen],false);syncSelections()};
+ $('rgList').onchange=e=>{
+  const b=e.target;if(!b.dataset.ids)return;
+  d.last=b.dataset.ids.split(',')[0].split(':')[0];
+  changeRights(d,b.dataset.ids.split(','),b.checked);
+  syncMatrix();
+  if(d.changedOnly&&(b.dataset.ids.includes(',')&&!b.dataset.ids.includes(':')||!rightDiff(d).changed.has(d.last)))drawMatrix();
+ };
+ $('rgList').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='rgClear'){$('rgMenu').value='';$('rgQuery').value='';d.changedOnly=false;filter();return}
+  const id=b.dataset.fold;if(!id)return;
+  d.last=id;
+  const shown=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',String(!shown));$(b.getAttribute('aria-controls')).hidden=shown;
+  if(shown)d.expanded.delete(id);else d.expanded.add(id);
+ };
  $('grantReview').onclick=grantReview;
- $('resList').onchange=e=>{
-  if(!e.target.dataset.units)return;
-  chooseGrants(d,e.target.dataset.units.split(','),e.target.checked);syncSelections();
- };
- $('resList').onclick=e=>{
-  const fold=e.target.closest('[data-task-fold]');
-  if(fold){
-   const id=fold.dataset.taskFold,closing=fold.getAttribute('aria-expanded')==='true';
-   d.collapsed??=new Set();closing?d.collapsed.add(id):d.collapsed.delete(id);
-   fold.setAttribute('aria-expanded',String(!closing));$(fold.getAttribute('aria-controls')).hidden=closing;return;
-  }
-  if(e.target.closest('[data-reset-search]')){
-  d.filters[d.kind]={q:'',menu:'',top:0};showResourceType();$('grantSearch').focus();
- }};
- $('resList').addEventListener('toggle',e=>{
-  const id=e.target.dataset.expandResource||e.target.dataset.api;
-  if(id&&e.target.isConnected)e.target.open?d.opened.add(id):d.opened.delete(id);
- },true);
- $('resCart').onclick=e=>{
-  const b=e.target.closest('[data-drop]');if(!b)return;
-  const index=[...$('resCart').querySelectorAll('button')].indexOf(b);
-  chooseGrants(d,b.dataset.drop.split(','),false);syncSelections();
-  const available=$('resCart').querySelectorAll('button');
-  (available[Math.min(index,available.length-1)]||$('grantSearch')).focus({preventScroll:true});
- };
- showResourceType();$('resCart').scrollTop=d.cartTop;
- if(!narrow())$('grantSearch').focus({preventScroll:true});
+ $('rgUndo').onclick=()=>{if(!d.past.length)return;d.next=d.past.pop();if(d.changedOnly)drawMatrix();else syncMatrix()};
+ drawMatrix();$('rgList').scrollTop=d.top;
+ if(!narrow())$('rgQuery').focus({preventScroll:true});
 }
-function showResourceType(){
- const d=grantDraft,t=typeOfResource(d.kind),f=d.filters[d.kind],box=$('grantSearch');
- box.value=f.q;box.placeholder=t.search;box.setAttribute('aria-label',t.search);
- $('resMenu').parentElement.hidden=t.kind==='task';
- const menus=[...new Set(pickable(d).filter(r=>r.kind===t.kind).map(r=>r.menu))];
- $('resMenu').innerHTML='<option value="">전체 메뉴</option>'+menus.map(m=>`<option>${esc(m)}</option>`).join('');
- $('resMenu').value=f.menu;$('resMenu').disabled=!menus.length;
- drawResources();$('resList').scrollTop=f.top;
-}
-function drawResources(){
- const d=grantDraft,f=d.filters[d.kind],q=f.q.trim(),t=typeOfResource(d.kind);
- const matches=pickable(d).filter(r=>r.kind===d.kind).flatMap(r=>{
-  if(t.kind!=='task')return (!f.menu||r.menu===f.menu)&&resourceMatch(r,q)?[r]:[];
-  const actions=r.actions.filter(a=>resourceMatch({...r,menu:'',actions:[a]},q));
-  return actions.length?[{...r,actions,units:actions.map(a=>a.id),filtered:actions.length<r.actions.length}]:[];
- });
- const exact=matches.filter(r=>normalize(r.name)===normalize(q));
- const rows=exact.length?exact:matches;
- const groups=new Map();
- if(t.kind!=='task')for(const r of rows){if(!groups.has(r.menu))groups.set(r.menu,[]);groups.get(r.menu).push(r)}
- const box=$('resList');
- const input=(ids,label)=>`<input type="checkbox" aria-label="${esc(label)}" data-units="${ids.join(',')}">`;
- box.setAttribute('aria-label',t.name+' 검색 결과');
- const taskSection=r=>{
-  const expanded=!d.collapsed?.has(r.id)||!!q;
-  return `<section class="task-set">
-   <div class="task-set-head"><label>${input(r.units,r.name+(r.filtered?' 검색된 작업 선택':' 작업 전체 선택'))}<b>${paintHit(r.name,q)}</b></label>
-    <button data-task-fold="${r.id}" aria-expanded="${expanded}" aria-controls="set-${pathId(r.id)}" aria-label="${esc(r.name)} 작업 접기 또는 펼치기"><span>${r.filtered?'검색 결과 ':''}${resourceCount(r)}</span>${icon('down',15)}</button>
-   </div>
-   <div id="set-${pathId(r.id)}" ${expanded?'':'hidden'}>
-    ${r.actions.map(a=>`<div class="task-set-item"><label>${input([a.id],r.name+' · '+a.api.name)}<span>${paintHit(a.api.name,q)}</span></label>
-      ${apiCard(a,q,d.opened.has(a.id)||fieldHit(a.api,q)||!!q&&normalize(a.api.key).includes(normalize(q)))}</div>`).join('')}
-   </div>
-  </section>`;
+function drawMatrix(){
+ const d=grantDraft,{changed}=rightDiff(d),q=d.q.trim();
+ const pages=grantCatalog(d.key).filter(p=>(!d.menu||p.menu===d.menu)&&matchesPage(p,q)&&(!d.changedOnly||changed.has(p.id)));
+ const toggle=(ids,label)=>`<input type="checkbox" data-ids="${ids.join(',')}" aria-label="${esc(label)}">`;
+ const cell=(p,t)=>{
+  const tasks=workOf(p,t);if(!tasks.length)return '<span class="rg-na" title="지원하지 않는 업무">—</span>';
+  return `<label class="rg-cell" title="${esc(tasks.map(a=>a.api.name).join(' · '))}">${toggle(tasks.map(a=>a.id),p.name+' '+operations[t]+' 전체')}<small></small></label>`;
  };
- const html=t.kind==='task'?rows.map(taskSection).join(''):[...groups].map(([menu,items])=>`<section>
-  <div class="res-menu"><label>${input(items.flatMap(x=>x.units),menu+' '+t.name+' '+items.length+'개 선택')}${paintHit(menu,q)}<span>${items.length}</span></label></div>
-  ${items.map(r=>{
-   const expanded=d.opened.has(r.id)||q&&!normalize(r.menu+' '+r.name).includes(normalize(q));
-   const detail=r.actions.length>0||r.related.length>0;
-   return `<div class="res-option">
-   <label>${input(r.units,r.name+' '+t.name+' 선택')}<span>${paintHit(r.name,q)}</span></label>
-   ${detail?`<details data-expand-resource="${r.id}" ${expanded?'open':''}>
-    <summary aria-label="${esc(r.name)} 상세">${r.actions.length?resourceCount(r):'관련 업무 '+r.related.length+'개'}${icon('down',15)}</summary>
-    <div class="res-inside">${relatedInfo(r)}
-    ${r.actions.map(a=>`<div class="res-action"><label>${input([a.id],r.name+' · '+a.api.name)}${paintHit(a.api.name,q)}</label>${apiCard(a,q,d.opened.has(a.id)||fieldHit(a.api,q))}</div>`).join('')}</div>
-   </details>`:''}</div>`;
-  }).join('')}</section>`).join('');
- box.innerHTML=html||empty('search',q||f.menu?'일치하는 '+t.name+' 항목이 없습니다.':(d.remove?'해제':'추가')+'할 '+t.name+' 항목이 없습니다.','',q||f.menu?'<button data-reset-search class="link">검색 초기화</button>':'');
- box.scrollTop=0;syncSelections();
+ const row=p=>{
+  const id='expand-'+p.code,shown=d.advanced&&(d.expanded.has(p.id)||!!q);
+  const name=paintHit(p.name,q);
+  const title=d.advanced?`<button data-fold="${p.id}" aria-controls="${id}" aria-expanded="${shown}">${icon('right',15)}<span>${name}</span></button>`:`<b>${name}</b>`;
+  const details=d.advanced?`<div class="rg-tree" id="${id}" ${shown?'':'hidden'}>${opKeys.map(t=>{
+   const tasks=workOf(p,t);if(!tasks.length)return '';
+   return `<div class="rg-work"><strong>${operations[t]} <small>${tasks.length}개</small></strong><div>${tasks.map(a=>`<div class="rg-task">
+   <label>${toggle([a.id],p.name+' '+operations[t]+' '+a.api.name)}<span>${paintHit(a.api.name,q)}</span></label>${apiCard(a,q,fieldHit(a.api,q))}</div>`).join('')}</div></div>`;
+  }).join('')}</div>`:'';
+  return `<div class="rg-mrow" data-pid="${p.id}"><div>${title}</div><label class="rg-cell">${toggle([p.id],p.name+' 페이지 접근')}</label>${opKeys.map(t=>cell(p,t)).join('')}</div>${details}`;
+ };
+ $('rgChanged').setAttribute('aria-pressed',String(d.changedOnly));
+ $('rgHelp').textContent=(d.advanced?'페이지명을 펼쳐 개별 작업을 선택하세요.':'업무를 체크하면 해당 작업 전체와 페이지 접근을 부여합니다.')+(d.add?' 기존 권한은 유지됩니다.':' 접근 해제 시 해당 페이지의 작업도 회수됩니다.');
+ if(d.advanced&&!d.expanded.size&&pages.length)d.expanded.add(pages[0].id);
+ const menus=[...new Set(pages.map(p=>p.menu))];
+ $('rgList').innerHTML=pages.length?`<div class="rg-table"><div class="rg-mrow rg-heading"><span>페이지</span><span>접근</span>${opKeys.map(t=>`<span>${operations[t]}</span>`).join('')}</div>${menus.map(m=>{
+  const group=pages.filter(p=>p.menu===m);
+  return `<div class="rg-group"><span>${icon('folder',15)}${esc(m)}</span><label>${toggle(group.map(p=>p.id),m+' 페이지 접근 일괄 선택')}접근 일괄 선택</label></div>${group.map(row).join('')}`;
+ }).join('')}</div>`:empty('search',d.changedOnly?'표시할 변경이 없습니다.':'일치하는 페이지가 없습니다.','','<button class="link" id="rgClear">필터 초기화</button>');
+ syncMatrix();
 }
-function syncSelections(){
- const d=grantDraft,rows=projectResources(d.key,d.chosen),n=grantTotals(rows);
- for(const el of $('resList').querySelectorAll('[data-units]')){
-  const ids=el.dataset.units.split(','),count=ids.filter(id=>d.chosen.has(id)).length;
-  el.checked=count===ids.length;el.indeterminate=count>0&&count<ids.length;
+function syncMatrix(){
+ const d=grantDraft,delta=rightDiff(d);
+ for(const b of $('rgList').querySelectorAll('input[data-ids]')){
+  const ids=b.dataset.ids.split(','),available=ids.filter(id=>!d.add||!d.base.has(id)),n=ids.filter(id=>d.next.has(id)).length;
+  b.checked=n===ids.length;b.indeterminate=!!n&&!b.checked;b.disabled=!available.length;
+  const label=b.closest('label');
+  label.classList.toggle('rg-changed',ids.some(id=>d.next.has(id)!==d.base.has(id)));
+  const note=label.querySelector('small');if(note)note.textContent=b.indeterminate?n+'/'+ids.length:'';
  }
- for(const b of $('resSwitch').querySelectorAll('[data-kind]')){
-  const t=typeOfResource(b.dataset.kind);
-  b.setAttribute('aria-pressed',String(d.kind===t.kind));b.querySelector('span').textContent=n[t.id];
- }
- const cart=$('resCart'),top=cart.scrollTop;
- cart.innerHTML=resourceGroups(rows,(t,items)=>`<section><h4>${icon(t.icon,16)}${t.name} <span>${items.length}</span></h4>
- ${items.map(r=>`<div><span>${esc(r.name)}${r.actions.length?'<small>'+resourceCount(r)+'</small><small>'+r.actions.map(a=>esc(a.api.name)).join(' · ')+'</small>':''}</span>
-  ${iconBtn('x',r.name+' 선택 취소','data-drop="'+r.units.join(',')+'"')}</div>`).join('')}</section>`)||
- `<div class="res-blank">${icon('clip',26)}<b>선택한 리소스가 없습니다.</b><span>필요한 유형만 선택할 수 있습니다.<br>관련 항목은 자동으로 선택되지 않습니다.</span></div>`;
- cart.scrollTop=top;
- $('resChosen').textContent=(d.remove?'해제할 리소스':'선택한 리소스')+' '+rows.length;
- $('grantReset').disabled=!rows.length;$('grantUndo').disabled=!d.past.length;
- const error=rows.length?policyIssue(d):'';
- $('resError').hidden=!error;$('resError').textContent=error;
- $('grantReview').disabled=!rows.length||!!error;
+ $('rgUndo').disabled=!d.past.length;$('grantReview').disabled=!delta.count;
+ $('rgCount').textContent=delta.count?'변경 페이지 '+delta.changed.size+'개 · 부여 '+delta.plus.length+'건 · 회수 '+delta.minus.length+'건':'변경 없음';
+ $('rgTotal').textContent='적용 후　'+grantSummary(d.next);
 }
 function grantReview(){
- const d=grantDraft;if(!d.chosen.size||policyIssue(d))return;
+ const d=grantDraft,{changed,plus,minus}=rightDiff(d);if(!changed.size)return;
  holdResources();
- const roles=policyRoles(d.key),before=grantTotals(projectResources(d.key,d.base)),after=grantTotals(projectResources(d.key,projectedGrants(d)));
- const selected=[...d.chosen],stats=[...resourceTypes.map(t=>[t.name,t.id]),['작업','actions'],['API','apis']].map(([label,k])=>`<div>${label}<b>${before[k]} → ${after[k]}</b></div>`).join('');
- const changed=actionSummary(d.key,selected).changes;
- const title=d.creating?'새 정책 검토':'리소스 '+(d.remove?'해제':'추가')+' 검토';
- openDialog('grantReview',title,grantScope(d)+`<div class="pol-review"><div class="pol-stats">${stats}</div>
-  ${!d.remove&&changed.length?`<div class="pol-attention"><b>조회 외 작업 ${changed.length}개</b><p>${[...new Set(changed.map(a=>esc(a.api.name)))].join(' · ')}</p></div>`:''}
-  <h3>${d.remove?'해제할':'추가할'} 리소스</h3>${policyContent(d.key,selected)}
-  ${policyImpact(d,roles)}</div>`,cancelBtn('계속 편집')+applyBtn('saveGrants',d.creating?'정책 만들기':'변경 저장',!!roles.length),'dialogClose');
- $('modal').classList.add('pol-confirm','res-review');
- if(roles.length)$('policyAck').onchange=e=>$('saveGrants').disabled=!e.target.checked;
+ const diff=grantCatalog(d.key).filter(p=>changed.has(p.id)).map(p=>`<section><h3>${esc(p.name)}</h3>${[[plus,'부여'],[minus,'회수']].map(([ids,label])=>diffGroups(p,ids).map(x=>`<div><b class="${ids===minus?'rg-loss':''}">${label}</b>${esc(x)}</div>`).join('')).join('')}</section>`).join('');
+ openDialog('grantReview','권한 변경 검토',rgPath(d)+`<div class="rg-review">
+ <p>역할 보유자 <b>${roleUsers(targets[d.key]).length}명</b>에게 적용됩니다.</p>
+ <p>${grantSummary(d.base)}　→　<b>${grantSummary(d.next)}</b></p>
+ ${diff}<p id="rgError" role="alert"></p></div>`,cancelBtn('계속 편집')+applyBtn('saveGrants',d.add?'권한 부여':'변경 저장'));
+ $('modal').classList.add('rg-confirm');
  $('saveGrants').onclick=()=>{
-  if(dialogView!=='grantReview'||$('saveGrants').disabled)return;
-  try{saveGrants(d)}catch(e){$('modal').querySelector('.pol-review').insertAdjacentHTML('beforeend','<p class="warn" role="alert">'+esc(e.message)+'</p>');return}
-  dismiss(false);$('globalSearch').value='';pageNo=1;
-  if(d.creating)goDetail(d.key,'grants');else home();
-  $('catalog').querySelector('.current')?.scrollIntoView({block:'nearest'});
-  ($('addGrants').disabled?$('editGrants'):$('addGrants')).focus({preventScroll:true});
-  toast(d.creating?'정책을 만들었습니다. 역할에서 연결해 주세요.':d.name+' · 정책 리소스를 변경했습니다.','실행 취소',undoCommit,8000);
+  try{saveRights(d)}catch(e){$('rgError').textContent=e.message;return}
+  dismiss(false);$('globalSearch').value='';home();const target=$(d.add?'addGrants':'editGrants');(target.disabled?$(d.add?'editGrants':'addGrants'):target).focus({preventScroll:true});
+  toast('페이지 '+changed.size+'개의 권한을 변경했습니다.','실행 취소',undoCommit,8000);
  };
 }
 function handleGrantKeys(e){
- const d=grantDraft,mod=e.metaKey||e.ctrlKey;
+ const mod=e.ctrlKey||e.metaKey;
  if(e.key==='Escape'){
   e.preventDefault();
-  if(dialogView==='grantForm'&&d.filters[d.kind].q){$('grantSearch').value='';$('grantSearch').oninput({target:$('grantSearch')});return}
-  escapeDialog();return;
- }
- if(mod&&e.key==='Enter'){
-  e.preventDefault();if(!e.repeat)(dialogView==='grantReview'?$('saveGrants'):$('grantReview'))?.click();return;
- }
- if(dialogView!=='grantForm')return;
- if(mod&&e.code==='KeyZ'&&e.target!==$('grantSearch')){e.preventDefault();$('grantUndo').click();return}
- if(e.key==='/'&&e.target!==$('grantSearch')||mod&&e.code==='KeyK'){e.preventDefault();$('grantSearch').focus();$('grantSearch').select()}
- if(e.altKey&&e.code==='KeyA'){
-  e.preventDefault();const ids=[...$('resList').querySelectorAll('.res-option>label input,.task-set>div:not([hidden])>.task-set-item label input')].flatMap(x=>x.dataset.units.split(','));
-  chooseGrants(d,ids,!ids.every(id=>d.chosen.has(id)));syncSelections();
- }
- if(e.target===$('grantSearch')&&(e.key==='ArrowDown'||e.key==='Enter')&&!e.isComposing){
-  e.preventDefault();const first=$('resList').querySelector('.res-option>label input,.task-set>div:not([hidden])>.task-set-item label input');
-  if(e.key==='ArrowDown')first?.focus();else if(!e.repeat)first?.click();
+  if(dialogView==='grantForm'&&grantDraft.q){$('rgQuery').value='';$('rgQuery').oninput()}else escapeDialog();
+ }else if(mod&&e.key==='Enter'){e.preventDefault();if(!e.repeat)($('grantReview')||$('saveGrants'))?.click()}
+ else if(dialogView==='grantForm'&&e.target!==$('rgQuery')){
+  if(mod&&e.code==='KeyZ'){e.preventDefault();$('rgUndo').click()}
+  if(e.key==='/'||mod&&e.code==='KeyK'){e.preventDefault();$('rgQuery').focus()}
  }
 }
+
+
 
 // 배치 비교는 업무 상태와 별도로 관리한다.
 const layouts=[
@@ -6002,7 +5769,7 @@ const layouts=[
 const navGroups=[
  ['사용자','users',[['org','사용자','users']]],
  ['플랫폼','layers',[['platform','플랫폼','layers']]],
- ['권한','shield',[['role','역할','shield'],['policy','정책','clip'],['access','권한 탐색','route']]],
+ ['권한','shield',[['role','역할','shield'],['access','권한 탐색','route']]],
  ['리소스','webpage',[['pages','페이지','webpage'],['tasks','업무','clip'],['ops','작업','play'],['apis','API','route']]],
  ['결재','route',[['line','결재 템플릿','route'],['sign','결재선 조회','branchPlus'],['cc','참조 대상','eye']]]
 ];
@@ -6080,15 +5847,11 @@ function navigateTo(k){
  foldedNav.delete(navGroups.findIndex(g=>g[2].some(x=>x[0]===k)));
  if(navCurrent()===k){renderNav();return}
  if(k==='access'){openAccess();return}
- if(k==='policy'){
-  const near=inScope(state.remember.role);
-  const key=area==='role'&&!aux?(state.links[state.remember.role][0]||near[0]?.key||state.remember.policy):state.remember.policy;
-  goDetail(key,'grants');
- }else if(coreNav(k))goDetail(state.remember[k],k==='role'?'policies':k);
+ if(coreNav(k))goDetail(state.remember[k],k==='role'?'grants':k);
  else openExplorer(k);
 }
 let flyAnchor,flyGroup=null;
-const menuKeywords={access:'사용자 플랫폼 워크스페이스 역할 조회',platform:'워크스페이스 멤버 현황',role:'적용 권한',policy:'권한 페이지 업무'};
+const menuKeywords={access:'사용자 플랫폼 워크스페이스 역할 조회',platform:'워크스페이스 멤버 현황',role:'적용 권한 페이지 업무 작업'};
 function renderFly(){
  const q=normalize($('findMenu').value);
 
@@ -6215,16 +5978,14 @@ function exploreData(k){
  const item=(name,sub,rows,jump='',tab='')=>({name,sub,rows,jump,tab});
  if(k==='sign'||k==='cc')return templates.map(t=>item(t.name,'결재 템플릿',saved('line/'+t.id).filter(a=>k==='cc'?isReference(a):!isReference(a)).map(a=>row(subjectName(a.id),(k==='cc'?'참조':a.step+'단계 · '+a.type)+' · '+(personById[a.id].isOrg?'조직':'사용자'))),'line/'+t.id,'line'));
  return platforms.flatMap(p=>p.spaces.map(s=>{
-  const resources=workspaces[p.id+'/'+s.id],apis=new Map();
+  const resources=catalogs[p.id+'/'+s.id],apis=new Map();
   const rows=resources.flatMap(r=>{
-   if(k==='pages')return r.kind==='page'?[row(r.name,r.menu+' · 관련 업무 '+r.related.length+'개')]:[];
-   if(r.kind!=='task')return [];
-   const related=relatedResources(r).map(x=>x.name);
-   if(k==='tasks')return [row(r.name,r.menu+' · 작업 '+r.actions.length+'개'+(related.length?' · 관련 페이지 '+related.join(', '):''))];
+   if(k==='pages')return [row(r.name,r.menu+' · '+workNames(r))];
+   if(k==='tasks')return opKeys.filter(t=>workOf(r,t).length).map(t=>row(r.name+' · '+operations[t],'작업 '+workOf(r,t).length+'개 · '+workOf(r,t).map(a=>a.api.name).join(', ')));
    return r.actions.map(a=>{
     if(!apis.has(a.api.key))apis.set(a.api.key,row(a.api.name,'','','',a));
     const api=apis.get(a.api.key);api.note+=(api.note?' / ':'')+r.name;
-    return row(a.api.name,r.menu+' · '+r.name,'','',a);
+    return row(a.api.name,r.name+' · '+operations[a.type],'','',a);
    });
   });
   return item(s.name,p.name,k==='apis'?[...apis.values()]:rows,'platform/'+p.id,'spaces');
@@ -6268,9 +6029,9 @@ function auxDetail(){
 $('auxSearch').oninput=auxDetail;
 $('exploreView').onclick=e=>{const b=e.target.closest('[data-jump]');if(b)goDetail(b.dataset.jump,b.dataset.dest)};
 
-// 탐색은 디렉터리·멤버십·정책의 현재 값을 읽기만 한다.
+// 탐색은 디렉터리·멤버십·역할 권한의 현재 값을 읽기만 한다.
 const accessLabels=['사용자','플랫폼','워크스페이스','역할','권한'];
-const accessHints=['닉네임 또는 이메일','플랫폼 검색','워크스페이스 검색','역할 또는 조직','리소스, 작업, API'];
+const accessHints=['닉네임 또는 이메일','플랫폼 검색','워크스페이스 검색','역할 또는 조직','페이지, 업무, 작업, API'];
 function accessRoles(uid,platform,space){
  if(!uid||!saved(keyForPlatform(platform))?.includes(uid))return [];
  return roleTargets(platform).filter(t=>(!space||t.space===space)&&roleUsers(t).includes(uid));
@@ -6296,18 +6057,16 @@ function accessOptions(i,path){
  const roles=accessRoles(uid,pid,sid);
  if(i===3)return roles.map(t=>{
   const origins=accessOrigins(uid,t);
-  return {id:t.key,name:t.name,note:origins.join(' · '),icon:'shield',empty:!state.links[t.key].length};
+  return {id:t.key,name:t.name,note:origins.join(' · '),icon:'shield',empty:!effective(t.key).length};
  });
  if(!roles.some(r=>r.key===key))return [];
- return projectResources(key,effective(key)).map(r=>({
-  id:r.id,name:r.name,icon:typeOfResource(r.kind).icon,
-  note:r.actions.length?resourceCount(r):r.menu,resource:r,
-  sources:state.links[key].map(k=>state.policies[k]).filter(p=>r.units.some(id=>p.ids.includes(id)))
+ return grantedPages(key,effective(key)).map(r=>({
+  id:r.id,name:r.name,icon:'webpage',note:workNames(r),resource:r
  }));
 }
 function accessMatch(row,q){
  if(!q)return true;
- return normalize(row.name+' '+row.note).includes(q)||!!row.resource&&(resourceMatch(row.resource,q)||row.sources.some(p=>normalize(p.name).includes(q)));
+ return normalize(row.name+' '+row.note).includes(q)||!!row.resource&&matchesPage(row.resource,q);
 }
 const axState={ids:[],queries:[],lists:[],active:0};
 function resetAccess(){Object.assign(axState,{ids:[],queries:[],lists:[],active:0})}
@@ -6364,10 +6123,7 @@ function axPaint(from=0,reset=false){
     <span><b>${paintHit(row.name,q)}</b><small>${paintHit(row.note,q)}</small></span>
     ${i<4?icon('right',14,'ax-chevron'):current?icon('check',15,'ax-chevron'):''}</button>`;
   };
-  list.innerHTML=!rows.length?`<div class="ax-none">${none}</div>`:i<4?rows.map(rowButton).join(''):resourceTypes.map(t=>{
-   const items=rows.filter(x=>x.resource.kind===t.kind);
-   return items.length?`<h3>${t.name} <span>${items.length}</span></h3>${items.map(rowButton).join('')}`:'';
-  }).join('');
+  list.innerHTML=!rows.length?`<div class="ax-none">${none}</div>`:rows.map(rowButton).join('');
   list.scrollTop=0;axReveal(i);
  }
  axFooter();axSetCurrent(s.active);
@@ -6382,8 +6138,8 @@ function axFooter(){
  }else{
   const route=accessOrigins(user.id,targets[role.id]);
   evidence.innerHTML=`<div><small>역할 부여 경로</small><span>${esc(route.join(' · '))}</span></div>
-   <div><small>적용 정책</small><span>${leaf?.sources.map(x=>esc(x.name)).join(' · ')||'—'}</span></div>
-   <div><small>선택한 권한</small><span>${leaf?esc(leaf.name):'—'}</span></div>
+   <div><small>선택한 페이지</small><span>${leaf?esc(leaf.name):'—'}</span></div>
+   <div><small>허용된 작업</small><span>${leaf?leaf.resource.actions.length+'개':'—'}</span></div>
    <button class="btn" id="axInspect" ${leaf?'':'disabled'}>${icon('search',16)}권한 상세</button>`;
  }
  announce(trail.join(' › '));
@@ -6406,17 +6162,11 @@ function axSelect(i,key,advance=false){
 function inspectAccess(){
  const [uid,,,key]=axState.ids,leaf=axChosen(4);if(!leaf)return;
  const r=leaf.resource,role=targets[key],route=accessOrigins(uid,role);
- const policyList=leaf.sources.map(p=>{
-  const actions=r.actions.filter(a=>p.ids.includes(a.id));
-  return `<div class="ax-policy">${icon('clip',16)}<div><b>${esc(p.name)}</b><small>${actions.length?actions.map(a=>esc(a.api.name)).join(' · '):'페이지 접근'}</small></div></div>`;
- }).join('');
- const actions=r.actions.length?`<h3>허용된 작업 ${r.actions.length}개</h3>${resourceOps(r)}`:'';
  openDialog('accessDetail','권한 상세',`<div class="ax-inspect"><div class="ax-sub">${[subjectName(uid),...role.path].map(esc).join('　›　')}</div>
- <h2>${icon(leaf.icon,20)}${esc(r.name)}<small>${typeOfResource(r.kind).name}</small></h2>
+ <h2>${icon(leaf.icon,20)}${esc(r.name)}<small>페이지 접근</small></h2>
  <div class="ax-sub">역할 부여 경로　${esc(route.join(' · '))}</div>
- <h3>적용 정책 ${leaf.sources.length}개</h3>${policyList}${actions}
- ${relatedInfo(r)}${r.related.length?'<p>관련 리소스의 권한은 별도로 부여됩니다.</p>':''}</div>`,cancelBtn('닫기'));
- $('modal').classList.add('pol-confirm');
+ <h3>허용된 작업 ${r.actions.length}개</h3>${pageTasks(r)}</div>`,cancelBtn('닫기'));
+ $('modal').classList.add('rg-confirm');
 }
 function openAccess(){
  aux='access';$('main').classList.remove('exploring');$('main').classList.add('access-mode');
@@ -6467,11 +6217,12 @@ function setupAccess(){
  window.addEventListener('hashchange',()=>{
   if(dialogView)return;
   if(location.hash==='#access')openAccess();
-  else if(aux==='access')goDetail(state.remember.role,'policies');
+  else if(aux==='access')goDetail(state.remember.role,'grants');
  });
 }
 
 initView();setupLayout();setupAccess();
+
 </script>
 </body>
 </html>
