@@ -2090,7 +2090,12 @@ body:has(#records[data-section=grants]:not([hidden])) #toast{top:max(7px,env(saf
 .rg-work strong{padding-top:8px;font-weight:600}
 .rg-work strong small{display:inline-block;font-size:.8125rem;color:var(--muted);font-weight:400;margin:0 0 0 5px}
 .rg-task{display:flex;align-items:flex-start;line-height:1.5;font-size:.875rem}
-.rg-task label{cursor:pointer;display:grid;place-items:center;width:36px;height:38px;flex:none;margin-left:-9px}
+.rg-edit-task{display:grid;grid-template-columns:minmax(168px,38%) minmax(0,1fr);align-items:center;gap:12px;border-radius:6px}
+.rg-edit-task:hover{background:var(--neutral)}
+.rg-edit-task label{display:flex;align-items:center;gap:10px;min-height:38px;padding:5px 0;cursor:pointer;overflow-wrap:anywhere}
+.rg-edit-task label:has(input:disabled){cursor:default}
+.rg-edit-task .task-endpoint{display:grid;grid-template-columns:60px minmax(0,1fr);padding:4px 0;align-items:baseline}
+.rg-edit-task .method{justify-self:start;background:var(--surface,#fff)}
 .task-name{flex:1;min-width:0}
 .task-name summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:7px 8px;min-height:38px;text-align:left;overflow-wrap:anywhere;border-radius:6px}
 .task-name summary::-webkit-details-marker{display:none}
@@ -2104,7 +2109,6 @@ body:has(#records[data-section=grants]:not([hidden])) #toast{top:max(7px,env(saf
 #auxList .rg-task{grid-column:1/-1;width:100%}
 #auxList>div:has(.rg-task){padding-block:5px}
 #auxList h3.task-context{padding:10px var(--pad);color:var(--muted);background:var(--panel);font-size:.8125rem;font-weight:550;border-bottom:1px solid var(--light)}
-.rg-note{font-size:.875rem;margin:12px 0;color:var(--muted)}
 dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-height:96dvh;--gutter:24px}
 .rg-dialog .dbody{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
 .rg-dialog .dtop,.rg-confirm .dtop{padding-bottom:8px}
@@ -2112,7 +2116,7 @@ dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-h
 .rg-dialog #rgUndo{margin-right:auto;font-size:.875rem;gap:6px}
 .rg-path{display:flex;align-items:center;gap:9px;color:var(--secondary);font-size:.875rem;line-height:1.5}
 .rg-dialog .rg-path{padding:0 var(--gutter) 17px;border-bottom:1px solid var(--light)}
-.rg-tools,.rg-status,.rg-group,.rg-group span,.rg-group label,.rg-mrow button,.rg-mrow label{display:flex;align-items:center;gap:8px}
+.rg-tools,.rg-status,.rg-group,.rg-group span,.rg-mrow button,.rg-mrow label{display:flex;align-items:center;gap:8px}
 .rg-tools{padding:16px var(--gutter) 10px;flex:none;gap:10px;font-size:.875rem}
 .rg-tools select,.rg-tools .field,#rgChanged{height:40px;border-radius:9px;font-size:.875rem}
 .rg-tools select{padding:0 28px 0 12px;max-width:165px;text-overflow:ellipsis;border-color:var(--field-line)}
@@ -2122,7 +2126,7 @@ dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-h
 .rg-tools .toggle{color:var(--ink);margin-left:9px;font-weight:550}
 #rgHelp{padding:0 var(--gutter) 14px;font-size:.875rem;color:var(--muted);line-height:1.55;word-break:keep-all}
 #rgList{overflow:auto;flex:1;min-height:0;border-block:1px solid var(--line);overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-top:46px}
-.rg-mrow{display:grid;grid-template-columns:minmax(194px,2.5fr) repeat(6,minmax(70px,1fr));border-bottom:1px solid var(--light);min-height:52px;align-items:stretch;font-size:.9375rem}
+.rg-mrow{display:grid;grid-template-columns:minmax(194px,2.5fr) repeat(5,minmax(70px,1fr));border-bottom:1px solid var(--light);min-height:52px;align-items:stretch;font-size:.9375rem}
 .rg-mrow>div:first-child{padding:4px 8px 4px var(--gutter);display:flex;align-items:center}
 .rg-mrow b,.rg-mrow button{font-size:.9375rem;font-weight:550;text-align:left;line-height:1.4}
 .rg-mrow button{min-height:38px;justify-content:flex-start;width:100%}
@@ -2131,12 +2135,9 @@ dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-h
 .rg-heading{color:var(--secondary);font-size:.875rem;font-weight:550;position:sticky;top:0;z-index:2;background:#f7f7f7;min-height:42px;border-color:var(--line)}
 .rg-heading span{display:flex;align-items:center;justify-content:center}
 .rg-heading span:first-child{justify-content:flex-start;padding-left:var(--gutter)}
-.rg-mrow>:nth-child(2){border-right:1px solid var(--line)}
 .rg-group{justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--light);padding:0 var(--gutter);min-height:39px;font-size:.8125rem;color:var(--muted)}
 .rg-group span{font-weight:600;color:var(--secondary)}
-.rg-group label{cursor:pointer;min-height:35px}
 #rgList input[type=checkbox]{margin:0;flex:none}
-#rgList .rg-group input{height:16px;width:16px}
 .rg-cell,.rg-na{justify-content:center;position:relative;cursor:pointer}
 .rg-cell:has(input:enabled):hover{background:var(--neutral)}
 .rg-cell:has(input:disabled){cursor:default}
@@ -2145,7 +2146,7 @@ dialog.rg-dialog{max-width:min(960px,100vw - 40px);height:min(86dvh,780px);max-h
 .rg-cell:has(input:indeterminate) input{transform:translateY(-3px)}
 .rg-cell.rg-changed{background:#ededed}
 .rg-cell.rg-changed:after{content:'';width:5px;height:5px;border-radius:50%;position:absolute;top:7px;right:9px;background:var(--body)}
-.rg-task .rg-changed+.task-name summary{font-weight:650}
+.rg-edit-task .rg-changed{font-weight:650}
 .rg-tree{background:var(--panel);padding:0 var(--gutter) 0 48px;border-bottom:1px solid var(--line)}
 .rg-tree .rg-work:first-child{border:0}
 .rg-status{justify-content:space-between;font-size:.875rem;padding:13px var(--gutter);background:var(--panel);color:var(--muted);flex:none}
@@ -2185,7 +2186,7 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
  .rg-tools select{width:100%}
  #rgChanged{grid-column:1/-1;height:32px;font-size:.8125rem}
  #rgHelp{font-size:.8125rem;padding-bottom:9px}
- .rg-mrow{grid-template-columns:repeat(6,minmax(0,1fr));min-height:36px}
+ .rg-mrow{grid-template-columns:repeat(5,minmax(0,1fr));min-height:36px}
  .rg-mrow>:first-child{grid-column:1/-1}
  .rg-heading span:first-child{display:none}
  .rg-heading{font-size:.8125rem}
@@ -2195,6 +2196,9 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
  .rg-group{padding-block:3px}
  .rg-status{align-items:flex-start;flex-direction:column;padding-block:9px;font-size:.8125rem;gap:4px}
  .rg-tree{padding:0 var(--gutter)}
+ .rg-edit-task{grid-template-columns:minmax(0,1fr);gap:0;padding-block:4px}
+ .rg-edit-task label{min-height:32px}
+ .rg-edit-task .task-endpoint{padding:0 0 6px 28px;grid-template-columns:auto minmax(0,1fr)}
  .rg-work{display:block}
 
  .rg-dialog .dbottom{padding-bottom:max(12px,env(safe-area-inset-bottom));flex-wrap:nowrap}
@@ -3043,8 +3047,7 @@ const initialRights={
   "roles": [
    "a25",
    "a26"
-  ],
-  "history": []
+  ]
  },
  "role/internal/ops/dev": {
   "users": [
@@ -3299,13 +3302,13 @@ for(const [scope,rows] of Object.entries(pageDefinitions)){
  });
 }
 const grantCatalog=k=>catalogs[scopeOf(k)]||[];
-const grantOrder=k=>grantCatalog(k).flatMap(p=>[p.id,...p.actions.map(a=>a.id)]);
+const grantOrder=k=>grantCatalog(k).flatMap(p=>p.actions.map(a=>a.id));
 function seedRights(){
- return Object.fromEntries(Object.entries(initialRights).map(([key,pages])=>[key,grantCatalog(key).flatMap(p=>Object.hasOwn(pages,p.code)?[p.id,...pages[p.code].map(ref=>p.id+':'+ref)]:[])]));
+ return Object.fromEntries(Object.entries(initialRights).map(([key,pages])=>[key,grantCatalog(key).flatMap(p=>Object.hasOwn(pages,p.code)?pages[p.code].map(ref=>p.id+':'+ref):[])]));
 }
 function inPageScope(key,set){
  const allowed=new Set(grantOrder(key));
- return !!initialRights[key]&&[...set].every(id=>allowed.has(id)&&set.has(id.split(':')[0]));
+ return !!initialRights[key]&&[...set].every(id=>allowed.has(id));
 }
 const validRights=(key,set)=>inPageScope(key,set)&&!missingReads(key,set).length;
 const effective=k=>state.grants[k]||[];
@@ -3316,18 +3319,18 @@ const workOf=(p,type)=>p.actions.filter(a=>a.type===type)
 const isWrite=a=>['create','update','delete'].includes(a.type);
 const needsRead=(p,set)=>p.actions.some(a=>isWrite(a)&&set.has(a.id));
 const missingReads=(key,set)=>grantCatalog(key).filter(p=>needsRead(p,set)&&!p.actions.some(a=>a.type==='read'&&set.has(a.id)));
-const workNames=p=>opKeys.filter(t=>workOf(p,t).length).map(t=>operations[t]).join(' · ')||'접근만';
+const workNames=p=>opKeys.filter(t=>workOf(p,t).length).map(t=>operations[t]).join(' · ');
 function grantedPages(key,ids){
  const set=new Set(ids);
- return grantCatalog(key).filter(p=>set.has(p.id)).map(p=>({...p,all:p.actions,actions:p.actions.filter(a=>set.has(a.id))}));
+ return grantCatalog(key).filter(p=>p.actions.some(a=>set.has(a.id))).map(p=>({...p,all:p.actions,actions:p.actions.filter(a=>set.has(a.id))}));
 }
 function matchesPage(p,q){
  const text=normalize([p.name,p.menu,...p.actions.flatMap(a=>[operations[a.type],a.type,a.api.name,a.api.key])].join(' '));
  return normalize(q).split(/\s+/).every(w=>text.includes(w));
 }
+const pageIds=ids=>new Set([...ids].map(id=>id.split(':')[0]));
 function grantSummary(ids){
- const tasks=[...ids].filter(x=>x.includes(':')).length;
- return '페이지 '+((ids.size??ids.length)-tasks)+'개 · 작업 '+tasks+'개';
+ return '페이지 '+pageIds(ids).size+'개 · 작업 '+(ids.size??ids.length)+'개';
 }
 function newRights(key,add){
  if(!state.grants[key])throw Error('대상 역할을 확인하세요.');
@@ -3336,21 +3339,14 @@ function newRights(key,add){
 function changeRights(d,ids,on){
  const next=new Set(d.next),autoReads=new Set(d.autoReads);
  for(const id of ids){
-  if(on){next.add(id.split(':')[0]);next.add(id)}
-  else if(!d.add||!d.base.has(id)){
-   next.delete(id);
-   if(!id.includes(':'))for(const item of next)if(item.startsWith(id+':'))next.delete(item);
-  }
+  if(on)next.add(id);
+  else if(!d.add||!d.base.has(id))next.delete(id);
  }
  // 기본 모드에서 새로 선택한 쓰기 업무만 조회 전체를 동반한다.
  // 수정하지 않은 페이지와 Advanced의 부분 선택은 그대로 둔다.
  for(const p of grantCatalog(d.key)){
   if(!ids.some(id=>id.split(':')[0]===p.id))continue;
   const reads=workOf(p,'read');
-  if(!next.has(p.id)){
-   for(const a of reads)autoReads.delete(a.id);
-   continue;
-  }
   const editsRead=reads.some(a=>ids.includes(a.id));
   if(!d.advanced&&needsRead(p,next)&&editsRead&&!on)return;
   if(editsRead)for(const a of reads)autoReads.delete(a.id);
@@ -3368,10 +3364,10 @@ function changeRights(d,ids,on){
 }
 function rightDiff(d){
  const plus=[...d.next].filter(id=>!d.base.has(id)),minus=[...d.base].filter(id=>!d.next.has(id));
- return {plus,minus,count:plus.length+minus.length,changed:new Set([...plus,...minus].map(x=>x.split(':')[0]))};
+ return {plus,minus,count:plus.length+minus.length,changed:pageIds([...plus,...minus])};
 }
 function diffGroups(p,ids){
- const rows=ids.includes(p.id)?['페이지 접근']:[];
+ const rows=[];
  for(const t of opKeys){
   const list=workOf(p,t).filter(a=>ids.includes(a.id));
   if(list.length)rows.push(operations[t]+' · '+list.map(a=>a.api.name).join(', '));
@@ -5636,16 +5632,18 @@ function menuOptions(pages){
 }
 function taskRow(a,q='',control=''){
  const {name,method,path}=a.api;
- return `<div class="rg-task">${control?`<label>${control}</label>`:''}<details class="task-name">
+ const endpoint=`<span class="task-endpoint"><span class="method">${paintHit(method,q)}</span><code>${paintHit(path,q)}</code></span>`;
+ if(control)return `<div class="rg-task rg-edit-task"><label>${control}<span>${paintHit(name,q)}</span></label>${endpoint}</div>`;
+ return `<div class="rg-task"><details class="task-name">
   <summary>${paintHit(name,q)}${icon('down',15)}</summary>
-  <div class="task-endpoint"><span class="method">${paintHit(method,q)}</span><code>${paintHit(path,q)}</code></div>
+  ${endpoint}
  </details></div>`;
 }
 function pageTasks(p,q='',toggle=null){
  return opKeys.map(t=>{
   const tasks=workOf(p,t);if(!tasks.length)return '';
   return `<div class="rg-work"><strong>${operations[t]} <small>${tasks.length}개</small></strong><div>${tasks.map(a=>taskRow(a,q,toggle?.([a.id],p.name+' '+operations[t]+' '+a.api.name))).join('')}</div></div>`;
- }).join('')||'<p class="rg-note">페이지 접근만 허용됩니다.</p>';
+ }).join('');
 }
 function showGrants(){
  $('records').dataset.section='grants';
@@ -5672,7 +5670,7 @@ function grantRows(){
    if(!n)return '';
    return `<span class="${n<total?'partial':''}">${operations[t]}${n<total?' '+n+'/'+total:''}</span>`;
   }).join('');
-  return `<details class="rg-row" ${q&&!normalize(p.menu+' '+p.name).includes(normalize(q))?'open':''}><summary class="rg-grid"><span><b>${paintHit(p.name,q)}</b><small>${paintHit(p.menu,q)}</small></span><span class="rg-badges">${badges||'페이지 접근만'}</span><span>${p.actions.length}개</span>${icon('down',16)}</summary><div class="rg-more">${pageTasks(p,q)}</div></details>`;
+  return `<details class="rg-row" ${q&&!normalize(p.menu+' '+p.name).includes(normalize(q))?'open':''}><summary class="rg-grid"><span><b>${paintHit(p.name,q)}</b><small>${paintHit(p.menu,q)}</small></span><span class="rg-badges">${badges}</span><span>${p.actions.length}개</span>${icon('down',16)}</summary><div class="rg-more">${pageTasks(p,q)}</div></details>`;
  }).join('')||empty('search',q||menu?'조건에 맞는 페이지가 없습니다.':'부여된 권한이 없습니다.','',q||menu?'<button class="link" id="clearGranted">검색 초기화</button>':'');
  if($('clearGranted'))$('clearGranted').onclick=()=>{$('assignedMenu').value='';$('globalX').click()};
  $('globalX').hidden=!q;$('globalKey').hidden=!!q;
@@ -5722,7 +5720,7 @@ function openGrantForm(){
   d.last=b.dataset.ids.split(',')[0].split(':')[0];
   changeRights(d,b.dataset.ids.split(','),b.checked);
   syncMatrix();
-  if(d.changedOnly&&(b.dataset.ids.includes(',')&&!b.dataset.ids.includes(':')||!rightDiff(d).changed.has(d.last)))drawMatrix();
+  if(d.changedOnly&&!rightDiff(d).changed.has(d.last))drawMatrix();
  };
  $('rgList').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -5759,15 +5757,15 @@ function drawMatrix(){
   const name=paintHit(p.name,q);
   const title=d.advanced?`<button data-fold="${p.id}" aria-controls="${id}" aria-expanded="${shown}">${icon('right',15)}<span>${name}</span></button>`:`<b>${name}</b>`;
   const details=d.advanced?`<div class="rg-tree" id="${id}" ${shown?'':'hidden'}>${pageTasks(p,q,toggle)}</div>`:'';
-  return `<div class="rg-mrow" data-pid="${p.id}"><div>${title}</div><label class="rg-cell">${toggle([p.id],p.name+' 페이지 접근')}</label>${opKeys.map(t=>cell(p,t)).join('')}</div>${details}`;
+  return `<div class="rg-mrow" data-pid="${p.id}"><div>${title}</div>${opKeys.map(t=>cell(p,t)).join('')}</div>${details}`;
  };
  $('rgChanged').setAttribute('aria-pressed',String(d.changedOnly));
- $('rgHelp').textContent=(d.advanced?'생성·수정·삭제에는 조회 작업이 하나 이상 필요합니다.':'업무 선택 시 페이지 접근이, 생성·수정·삭제 선택 시 조회도 함께 부여됩니다.')+(d.add?' 기존 권한은 유지됩니다.':' 접근 해제 시 해당 페이지의 작업도 회수됩니다.');
+ $('rgHelp').textContent=(d.advanced?'생성·수정·삭제에는 조회 작업이 하나 이상 필요합니다.':'생성·수정·삭제를 선택하면 조회도 함께 부여됩니다.')+(d.add?' 기존 권한은 유지됩니다.':' 마지막 작업을 해제하면 페이지 접근도 회수됩니다.');
  if(d.advanced&&!d.expanded.size&&pages.length)d.expanded.add(pages[0].id);
  const menus=[...new Set(pages.map(p=>p.menu))];
- $('rgList').innerHTML=pages.length?`<div class="rg-table"><div class="rg-mrow rg-heading"><span>페이지</span><span>접근</span>${opKeys.map(t=>`<span>${operations[t]}</span>`).join('')}</div>${menus.map(m=>{
+ $('rgList').innerHTML=pages.length?`<div class="rg-table"><div class="rg-mrow rg-heading"><span>페이지</span>${opKeys.map(t=>`<span>${operations[t]}</span>`).join('')}</div>${menus.map(m=>{
   const group=pages.filter(p=>p.menu===m);
-  return `<div class="rg-group"><span>${icon('folder',15)}${esc(m)}</span><label>${toggle(group.map(p=>p.id),m+' 페이지 접근 일괄 선택')}접근 일괄 선택</label></div>${group.map(row).join('')}`;
+  return `<div class="rg-group"><span>${icon('folder',15)}${esc(m)}</span></div>${group.map(row).join('')}`;
  }).join('')}</div>`:empty('search',d.changedOnly?'표시할 변경이 없습니다.':'일치하는 페이지가 없습니다.','','<button class="link" id="rgClear">필터 초기화</button>');
  syncMatrix();
 }
@@ -5794,7 +5792,7 @@ function syncMatrix(){
  $('rgRequired').hidden=!missing.length;
  if(missing.length)$('rgRequired').querySelector('span').textContent=missing[0].name+(missing.length>1?' 외 '+(missing.length-1)+'개 페이지':'')+' · 조회 작업을 하나 이상 선택하세요.';
  $('rgUndo').disabled=!d.past.length;$('grantReview').disabled=!delta.count||!!missing.length;
- $('rgCount').textContent=delta.count?'변경 페이지 '+delta.changed.size+'개 · 부여 '+delta.plus.length+'건 · 회수 '+delta.minus.length+'건':'변경 없음';
+ $('rgCount').textContent=delta.count?'변경 페이지 '+delta.changed.size+'개 · 작업 부여 '+delta.plus.length+'건 · 회수 '+delta.minus.length+'건':'변경 없음';
  $('rgTotal').textContent='적용 후　'+grantSummary(d.next);
 }
 function grantReview(){

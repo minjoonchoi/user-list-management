@@ -11,6 +11,8 @@ function block(start,end){
  assert(a>=0&&b>a,start);
  return s.slice(a,b);
 }
+assert(!html.includes('접근 일괄 선택'));
+assert(!html.includes('<span>접근</span>'));
 const src=s.slice(0,s.indexOf('const $=id=>'))+
  block('const esc=v=>','const vectors=')+
  block('function paintHit','const fieldHit')+
@@ -18,6 +20,13 @@ const src=s.slice(0,s.indexOf('const $=id=>'))+
  block('const explorerNames','function openExplorer')+
  block('const accessLabels=','const axState=');
 function verify(){
+ const hasPage=(d,p)=>grantedPages(d.key,d.next).some(row=>row.id===p.id);
+ const clearPage=(d,p)=>{
+  for(const type of ['create','update','delete','download','read']){
+   changeRights(d,workOf(p,type).map(a=>a.id),false);
+  }
+  assert(!hasPage(d,p));
+ };
  for(const p of Object.values(catalogs).flat())for(const a of p.actions){
   const row=taskRow(a);
   const summary=row.match(/<summary>(.*?)<\/summary>/)[1];
@@ -25,8 +34,12 @@ function verify(){
   assert(!row.includes(' open'));
   assert(row.includes('>'+esc(a.api.method)+'</span><code>'+esc(a.api.path)+'</code>'));
   assert(!row.includes('schema'));
+  const advanced=taskRow(a,'','<input type="checkbox">');
+  assert(!advanced.includes('<details')&&!advanced.includes('<summary'));
+  assert(advanced.includes(esc(a.api.name)));
+  assert(advanced.includes('>'+esc(a.api.method)+'</span><code>'+esc(a.api.path)+'</code>'));
  }
- console.log('Collapsed task names and expanded method/path passed');
+ console.log('Read-only disclosures and always visible Advanced method/path passed');
  assert.equal(Object.keys(catalogs).length,6);
  assert.equal(Object.values(catalogs).flat().length,34);
  assert.equal(Object.keys(state.grants).length,15);
@@ -47,10 +60,10 @@ function verify(){
     assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true,sensitivity:'base'})));
     const reads=workOf(p,'read').map(a=>a.id),write=['create','update','delete'].includes(op);
     const d=newRights(key,false);
-    changeRights(d,[p.id],false);
+    clearPage(d,p);
     assert(p.actions.every(a=>!d.next.has(a.id)));
     changeRights(d,ids,true);
-    assert(d.next.has(p.id)&&ids.every(id=>d.next.has(id)));
+    assert(hasPage(d,p)&&!d.next.has(p.id)&&ids.every(id=>d.next.has(id)));
     if(write){
      assert(reads.length&&reads.every(id=>d.next.has(id)));
      changeRights(d,reads,false);
@@ -58,9 +71,10 @@ function verify(){
     }else if(op==='download')assert(!reads.some(id=>d.next.has(id)));
     changeRights(d,ids,false);
     assert(!reads.some(id=>d.next.has(id)));
-    assert(d.next.has(p.id)&&ids.every(id=>!d.next.has(id)));
+    assert(!hasPage(d,p)&&ids.every(id=>!d.next.has(id)));
     d.advanced=true;
     changeRights(d,[ids[0]],true);
+    assert(hasPage(d,p)&&!d.next.has(p.id));
     if(write){
      assert.deepEqual(missingReads(key,d.next).map(p=>p.id),[p.id]);
      assert.throws(()=>saveRights(d));
@@ -79,7 +93,7 @@ function verify(){
     checks++;
    }
    const add=newRights(key,true);
-   changeRights(add,[p.id,...p.actions.map(a=>a.id)],false);
+   changeRights(add,p.actions.map(a=>a.id),false);
    assert.equal(rightDiff(add).count,0);
   }
  }
@@ -92,6 +106,19 @@ function verify(){
  assert.equal(accessOptions(4,['alex','commerce','ops',defaultRole]).length,0);
  const d=newRights(defaultRole,false),[users,orgs]=grantCatalog(defaultRole);
  const space=grantCatalog(defaultRole).find(p=>p.code==='workspaces');
+ const only=newRights(defaultRole,false);
+ only.advanced=true;
+ const readId=workOf(space,'read')[0].id;
+ changeRights(only,[readId],true);
+ assert.equal(rightDiff(only).count,1);
+ assert.equal(grantSummary(only.next),'페이지 5개 · 작업 18개');
+ saveRights(only);
+ assert(accessOptions(4,path).some(x=>x.id===space.id));
+ const remove=newRights(defaultRole,false);
+ changeRights(remove,[readId],false);
+ saveRights(remove);
+ assert.equal(grantSummary(effective(defaultRole)),'페이지 4개 · 작업 17개');
+ assert(!accessOptions(4,path).some(x=>x.id===space.id));
  const grant=newRights(defaultRole,true);
  const idsOf=t=>workOf(space,t).map(a=>a.id);
  changeRights(grant,[idsOf('read')[0]],true);
@@ -120,11 +147,14 @@ function verify(){
  assert.throws(()=>saveRights(d));
  assert(rollback());
  const edit=newRights(defaultRole,false);
- changeRights(edit,[users.id],false);
+ clearPage(edit,users);
  assert(orgs.actions.some(a=>edit.next.has(a.id)&&users.actions.some(b=>b.api.key===a.api.key)));
  assert.throws(()=>changeRights(edit,['commerce/ops/orders'],true));
- assert(!validRights(defaultRole,new Set([downloads[0]])));
- changeRights(edit,grantCatalog(defaultRole).map(p=>p.id),false);
+ assert(validRights(defaultRole,new Set([downloads[0]])));
+ assert(!validRights(defaultRole,new Set([users.id])));
+ assert.throws(()=>changeRights(edit,[users.id],true));
+ assert.equal(grantSummary(new Set(downloads)),'페이지 1개 · 작업 2개');
+ for(const p of grantCatalog(defaultRole))clearPage(edit,p);
  saveRights(edit);assert.equal(accessOptions(4,path).length,0);assert(rollback());
  state.data[keyForPlatform('internal')]=saved(keyForPlatform('internal')).filter(u=>u!=='alex');
  for(const i of [2,3,4])assert.equal(accessOptions(i,path).length,0);
