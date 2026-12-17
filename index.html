@@ -2215,6 +2215,115 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
 #rgRequired:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:10px var(--gutter);font-size:.875rem;line-height:1.5;background:var(--warning-bg);color:var(--warning);word-break:keep-all}
 #rgFindRead{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
+
+/* 사용자별 전체 권한 */
+.u-person{position:relative;flex:none}
+.u-shortcut{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);border-radius:7px;display:flex;align-items:center;gap:4px;border:1px solid var(--line);padding:6px 8px;font-size:.8125rem;background:white;color:var(--body)}
+.u-shortcut:hover{background:var(--neutral)}
+:root [data-section=directory] .record-grid{padding-right:calc(var(--pad) + 46px)}
+.u-switch{display:inline-flex;background:var(--neutral);border-radius:9px;padding:3px;gap:2px;flex:none}
+.u-switch button{font-size:.8125rem;padding:7px 13px;line-height:1.3;white-space:nowrap;border-radius:7px;font-weight:550;color:var(--secondary)}
+.u-switch button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #0002;color:var(--ink);font-weight:650}
+.ax-heading .u-switch{margin-left:auto}
+#accessView button:focus-visible,#unionList summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#unionPanel,#userBack,.show-union #axTrail,.show-union #axEvidence,.show-union .ax-column:not(:first-child){display:none}
+.show-union #axColumns{grid-template-columns:clamp(218px,22%,276px) minmax(0,1fr);overflow:hidden}
+.show-union #unionPanel{display:flex;min-width:0;flex-direction:column;min-height:0;border-left:1px solid var(--line);--up:22px}
+.u-head,.u-tools,.u-bar,.u-head>div:first-child,.u-api,.u-route,.u-badges,#unionList h3,#unionUser{display:flex;align-items:center;gap:10px}
+.u-head{justify-content:space-between;flex-wrap:wrap;padding:18px var(--up) 15px}
+.u-head>div:first-child{flex-wrap:wrap;min-width:0;gap:12px}
+#unionUser{display:none}
+#unionTitle,#unionUser{font-weight:650;font-size:1.1875rem;overflow-wrap:anywhere;letter-spacing:-.025em}
+#unionTotal,.u-bar,#unionList h3 small,.u-name small,.u-from small{font-size:.8125rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+#unionSource button{padding:6px 11px}
+.u-tools{padding:0 var(--up);display:grid;grid-template-columns:minmax(160px,1fr) minmax(110px,23%) minmax(100px,21%);gap:8px}
+.u-tools .ax-search,.u-tools select{height:38px;margin:0;background:white;min-width:0;border:1px solid var(--field-line);border-radius:8px;font-size:.875rem}
+.u-tools select{padding:0 9px;width:100%;text-overflow:ellipsis;color:var(--body)}
+.u-tools input[type=search]{font-size:.875rem}
+.u-bar{padding:0 var(--up);min-height:46px;border-bottom:1px solid var(--line);gap:12px}
+.u-bar button,#userBack{color:var(--body);font-weight:550;min-height:32px}
+.u-many{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--body)}
+.u-many input[type=checkbox]{margin:0;width:15px;height:15px;flex:none}
+.u-bar{flex-wrap:wrap;row-gap:0}
+.u-bar button:hover{text-decoration:underline}
+#unionFold{margin-left:auto}
+#unionList{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#unionList:focus-visible{outline:2px solid var(--body);outline-offset:-2px}
+#unionList h3{position:sticky;top:0;z-index:1;padding:10px var(--up);font-size:.875rem;color:var(--body);font-weight:650;background:var(--panel);border-bottom:1px solid var(--line);gap:8px}
+.u-page{border-bottom:1px solid var(--light);scroll-margin-top:44px}
+.u-page summary{display:grid;align-items:center;grid-template-columns:16px minmax(110px,1fr) minmax(150px,2fr) 90px 68px;gap:12px;min-height:68px;padding:10px var(--up);cursor:pointer;list-style:none;font-size:.875rem;color:var(--ink)}
+.u-page summary::-webkit-details-marker{display:none}
+.u-page summary>svg{color:var(--muted)}
+.u-page[open] summary>svg{transform:rotate(90deg)}
+.u-page[open] summary,.u-page summary:hover{background:var(--hover)}
+.u-name b{font-size:.9375rem;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.u-name small,.u-from small{display:block;margin-top:4px}
+.u-badges{flex-wrap:wrap;gap:5px}
+.u-badges span{font-size:.8125rem;color:var(--body);padding:4px 7px;background:var(--panel);border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+.u-badges b{color:var(--secondary);font-weight:550}
+.u-from{font-size:.8125rem;color:var(--body)}
+.u-n{white-space:nowrap;font-size:.8125rem;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.u-tasks{padding:0 var(--up) 0 calc(var(--up) + 28px)}
+.u-task{display:grid;grid-template-columns:62px minmax(0,1.15fr) minmax(0,1fr);align-items:start;padding:13px 0;gap:10px;font-size:.875rem;color:var(--ink);line-height:1.55}
+.u-task+.u-task{border-top:1px solid var(--light)}
+.u-type,.u-api{color:var(--secondary);font-size:.8125rem}
+.u-api{margin-top:5px;gap:7px;align-items:baseline}
+.u-api code{overflow-wrap:anywhere;letter-spacing:0;font-size:.8125rem}
+.u-routes{display:grid;justify-items:start;gap:4px}
+.u-route{color:var(--secondary);padding:4px 7px;gap:5px;border-radius:6px;text-align:left;font-size:.8125rem;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.u-route b,.u-task b{font-weight:550;color:var(--ink)}
+.u-route svg{flex:none}
+.u-route:hover{background:var(--neutral)}
+.u-route>svg:last-child{transform:rotate(-45deg);color:var(--muted)}
+@media(max-width:1180px){
+ .show-union #unionPanel{--up:15px}
+ .u-page summary{gap:8px;grid-template-columns:16px minmax(95px,1fr) minmax(124px,1.6fr) 72px 65px}
+ .u-task{grid-template-columns:55px minmax(0,1fr)}
+ .u-routes{grid-column:2;display:flex;flex-wrap:wrap}
+ .u-tasks{padding-left:var(--up)}
+}
+@media(max-width:1040px){
+ .u-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .u-tools .ax-search{grid-column:1/-1}
+ .u-page summary{grid-template-columns:16px minmax(80px,1fr) auto 63px}
+ .u-page summary>svg{grid-row:1/3}
+ .u-badges{grid-row:2;grid-column:2/-1}
+ .u-from small{display:inline;margin-left:7px}
+ .u-shortcut span{display:none}
+ :root [data-section=directory] .record-grid{padding-right:calc(var(--pad) + 26px)}
+}
+@media(max-width:800px){
+ .show-union #axColumns{grid-template-columns:minmax(0,1fr)}
+ .show-union:not(.pick-user) .ax-column,.pick-user #unionPanel,#unionTitle{display:none}
+ .show-union #unionPanel{border:0}
+ .show-union.pick-user #userBack{display:block;min-height:40px;border-bottom:1px solid var(--line);font-size:.875rem}
+ #unionUser{display:flex;gap:6px;font-size:1rem}
+ .u-head{padding:12px var(--up);gap:8px}
+ .u-head>div:first-child{gap:8px}
+ .u-bar{min-height:39px}
+ .ax-heading .u-switch button{padding:6px 10px}
+ .u-page summary{grid-template-columns:16px minmax(0,1fr) auto 62px}
+}
+@media(max-width:550px){
+ .ax-heading{gap:6px}
+ .ax-heading .btn{width:34px;font-size:0;gap:0;padding:0;justify-content:center}
+ .ax-heading .u-switch button{padding:6px 8px}
+ .show-union #unionPanel{--up:12px}
+ .u-badges span{padding:2px 5px}
+ .u-page summary{gap:6px}
+ .u-from small,.u-name small{display:none}
+ .u-task{gap:6px;grid-template-columns:50px minmax(0,1fr)}
+ .u-route{padding:5px 0}
+ .u-bar{gap:0 8px;font-size:.75rem}
+ .u-bar:has(#unionClear:not([hidden])) #unionCount{flex-basis:100%;padding-top:8px}
+ .u-many input[type=checkbox]{width:14px;height:14px}
+ #unionSource{width:100%}
+ #unionSource button{flex:1}
+ .u-tools select,.u-tools .ax-search{height:34px}
+}
+
+#accessView mark{background:var(--neutral-strong);color:var(--ink);font-weight:650;border-radius:3px}
+#unionPanel .u-bar button{font-size:.8125rem}
 </style>
 </head>
 <body>
@@ -2246,10 +2355,11 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
  <section id="accessView" aria-labelledby="axHeading">
  <div class="ax-heading">
   <div class="ax-title"><span class="mark" data-icon="route"></span><h1 id="axHeading">권한 탐색</h1></div>
-  <button class="btn" id="axReset"><span data-icon="reset"></span>초기화</button>
+  <div class="u-switch" role="group" aria-label="권한 탐색 방식"><button id="allMode">전체 권한</button><button id="pathMode">경로별</button></div>
+  <button class="btn" id="axReset" aria-label="초기화"><span data-icon="reset"></span>초기화</button>
  </div>
  <div class="ax-frame">
-  <nav id="axTrail" aria-label="선택한 권한 경로"></nav>
+  <button id="userBack">사용자 목록 닫기</button><nav id="axTrail" aria-label="선택한 권한 경로"></nav>
   <div id="axColumns" aria-label="권한 경로 탐색"></div>
   <div id="axEvidence" aria-label="권한 근거"></div>
  </div>
@@ -4594,6 +4704,7 @@ $('records').onclick=e=>{
  if(b.dataset.num){$('rosterList').scrollTop=0;pageNo=+b.dataset.num;summaryRows();$('recordFoot').querySelector('[aria-current]')?.focus({preventScroll:true});return}
  if(b.id==='add-cc'){startEditor('line','add','','',true);return}
  if(b.dataset.openRole){goDetail(b.dataset.openRole,'grants');return}
+ if(b.dataset.userAccess){showUserAccess(b.dataset.userAccess);return}
  if(b.dataset.profile){editPerson(b.dataset.profile);return}
  if(b.hasAttribute('data-new'))startEditor(k,'add');
  if(b.hasAttribute('data-edit-all'))startEditor(k,'edit','',$('globalSearch').value);
@@ -5386,10 +5497,10 @@ function userRows(){
   }
   const detail=all.map(o=>teamPath(o.id)).join(' / ');
   const org=all.length?`<span class="belongs" data-tip="${esc(detail)}"><span>${esc(all[0].name)}</span>${all.length>1?`<b>+${all.length-1}</b>`:''}</span>`:'<span class="orphan">소속 없음</span>';
-  return `<button type="button" class="home-row record-grid person-row" id="member-org-${id}" data-profile="${id}" aria-label="${esc(subjectLabel(id))} · ${esc(detail||'소속 없음')} · 사용자 수정" aria-haspopup="dialog">
+  return `<div class="u-person"><button type="button" class="home-row record-grid person-row" id="member-org-${id}" data-profile="${id}" aria-label="${esc(subjectLabel(id))} · ${esc(detail||'소속 없음')} · 사용자 수정" aria-haspopup="dialog">
   <span class="person">${avatar(id)}<strong>${esc(p.nickname)}</strong></span>
   <span class="mail">${esc(p.email)}</span>${showOrg?org:''}
-  ${icon('right',17,'open-person')}</button>`;
+  </button><button class="u-shortcut" data-user-access="${esc(id)}" aria-label="${esc(p.nickname)} 전체 권한" title="전체 권한 보기">${icon('shield',15)}<span>권한</span></button></div>`;
  }).join('');
  const title=q?'일치하는 사용자가 없습니다.':t.scope==='none'?'모든 사용자에게 소속 조직이 있습니다.':t.org?'이 조직에 소속된 사용자가 없습니다.':'등록된 사용자가 없습니다.';
  $('rosterList').innerHTML=rows||empty(q?'search':'users',title,'',q?'<button class="link" data-clear-list>검색어 지우기</button>':'');
@@ -6137,8 +6248,59 @@ function accessMatch(row,q){
  if(!q)return true;
  return normalize(row.name+' '+row.note).includes(q)||!!row.resource&&matchesPage(row.resource,q);
 }
+// 작업은 페이지 범위 안에서만 합산한다. 경로는 역할과 실제 부여 대상별로 분리한다.
+function userAccess(uid){
+ const paths=[],roles=[];
+ if(uid&&personById[uid])for(const platform of platforms){
+  for(const role of accessRoles(uid,platform.id)){
+   roles.push(role);
+   const groups=saved(groupKey(role.key)).filter(g=>scopedUsers(g,role).includes(uid));
+   const sources=[...(saved(role.key).includes(uid)?['']:[]),...groups];
+   for(const org of sources){
+    const source=org?'org':'direct',label=org?subjectName(org):'직접 부여';
+    const scope=scopeOf(role.key),scopeName=role.path.slice(0,2).join(' › ');
+    const route={role,scope,scopeName,org,source,label,key:role.key+'|'+org};
+    for(const page of grantedPages(role.key,effective(role.key))){
+     for(const task of page.actions){
+      const search=normalize([scopeName,page.menu,page.name,operations[task.type],task.type,task.api.name,task.api.key,role.name,label,org?'조직 경유 '+teamPath(personById[org].org):''].join(' '));
+      paths.push({page,task,route,search});
+     }
+    }
+   }
+  }
+ }
+ return {uid,paths,roles};
+}
+function userResults(data,filter={}){
+ const query=normalize(filter.q||'');
+ const terms=query.split(/\s+/).filter(Boolean);
+ const repeated=new Map();
+ for(const {task} of data.paths)repeated.set(task.id,1+(repeated.get(task.id)||0));
+ const eligible=data.paths.filter(({route,task})=>
+  (!filter.scope||route.scope===filter.scope)&&(!filter.role||route.role.key===filter.role)&&
+  (!filter.source||route.source===filter.source)&&(!filter.multiple||repeated.get(task.id)>1));
+ const phrase=terms.length>1&&eligible.some(({search})=>search.includes(query));
+ const pages=new Map(),roles=new Set(),scopes=new Map();
+ let count=0;
+ for(const {page,task,route,search} of eligible){
+  if(phrase?!search.includes(query):!terms.every(t=>search.includes(t)))continue;
+  if(!pages.has(page.id))pages.set(page.id,{...page,scope:route.scope,actions:[],byTask:new Map(),routes:new Map()});
+  const row=pages.get(page.id);
+  if(!row.byTask.has(task.id)){
+   row.actions.push(task);row.byTask.set(task.id,[]);count++;
+  }
+  row.byTask.get(task.id).push(route);
+  row.routes.set(route.key,route);
+  roles.add(route.role.key);
+  scopes.set(route.scope,route.scopeName);
+ }
+ // 역할 순서에 따라 페이지 순서가 바뀌지 않도록 카탈로그 기준으로 정렬한다.
+ const rows=[...scopes.keys()].flatMap(scope=>catalogs[scope].map(p=>pages.get(p.id)).filter(Boolean));
+ return {rows,roles,scopes,count};
+}
+
 const axState={ids:[],queries:[],lists:[],active:0};
-function resetAccess(){Object.assign(axState,{ids:[],queries:[],lists:[],active:0})}
+function resetAccess(){overviewMode=true;clearUnion();Object.assign(axState,{ids:[],queries:[],lists:[],active:0})}
 function leaveAccess(){
  $('main').classList.remove('access-mode');
  if(aux==='access'&&location.hash==='#access'){
@@ -6147,6 +6309,7 @@ function leaveAccess(){
 }
 function axChosen(i){return axState.lists[i]?.find(x=>x.id===axState.ids[i])}
 function accessSearchFocus(i){
+ if(overviewMode&&!i&&matchMedia('(max-width:800px)').matches)$('accessView').classList.add('pick-user');
  const field=$('axSearch'+i);field.focus({preventScroll:true});field.select();axScroll(i);
 }
 function axScroll(i){
@@ -6195,7 +6358,7 @@ function axPaint(from=0,reset=false){
   list.innerHTML=!rows.length?`<div class="ax-none">${none}</div>`:rows.map(rowButton).join('');
   list.scrollTop=0;axReveal(i);
  }
- axFooter();axSetCurrent(s.active);
+ axFooter();axSetCurrent(s.active);if(overviewMode&&from<=1)renderUnion();
 }
 function axFooter(){
  const path=accessLabels.map((label,i)=>axChosen(i)),[user,p,ws,role,leaf]=path;
@@ -6211,7 +6374,7 @@ function axFooter(){
    <div><small>허용된 작업</small><span>${leaf?leaf.resource.actions.length+'개':'—'}</span></div>
    <button class="btn" id="axInspect" ${leaf?'':'disabled'}>${icon('search',16)}권한 상세</button>`;
  }
- announce(trail.join(' › '));
+ if(!overviewMode)announce(trail.join(' › '));
 }
 function axSelect(i,key,advance=false){
  const s=axState;
@@ -6226,6 +6389,10 @@ function axSelect(i,key,advance=false){
   axPaint(i+1,true);
  }
  axSetCurrent(i);axReveal(i);
+ if(overviewMode){
+  if(advance&&matchMedia('(max-width:800px)').matches)pickUnionUser(false);
+  return;
+ }
  if(advance&&i<4&&$('axColumns').scrollWidth>$('axColumns').clientWidth+2)axScroll(i+1);
 }
 function inspectAccess(){
@@ -6241,15 +6408,151 @@ function openAccess(){
  aux='access';$('main').classList.remove('exploring');$('main').classList.add('access-mode');
  document.title='권한 탐색 · 관리 콘솔';
  if(location.hash!=='#access')try{history.replaceState(null,'',location.pathname+location.search+'#access')}catch{}
- renderNav();axPaint();$('axColumns').scrollLeft=0;axSetCurrent(0);
+ renderNav();axPaint();setOverview(overviewMode);axSetCurrent(0);
 }
+let overviewMode=true,unionData,unionFilter={},unionOpen=new Set(),unionTop=0;
+function setOverview(on){
+ overviewMode=on;
+ $('accessView').classList.toggle('show-union',on);
+ $('accessView').classList.remove('pick-user');
+ $('allMode').setAttribute('aria-pressed',String(on));
+ $('pathMode').setAttribute('aria-pressed',String(!on));
+ $('axColumns').scrollLeft=0;
+ if(on){
+  renderUnion();
+  $('unionList').scrollTop=unionTop;
+ }else{
+  axPaint();axReveal(0);
+ }
+}
+function pickUnionUser(on){
+ $('accessView').classList.toggle('pick-user',on);
+ if(on)accessSearchFocus(0);
+ else $('unionUser').focus({preventScroll:true});
+}
+function clearUnion(){
+ unionFilter={q:'',scope:'',role:'',source:'',multiple:false};unionOpen.clear();unionTop=0;
+}
+function showUserAccess(uid){
+ resetAccess();axState.ids[0]=uid;
+ hideTip();hideToast();closeDrawer(false);openAccess();
+ $('unionQ').focus({preventScroll:true});
+}
+function renderUnion(auto=false){
+ const uid=axState.ids[0];
+ if(!unionData||unionData.uid!==uid)clearUnion();
+ unionData=userAccess(uid);
+ const original=userResults(unionData);
+ const name=uid?subjectName(uid):'사용자 선택';
+ $('unionUser').innerHTML=icon('swap',16)+esc(name);
+ $('unionUser').setAttribute('aria-label',name+' · 사용자 변경');
+ $('unionTitle').textContent=name;
+ $('unionTotal').textContent='역할 '+unionData.roles.length+'개 · 페이지 '+original.rows.length+'개 · 작업 '+original.count+'개';
+ announce(name+' · '+$('unionTotal').textContent);
+ $('unionQ').value=unionFilter.q;
+ const options=(label,items)=>`<option value="">${label}</option>`+items.map(([id,text])=>`<option value="${esc(id)}">${esc(text)}</option>`).join('');
+ const scopes=$('unionScope'),roles=$('unionRole');
+ scopes.innerHTML=options('전체 범위',[...original.scopes]);
+ scopes.value=unionFilter.scope;unionFilter.scope=scopes.value;
+ const possible=unionData.roles.filter(t=>original.roles.has(t.key)&&(!scopes.value||scopeOf(t.key)===scopes.value));
+ roles.innerHTML=options('전체 역할',possible.map(t=>[t.key,scopes.value?t.name:t.path.join(' › ')]));
+ roles.value=unionFilter.role;unionFilter.role=roles.value;
+ drawUnion(auto);
+}
+function routeButton(r,page,q){
+ const name=r.org?teamPath(personById[r.org].org):r.label;
+ return `<button class="u-route" data-route="${esc(r.role.key)}" data-page-id="${esc(page.id)}" title="${esc(name+' → '+r.role.name+' · 경로 보기')}" aria-label="${esc(name+' → '+r.role.name+' → '+page.name+' 경로 보기')}">${icon(r.org?'tree':'person',14)}<span>${paintHit(r.label,q)}</span>${icon('right',12)}<b>${paintHit(r.role.name,q)}</b>${icon('arrow',13)}</button>`;
+}
+function unionTasks(page){
+ const q=unionFilter.q;
+ return opKeys.map(t=>workOf(page,t).map(a=>`<div class="u-task">
+ <span class="u-type">${paintHit(operations[t],q)}</span>
+ <div><b>${paintHit(a.api.name,q)}</b><div class="u-api"><span class="method">${paintHit(a.api.method,q)}</span><code>${paintHit(a.api.path,q)}</code></div></div>
+ <div class="u-routes">${page.byTask.get(a.id).map(r=>routeButton(r,page,q)).join('')}</div></div>`).join('')).join('');
+}
+function unionPage(p){
+ const q=unionFilter.q;
+ const badges=opKeys.map(t=>{
+  const n=workOf(p,t).length;
+  return n?`<span>${paintHit(operations[t],q)} <b>${n}</b></span>`:'';
+ }).join('');
+ const routes=[...p.routes.values()],direct=routes.some(r=>!r.org),org=routes.some(r=>r.org);
+ return `<details class="u-page" data-id="${esc(p.id)}" ${unionOpen.has(p.id)?'open':''}>
+ <summary>${icon('right',16)}<div class="u-name"><b>${paintHit(p.name,q)}</b><small>${paintHit(p.menu,q)}</small></div>
+ <div class="u-badges">${badges}</div><span class="u-from">${direct&&org?'직접 · 조직':direct?'직접 부여':'조직 경유'}<small>경로 ${routes.length}개</small></span>
+ <b class="u-n">작업 ${p.actions.length}개</b></summary>
+ <div class="u-tasks">${unionTasks(p)}</div></details>`;
+}
+function unionFoldLabel(){
+ const pages=[...$('unionList').querySelectorAll('details')];
+ $('unionFold').hidden=!pages.length;
+ $('unionFold').textContent=pages.every(el=>el.open)?'모두 접기':'모두 펼치기';
+}
+function drawUnion(auto=false){
+ const result=userResults(unionData,unionFilter),list=$('unionList'),q=unionFilter.q;
+ if(auto)unionOpen=new Set(q.trim()||unionFilter.multiple?result.rows.map(p=>p.id):[]);
+ const filtered=Object.values(unionFilter).some(Boolean);
+ for(const b of $('unionSource').children)b.setAttribute('aria-pressed',String(b.dataset.source===unionFilter.source));
+ $('unionClear').hidden=!filtered;
+ $('unionCount').textContent=filtered?'결과　페이지 '+result.rows.length+'개 · 작업 '+result.count+'개':'';
+ $('unionCount').hidden=!filtered;
+ $('unionMany').checked=unionFilter.multiple;
+ list.innerHTML=[...result.scopes].map(([id,name])=>{
+  const pages=result.rows.filter(p=>p.scope===id);
+  return `<section><h3>${icon('layers',16)}${paintHit(name,q)}<small>페이지 ${pages.length}개</small></h3>${pages.map(unionPage).join('')}</section>`;
+ }).join('')||empty('search',!unionData.uid?'사용자를 선택하세요.':filtered?'조건에 맞는 권한이 없습니다.':!accessOptions(1,[unionData.uid]).length?'소속 플랫폼이 없습니다.':!unionData.roles.length?'부여된 역할이 없습니다.':'역할에 부여된 작업이 없습니다.',filtered?'검색어나 필터를 변경하세요.':'');
+ list.scrollTop=0;unionFoldLabel();
+}
+function setupUnion(){
+ const strip=$('axColumns');
+ strip.insertAdjacentHTML('beforeend',`<section id="unionPanel" aria-label="사용자 전체 권한">
+ <div class="u-head"><div><strong id="unionTitle"></strong><button id="unionUser" title="사용자 변경"></button><span id="unionTotal"></span></div>
+ <div id="unionSource" class="u-switch" role="group" aria-label="부여 경로"><button data-source="">전체</button><button data-source="direct">직접 부여</button><button data-source="org">조직 경유</button></div></div>
+ <div class="u-tools"><label class="ax-search">${icon('search',16)}<input id="unionQ" type="search" autocomplete="off" aria-label="전체 권한 검색" placeholder="페이지, 업무, 작업, API, 역할, 조직 검색"></label>
+ <select id="unionScope" aria-label="플랫폼과 워크스페이스"></select><select id="unionRole" aria-label="역할 필터"></select></div>
+ <div class="u-bar"><span id="unionCount" aria-live="polite"></span><label class="u-many" title="사용자의 전체 부여 경로가 두 개 이상인 작업"><input type="checkbox" id="unionMany">복수 경로만</label><button id="unionClear">필터 지우기</button><button id="unionFold"></button></div>
+ <div id="unionList" tabindex="0" aria-label="유효 권한 목록"></div></section>`);
+ $('unionUser').onclick=()=>pickUnionUser(true);
+ $('userBack').onclick=()=>pickUnionUser(false);
+ $('allMode').onclick=()=>{if(!overviewMode)setOverview(true)};
+ $('pathMode').onclick=()=>{if(!overviewMode)return;unionTop=$('unionList').scrollTop;setOverview(false)};
+ $('unionQ').oninput=e=>{unionFilter.q=e.target.value;drawUnion(true)};
+ $('unionScope').onchange=e=>{unionFilter.scope=e.target.value;unionFilter.role='';renderUnion(true)};
+ $('unionMany').onchange=e=>{unionFilter.multiple=e.target.checked;drawUnion(true)};
+ $('unionRole').onchange=e=>{unionFilter.role=e.target.value;drawUnion(true)};
+ $('unionClear').onclick=()=>{clearUnion();renderUnion();$('unionQ').focus()};
+ $('unionSource').onclick=e=>{
+  const btn=e.target.closest('[data-source]');if(!btn)return;
+  unionFilter.source=btn.dataset.source;drawUnion(true);
+ };
+ $('unionList').addEventListener('toggle',e=>{
+  const el=e.target;if(!el.isConnected||!el.matches('.u-page'))return;
+  if(el.open)unionOpen.add(el.dataset.id);else unionOpen.delete(el.dataset.id);
+  unionFoldLabel();
+ },true);
+ $('unionFold').onclick=()=>{
+  const els=[...$('unionList').querySelectorAll('details')],on=els.some(el=>!el.open);
+  for(const el of els)el.open=on;
+  unionFoldLabel();
+ };
+ $('unionList').onclick=e=>{
+  const btn=e.target.closest('[data-route]');if(!btn)return;
+  const role=targets[btn.dataset.route];
+  axState.ids=[unionData.uid,role.platform,role.space,role.key,btn.dataset.pageId];
+  axState.queries=[axState.queries[0]||''];unionTop=$('unionList').scrollTop;
+  setOverview(false);axFocus(4);
+ };
+}
+
+
 function setupAccess(){
  const strip=$('axColumns');
  strip.innerHTML=accessLabels.map((label,i)=>`<section class="ax-column" aria-label="${label}" data-column="${i}">
  <header><h2>${label}</h2><small id="axCount${i}"></small></header>
  <div class="ax-search">${icon('search',15)}<input type="search" id="axSearch${i}" data-query="${i}" aria-label="${label} 검색" placeholder="${accessHints[i]}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
  <div class="ax-list" role="group" aria-label="${label} 목록" id="axList${i}"></div></section>`).join('');
- $('axReset').onclick=()=>{resetAccess();axPaint();accessSearchFocus(0)};
+ setupUnion();
+ $('axReset').onclick=()=>{resetAccess();axPaint();setOverview(true);accessSearchFocus(0)};
  strip.oninput=e=>{
   if(e.target.dataset.query==null)return;
   const i=+e.target.dataset.query;axState.queries[i]=e.target.value;axPaint(i);
@@ -6262,6 +6565,7 @@ function setupAccess(){
  strip.ondblclick=e=>{if(e.target.closest('[data-col="4"]'))inspectAccess()};
  strip.onkeydown=e=>{
   if(e.isComposing||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!e.target.closest('[data-column]'))return;
   const i=+e.target.closest('[data-column]').dataset.column;
   const items=axState.lists[i],k=e.key;
   if(e.target.matches('input')){
@@ -6272,6 +6576,7 @@ function setupAccess(){
   e.preventDefault();
   if(k==='ArrowLeft'){if(i)axFocus(i-1);return}
   if(k==='ArrowRight'||k==='Enter'){
+   if(overviewMode){pickUnionUser(false);$('unionQ').focus();return}
    if(i<4&&axState.lists[i+1].length)axFocus(i+1);
    else if(i===4&&k==='Enter'&&!e.repeat)inspectAccess();
    return;

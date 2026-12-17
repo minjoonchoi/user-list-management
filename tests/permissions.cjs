@@ -13,6 +13,9 @@ function block(start,end){
 }
 assert(!html.includes('접근 일괄 선택'));
 assert(!html.includes('<span>접근</span>'));
+for(const id of ['allMode','pathMode','userBack','axReset','unionRole','unionQ','unionMany']){
+ assert.equal(html.split('id="'+id+'"').length,2,id);
+}
 const src=s.slice(0,s.indexOf('const $=id=>'))+
  block('const esc=v=>','const vectors=')+
  block('function paintHit','const fieldHit')+
@@ -99,6 +102,49 @@ function verify(){
  }
  console.log('15 roles, 6 workspaces, 34 pages, '+checks+' page-operation checks passed');
  state=blankState();state.key=defaultRole;
+ // 전체 권한은 사용자별로 모든 유효한 경로를 합산한다.
+ for(const person of people){
+  const uid=subjectKey(person),data=userAccess(uid),all=userResults(data);
+  const expected=new Set();
+  for(const p of accessOptions(1,[uid]))for(const w of accessOptions(2,[uid,p.id])){
+   for(const role of accessOptions(3,[uid,p.id,w.id])){
+    for(const page of accessOptions(4,[uid,p.id,w.id,role.id])){
+     for(const task of page.resource.actions)expected.add(task.id);
+    }
+   }
+  }
+  assert.equal(all.count,expected.size);
+  assert.deepEqual(new Set(all.rows.flatMap(row=>row.actions.map(a=>a.id))),expected);
+  for(const row of all.rows)for(const [task,routes] of row.byTask){
+   assert(routes.length>0);
+   assert.equal(new Set(routes.map(route=>route.key)).size,routes.length);
+   for(const r of routes)assert(effective(r.role.key).includes(task));
+  }
+ }
+ const alex=userAccess('alex'),filter=opts=>userResults(alex,opts);
+ assert.equal(alex.roles.length,4);
+ assert.equal(filter().count,48);
+ assert.equal(filter().rows.length,11);
+ assert.equal(filter({source:'org'}).count,22);
+ assert.equal(filter({source:'direct'}).count,42);
+ assert.equal(filter({multiple:true}).count,16);
+ assert.equal(filter({scope:'commerce/ops'}).count,15);
+ assert.equal(filter({scope:'commerce/ops',role:defaultRole}).count,0);
+ assert.equal(filter({q:'백엔드팀',source:'direct'}).count,0);
+ assert.equal(filter({q:'백엔드팀'}).count,14);
+ const one=filter({q:'사용자 목록 조회'});
+ assert.equal(one.count,1);
+ assert.equal(one.rows[0].routes.size,4);
+ assert.equal(filter({q:'GET /api/internal/ops/users'}).count,4);
+ assert.equal(userResults(userAccess('julia')).count,0);
+ const dev='role/internal/ops/dev';
+ state.data[dev]=saved(dev).filter(id=>id!=='alex');
+ assert.equal(userResults(userAccess('alex')).count,48);
+ state.data['org/api']=saved('org/api').filter(id=>id!=='alex');
+ assert(!userAccess('alex').roles.some(t=>t.key===dev));
+ assert(userResults(userAccess('alex')).count<48);
+ state=blankState();state.key=defaultRole;
+ console.log('All users, role and organization paths, filters, duplicate grants and revocation passed');
  const path=['alex','internal','ops',defaultRole];
  assert.deepEqual(accessOptions(1,path).map(x=>x.id),['internal','commerce']);
  assert.deepEqual(accessOptions(3,path).map(r=>r.note),['직접 부여','직접 부여 · 백엔드팀 소속','데이터팀 소속']);
@@ -157,6 +203,7 @@ function verify(){
  for(const p of grantCatalog(defaultRole))clearPage(edit,p);
  saveRights(edit);assert.equal(accessOptions(4,path).length,0);assert(rollback());
  state.data[keyForPlatform('internal')]=saved(keyForPlatform('internal')).filter(u=>u!=='alex');
+ assert.equal(userResults(userAccess('alex')).count,15);
  for(const i of [2,3,4])assert.equal(accessOptions(i,path).length,0);
  for(const k of Object.keys(explorerNames))for(const x of exploreData(k))assert(x.rows.every(r=>r.name));
  console.log('Page isolation, partial download, removal, undo, membership and explorer passed');
