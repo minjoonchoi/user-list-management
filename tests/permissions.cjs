@@ -21,9 +21,33 @@ const src=s.slice(0,s.indexOf('const $=id=>'))+
  block('const esc=v=>','const vectors=')+
  block('function paintHit','const fieldHit')+
  block('function taskRow','function showGrants')+
+ block('const grantViews=', 'function syncView')+
  block('const explorerNames','function openExplorer')+
  block('const accessLabels=','const axState=');
 function verify(){
+ assert.deepEqual(Object.keys(grantViews),['inline','split','work']);
+ assert.equal(preferredView(),'inline');
+ const draft=newRights(defaultRole,false);
+ assert.equal(matchingWork({...draft,q:'internal/ops/users-download',type:'read'}),'download');
+ const toggle=ids=>'<input data-task="'+ids[0]+'">';
+ const cell=(p,type)=>'<span data-group="'+type+'"></span>';
+ for(const pages of Object.values(catalogs)){
+  for(const p of pages){
+   const split=splitMarkup(pages,p,'',toggle,cell);
+   assert.equal(split.match(/data-jump-page=/g).length,pages.length);
+   assert.equal(split.match(/data-group=/g).length,5);
+   assert.equal(split.match(/data-task=/g).length,p.actions.length);
+   for(const a of p.actions)assert(split.includes('data-task="'+a.id+'"'));
+  }
+  for(const type of opKeys){
+   const work=workMarkup(pages,type,'',toggle,cell);
+   assert.equal(work.match(/data-pid=/g).length,pages.length);
+   for(const p of pages)for(const a of p.actions){
+    assert.equal(work.includes('data-task="'+a.id+'"'),a.type===type);
+   }
+  }
+ }
+ console.log('Advanced split and per-operation rendering across all workspaces passed');
  const hasPage=(d,p)=>grantedPages(d.key,d.next).some(row=>row.id===p.id);
  const clearPage=(d,p)=>{
   for(const type of ['create','update','delete','download','read']){
