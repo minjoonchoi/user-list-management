@@ -24,6 +24,34 @@ const src=s.slice(0,s.indexOf('const $=id=>'))+
  block('const grantViews=', 'function syncView')+
  block('const explorerNames','function openExplorer')+
  block('const accessLabels=','const axState=');
+// 표에 대한 쓰기를 기록해 페이지 전환이나 Advanced 토글로 행이 재생성되는 회귀를 잡는다.
+const matrixTest=src+block('function drawMatrix(', 'function syncMatrix(')+`
+const grantDraft=newRights(defaultRole,false);
+let writes=0,panel=null;
+const list={
+ dataset:{},scrollTop:87,querySelector:()=>({offsetHeight:42}),querySelectorAll:()=>[],
+ getBoundingClientRect:()=>({top:0,bottom:400}),
+ set innerHTML(html){writes++;assert(html.includes('class="rg-table"'))},
+ insertAdjacentHTML(where,html){
+  assert.equal(where,'beforeend');
+  panel={outerHTML:html,remove(){panel=null}};
+ }
+};
+const control={children:[],setAttribute(){}};
+const $=id=>id==='rgList'?list:id==='rvPanel'?panel:control;
+function syncMatrix(){}
+drawMatrix();
+switchView(grantDraft,true,'split');
+assert(panel.outerHTML.includes(grantDraft.pages[0].id));
+grantDraft.last=grantDraft.pages[1].id;
+drawMatrix(true);
+assert(panel.outerHTML.includes(grantDraft.last));
+switchView(grantDraft,false,'split');
+assert.equal(writes,1);
+assert.equal(panel,null);
+assert.equal(list.scrollTop,87);
+`;
+runInNewContext(matrixTest,{assert,icon:()=>""},{timeout:10000});
 function verify(){
  assert.deepEqual(Object.keys(grantViews),['inline','split','work']);
  assert.equal(preferredView(),'inline');
@@ -33,18 +61,17 @@ function verify(){
  const cell=(p,type)=>'<span data-group="'+type+'"></span>';
  for(const pages of Object.values(catalogs)){
   for(const p of pages){
-   const split=splitMarkup(pages,p,'',toggle,cell);
-   const left=split.slice(0,split.indexOf('<div class="rv-panel"'));
-   const basic=pageMatrix(pages,'',row=>'<b>'+row.name+'</b>');
-   const groups=markup=>markup.match(/<div class="rg-group">.*?<\/div>/g);
-   assert.deepEqual(groups(left),groups(basic));
+   const left=pageMatrix(pages,'',row=>matrixRow(row,'',cell));
+   const split=splitPanel(p,'',toggle,cell);
+   assert.equal(left.match(/class="rg-page"/g).length,pages.length);
+   assert.equal(left.match(/data-group=/g).length,pages.length*5);
    assert(left.includes('<div class="rg-mrow rg-heading"><span>페이지</span>'));
-   assert(!left.includes('data-group=')&&!left.includes('data-task='));
+   for(const t of opKeys)assert(left.includes('<span>'+operations[t]+'</span>'));
+   assert(!left.includes('data-task='));
    assert.deepEqual([...left.matchAll(/data-jump-page="([^"]+)"/g)].map(m=>m[1]),
     [...new Set(pages.map(row=>row.menu))].flatMap(menu=>pages.filter(row=>row.menu===menu).map(row=>row.id)));
-   assert.equal(left.match(/aria-pressed="true"/g).length,1);
-   assert(left.includes('data-jump-page="'+p.id+'" aria-controls="rvPanel" aria-pressed="true"'));
-   assert(split.endsWith(splitPanel(pages,p,'',toggle,cell)));
+   assert(!/data-jump-page|<select|rg-heading|rg-group/.test(split));
+   assert(split.includes('data-pid="'+p.id+'"'));
    assert.equal(split.match(/data-group=/g).length,5);
    assert.equal(split.match(/data-task=/g).length,p.actions.length);
    for(const a of p.actions)assert(split.includes('data-task="'+a.id+'"'));
