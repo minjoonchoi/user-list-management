@@ -34,7 +34,17 @@ function verify(){
  for(const pages of Object.values(catalogs)){
   for(const p of pages){
    const split=splitMarkup(pages,p,'',toggle,cell);
-   assert.equal(split.match(/data-jump-page=/g).length,pages.length);
+   const left=split.slice(0,split.indexOf('<div class="rv-panel"'));
+   const basic=pageMatrix(pages,'',row=>'<b>'+row.name+'</b>');
+   const groups=markup=>markup.match(/<div class="rg-group">.*?<\/div>/g);
+   assert.deepEqual(groups(left),groups(basic));
+   assert(left.includes('<div class="rg-mrow rg-heading"><span>페이지</span>'));
+   assert(!left.includes('data-group=')&&!left.includes('data-task='));
+   assert.deepEqual([...left.matchAll(/data-jump-page="([^"]+)"/g)].map(m=>m[1]),
+    [...new Set(pages.map(row=>row.menu))].flatMap(menu=>pages.filter(row=>row.menu===menu).map(row=>row.id)));
+   assert.equal(left.match(/aria-pressed="true"/g).length,1);
+   assert(left.includes('data-jump-page="'+p.id+'" aria-controls="rvPanel" aria-pressed="true"'));
+   assert(split.endsWith(splitPanel(pages,p,'',toggle,cell)));
    assert.equal(split.match(/data-group=/g).length,5);
    assert.equal(split.match(/data-task=/g).length,p.actions.length);
    for(const a of p.actions)assert(split.includes('data-task="'+a.id+'"'));
