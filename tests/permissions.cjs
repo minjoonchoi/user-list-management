@@ -23,7 +23,8 @@ const src=s.slice(0,s.indexOf('const $=id=>'))+
  block('function taskRow','function showGrants')+
  block('const grantViews=', 'function syncView')+
  block('const explorerNames','function openExplorer')+
- block('const accessLabels=','const axState=');
+ block('const accessLabels=','const axState=')+
+ block('function personalRights(', 'const me=');
 // 표에 대한 쓰기를 기록해 페이지 전환이나 Advanced 토글로 행이 재생성되는 회귀를 잡는다.
 const matrixTest=src+block('function drawMatrix(', 'function syncMatrix(')+`
 const grantDraft=newRights(defaultRole,false);
@@ -53,6 +54,42 @@ assert.equal(list.scrollTop,87);
 `;
 runInNewContext(matrixTest,{assert,icon:()=>""},{timeout:10000});
 function verify(){
+ {
+ const before=JSON.stringify(state),base=personalRights('alex');
+ assert(base.admin);
+ assert.equal(base.roles.length,4);
+ assert.equal(base.current.count,48);
+ const [admin,dev,reader,commerce]=base.roles.map(x=>x.key);
+ const reduced=personalRights('alex',new Set([admin]));
+ const users=reduced.pages.find(p=>p.id==='internal/ops/users');
+ const task=name=>users.actions.find(a=>a.api.name===name).id;
+ assert.equal(reduced.current.count,37);
+ assert.equal(reduced.current.rows.length,10);
+ assert.equal(users.allowed.size,2);
+ assert.equal(reduced.pages.find(p=>p.id==='internal/ops/orgs').open,false);
+ assert.equal(checkPersonalApi(reduced,users.id,task('사용자 목록 조회')),200);
+ assert.equal(checkPersonalApi(reduced,users.id,task('사용자 수정')),403);
+ assert.equal(checkPersonalApi(reduced,'internal/ops/orgs',task('사용자 목록 조회')),403);
+ assert.equal(checkPersonalApi(reduced,users.id,'unknown'),403);
+ const only=personalRights('alex',new Set([admin,dev,commerce]));
+ assert.equal(only.current.count,10);
+ assert.equal(only.current.rows.length,3);
+ assert.equal(only.current.roles.has(reader),true);
+ assert.equal(personalRights('sarah',new Set([reader])).off.size,0);
+ assert.equal(personalRights('sarah').admin,false);
+ for(let mask=0;mask<16;mask++){
+  const inactive=new Set(base.roles.filter((_,i)=>mask&(1<<i)).map(t=>t.key));
+  const rights=personalRights('alex',inactive);
+  const expected=new Set(base.roles.filter(t=>!inactive.has(t.key)).flatMap(t=>effective(t.key)));
+  assert.equal(rights.current.count,expected.size);
+  for(const p of rights.pages){
+   assert.equal(p.open,p.actions.some(a=>expected.has(a.id)));
+   for(const a of p.actions)assert.equal(checkPersonalApi(rights,p.id,a.id),expected.has(a.id)?200:403);
+  }
+ }
+ assert.equal(JSON.stringify(state),before);
+ console.log('All 16 home role combinations, page and API decisions, member mode and unchanged grants passed');
+ }
  assert.deepEqual(Object.keys(grantViews),['inline','split','work']);
  assert.equal(preferredView(),'inline');
  const draft=newRights(defaultRole,false);

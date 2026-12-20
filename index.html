@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>역할 · 관리 콘솔</title>
+<title>내 역할 · 관리 콘솔</title>
 <style>
 
 :root{
@@ -2402,6 +2402,121 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
 
 #accessView mark{background:var(--neutral-strong);color:var(--ink);font-weight:650;border-radius:3px}
 #unionPanel .u-bar button{font-size:.8125rem}
+#myHome,#main.mine-mode>:not(#myHome){display:none!important}
+:root #main.mine-mode{display:block;max-width:1260px}
+#main.mine-mode #myHome{display:block!important}
+#mySession:empty,.trial-view .account-tools :is(#history,#shortcuts,#labBar,.vline){display:none!important}
+#mySession,#mySession button,.mh-top,.mh-user,.mh-role,.mh-group,.mh-filters,.mh-box header,.mh-box footer,.mh-row,.mh-open,.mh-task,.mh-back,.mh-surface>div{display:flex;align-items:center;gap:10px}
+#mySession{background:var(--ink);color:white;border-radius:9px;gap:0;padding:4px}
+#mySession button{padding:6px 10px;color:inherit;font-size:.8125rem;gap:6px;white-space:nowrap}
+#mySession #myRestore{background:white;color:var(--ink);border-radius:6px;font-weight:600}
+#mySession button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+[data-scope-menu] small{display:block;font-size:.75rem;margin-top:2px;color:var(--secondary)}
+.mh-top,.mh-box header,.mh-task{justify-content:space-between}
+.mh-top{margin-bottom:26px}
+#myHome h1{font-size:1.75rem;font-weight:700;letter-spacing:-.04em;line-height:1.34;margin:0}
+.mh-user,.mh-top p,.mh-role p,.mh-surface p,.mh-result p{font-size:.875rem;color:var(--muted);line-height:1.55;margin:6px 0 0;overflow-wrap:anywhere}
+.mh-user b{color:var(--ink);font-weight:600}
+.mh-grid{display:grid;grid-template-columns:minmax(335px, .83fr) minmax(380px,1.17fr);gap:24px;height:clamp(472px,calc(100dvh - 230px),850px)}
+.mh-box{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;background:white}
+.mh-box header{padding:0 22px;min-height:64px;flex:none;border-bottom:1px solid var(--light);font-size:.8125rem;color:var(--secondary);font-variant-numeric:tabular-nums}
+.mh-box h2{font-size:1.0625rem;letter-spacing:-.025em;color:var(--ink);font-weight:650;margin:0}
+.mh-box h2 span{color:var(--muted);margin-left:3px}
+.mh-scroll{min-height:0;overflow:auto;flex:1;scrollbar-width:thin;scroll-padding-top:38px}
+.mh-group{position:sticky;top:0;background:#f7f7f7;min-height:38px;border-bottom:1px solid var(--light);padding:6px 22px;gap:7px;color:var(--secondary);font-size:.8125rem;font-weight:550;z-index:2}
+.mh-role,.mh-row,.mh-task{border-bottom:1px solid var(--light)}
+.mh-role{padding:16px 22px;min-height:83px;gap:18px}
+.mh-role b,.mh-open b{font-weight:600;font-size:.9375rem}
+.mh-role p{margin-top:4px;font-size:.8125rem}
+.mh-role>div{flex:1;min-width:0}
+.mh-role.is-off{color:var(--muted);background:#fcfcfc}
+.mh-role .toggle{justify-content:center;min-width:34px;flex:none}
+.mh-role input:focus-visible+.track{outline:2px solid var(--ink);outline-offset:4px}
+.mh-only,#myChanged,.mh-link,.mh-back{font-size:.8125rem;font-weight:550;color:var(--secondary);white-space:nowrap}
+.mh-only{padding:8px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.mh-only:hover{text-decoration-color:currentColor}
+.mh-only:disabled{opacity:.45;cursor:default}
+.mh-box footer{padding:16px 22px;font-size:.8125rem;line-height:1.65;align-items:flex-start;color:var(--secondary);border-top:1px solid var(--light);word-break:keep-all}
+.mh-box footer svg{flex:none;margin-top:2px}
+.mh-filters{padding:14px 20px;flex:none;border-bottom:1px solid var(--light)}
+.mh-filters .field{flex:1;min-width:0}
+.mh-filters input{min-width:0;width:100%}
+#myChanged{border:1px solid var(--line);height:38px;border-radius:8px;padding:0 12px}
+#myChanged:disabled{opacity:.5;cursor:default}
+#myChanged[aria-pressed=true]{background:var(--ink);color:white}
+.mh-row{gap:0;padding-right:10px;min-height:56px}
+.mh-open{flex:1;text-align:left;padding:12px 8px 12px 20px;min-width:0;min-height:55px}
+.mh-open b{flex:1;word-break:keep-all;overflow-wrap:anywhere}
+.mh-open svg{flex:none;color:var(--muted)}
+.mh-open[aria-expanded=true] svg{transform:rotate(90deg)}
+.mh-state,.mh-open small{color:var(--secondary);font-size:.8125rem;text-align:right;white-space:nowrap}
+.mh-open small{width:88px;font-variant-numeric:tabular-nums}
+.mh-state.blocked{font-weight:650;color:var(--ink)}
+.mh-link{height:40px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px}
+@media(max-width:1160px){.mh-link{width:40px}.mh-link span{display:none}}
+.mh-row:has([aria-expanded=true]),.mh-row:hover,.mh-link:hover{background:#f7f7f7}
+.mh-link:hover{background:var(--neutral-strong)}
+.mh-empty{font-size:.875rem;text-align:center;color:var(--muted);padding:44px 12px}
+.mh-task{padding:13px 20px;font-size:.875rem}
+.mh-task b{font-weight:550}
+.mh-task small{display:block;font-size:.8rem;color:var(--secondary)}
+.mh-task code,.mh-result code{display:block;font-size:.8125rem;overflow-wrap:anywhere;margin:6px 0;color:var(--secondary);line-height:1.5}
+.mh-task .btn{flex:none;font-size:.8125rem;min-height:33px;padding:0 10px}
+.mh-result strong{display:block;margin:20px 0 10px;padding:16px;border-radius:8px;background:var(--panel)}
+.mh-back{margin-bottom:15px}
+.mh-surface{padding:22px}
+.mh-surface h3{font-size:.875rem;margin:0 0 14px}
+.mh-surface>div{flex-wrap:wrap;margin-bottom:28px}
+.mh-surface .btn:disabled{opacity:.45;cursor:not-allowed}
+#myHome mark{background:var(--neutral-strong);color:inherit}
+@media(max-width:1020px){
+ .mh-grid{gap:14px;grid-template-columns:minmax(290px, .85fr) minmax(335px,1.15fr)}
+ .mh-box header,.mh-role,.mh-group,.mh-filters,.mh-box footer,.mh-task{padding-inline:14px}
+ .mh-role{gap:12px}
+ .mh-open{padding-left:10px;gap:6px}
+ .mh-open small{width:68px}
+ .mh-row{padding-right:3px}
+}
+@media(max-width:875px){
+ .mh-grid{display:flex;flex-direction:column;height:auto}
+ .mh-box{flex:none}
+ .mh-box header{min-height:50px;flex-wrap:wrap;gap:6px}
+ .mh-role{min-height:65px;padding-block:10px}
+ .mh-group{min-height:32px}
+ .mh-scroll{max-height:60dvh}
+ .mh-box footer{padding-block:10px}
+ .mh-top{margin-bottom:16px;flex-wrap:wrap}
+ .mh-user{gap:5px;flex-wrap:wrap}
+ .mh-task{flex-wrap:wrap}
+ .mh-task>div{flex:1;min-width:120px}
+ .mh-box h2{font-size:1rem}
+ .mh-top .btn{min-height:34px;font-size:.8125rem}
+ #myHome h1{font-size:1.45rem}
+ .trial-view .bar-context{display:none}
+ #mySession button{font-size:.75rem;padding:6px}
+}
+@media(max-width:560px){
+ .mh-top{align-items:start}
+ .mh-top>div{flex:1;min-width:0}
+ .mh-top .btn{padding-inline:8px;margin-top:2px}
+ .mh-user{display:grid;gap:0;font-size:.8125rem}
+ .mh-open{display:grid;grid-template-columns:15px 1fr auto;gap:3px 6px}
+ .mh-open svg{grid-row:1/3}
+ .mh-open b{grid-row:1/3;font-size:.875rem}
+ .mh-open small,.mh-state{font-size:.75rem}
+ .mh-role b{font-size:.875rem}
+ .mh-filters{gap:6px;padding:10px}
+ #myChanged{padding:0 8px}
+ .mh-box header{font-size:.75rem}
+ .mh-task code{font-size:.75rem}
+ .trial-view #mySession svg{display:none}
+ .trial-view .bar.wrap{width:calc(100% - 12px)}
+}
+@media(max-width:370px){
+ .trial-view #mySession button{font-size:11px;padding:6px 4px}
+ .trial-view .account-tools{gap:1px}
+ .mh-role{gap:7px}
+}
 </style>
 </head>
 <body>
@@ -2421,7 +2536,7 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
  <header class="top"><div class="bar wrap">
   <div class="bar-context">관리 <span data-icon="right"></span> <strong id="areaTitle"></strong></div>
   <div class="account-tools">
-   <div id="labBar"><button id="labBtn" aria-haspopup="dialog" aria-controls="compareBox"></button><div id="fastModes"></div></div>
+   <div id="mySession"></div><div id="labBar"><button id="labBtn" aria-haspopup="dialog" aria-controls="compareBox"></button><div id="fastModes"></div></div>
       <button class="quiet topbtn" id="history" aria-label="변경 이력" data-icon="history"><span>변경 이력</span></button>
       <button class="quiet topbtn" id="shortcuts" aria-label="단축키" data-icon="keyboard"><span>단축키</span></button>
       <span class="vline"></span>
@@ -2430,6 +2545,7 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
   </div>
 </header>
 <main class="wrap layout" id="main" tabindex="-1">
+ <section id="myHome" aria-label="내 역할"></section>
  <section id="accessView" aria-labelledby="axHeading">
  <div class="ax-heading">
   <div class="ax-title"><span class="mark" data-icon="route"></span><h1 id="axHeading">권한 탐색</h1></div>
@@ -2475,7 +2591,7 @@ dialog.rg-confirm{max-width:min(710px,100vw - 24px)}
 </main>
 <section id="compareBox" class="lab-pop" popover="manual" aria-label="배치 비교 설정">
  <div class="lab-head"><h2>화면 배치 비교</h2><button id="labClose" aria-label="비교 닫기" class="ic"></button></div>
- <div id="menuDensity"><span>메뉴 수</span><button data-many="0">기본 5개</button><button data-many="1">확장 11개</button></div>
+ <div id="menuDensity"><span>메뉴 수</span><button data-many="0">기본 6개</button><button data-many="1">확장 12개</button></div>
  <div id="labChoices"></div>
  <div class="lab-bottom"><div><b id="labInfo"></b><small>Alt + 2 / 4</small></div><button id="saveLab" class="btn primary">기본 배치로 저장</button></div>
 </section>
@@ -3905,6 +4021,7 @@ function applyProfile(d){
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vectors={
+ house:'<path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/>',
  eye:'<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
  webpage:'<rect x="3" y="4" width="18" height="16" rx="2.3"/><path d="M3 9h18M6.5 6.5h.1m2.6 0h.1"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.15"/>',
@@ -4468,7 +4585,10 @@ function openPicker(anchor,type){
  anchor.setAttribute('aria-expanded','true');
  pop.setAttribute('aria-label',title);pop.className=org?'':type==='me'?'me':'slim';pop.hidden=false;
  if(type==='me'){
-  pop.innerHTML=`<div class="profile-info"><b>admin</b><p>admin@example.com</p><p>새로고침하면 예시 데이터가 초기화됩니다.</p></div><div class="popline"></div><button class="pick" data-start="demo">${icon('reset')}예시 데이터 초기화</button>`;
+  const other=me.uid==='alex'?'sarah':'alex';
+  pop.innerHTML=`<div class="profile-info"><b>${esc(subjectName(me.uid))}</b><p>${esc(personById[me.uid].email)}</p><p>새로고침하면 예시 데이터가 초기화됩니다.</p></div><div class="popline"></div>
+  <button class="pick" data-example="${other}">${icon('swap')}예시 계정 · ${esc(subjectName(other))}</button>
+  ${inPreview()?'':`<button class="pick" data-start="demo">${icon('reset')}예시 데이터 초기화</button>`}`;
   positionPicker();pop.querySelector('.pick').focus({preventScroll:true});return;
  }
  const hint={org:'조직',filter:'조직',p:'플랫폼',s:'워크스페이스',r:'역할',line:'결재선'}[type];
@@ -4542,6 +4662,7 @@ $('popover').onclick=e=>{
   if(expanded.has(id))expanded.delete(id);else expanded.add(id);
   populatePicker();$('popover').querySelector('[data-expand="'+id+'"]')?.focus({preventScroll:true});
  }
+ if(b.dataset.example){closePicker();resetMe(b.dataset.example);return}
  if(b.dataset.start){closePicker();showReset()}
 };
 
@@ -4700,7 +4821,7 @@ function undoCommit(){
  if(!state.rollback)return;
 
  if(!rollback())return;
- dismiss(false);if(aux==='access')openAccess();else home();toast('마지막 변경을 되돌렸습니다.');$('history').focus({preventScroll:true});
+ dismiss(false);if(aux==='access')openAccess();else if(aux==='mine')enterMine();else home();toast('마지막 변경을 되돌렸습니다.');$('history').focus({preventScroll:true});
 }
 function showPaste(){
  rememberField();batchRemove=isEdit();
@@ -4748,7 +4869,7 @@ function showKeys(){
 function showReset(){
  openDialog('reset','예시 데이터 초기화','<p>사용자, 조직, 멤버, 역할 권한, 결재선과 변경 이력을 처음 상태로 되돌립니다.</p>',goBack('취소')+applyBtn('startOver','초기화'),'goBack');
  $('startOver').onclick=()=>{
-  resetDirectory();state=blankState();undoStack=[];dismiss(false);$('globalSearch').value='';home(true);persist();
+  resetDirectory();state=blankState();undoStack=[];dismiss(false);$('globalSearch').value='';home(true);resetMe('alex');persist();
   $('profile').focus({preventScroll:true});toast('처음 명단을 복원했습니다.');
  };
 }
@@ -5510,7 +5631,7 @@ function moveMenu(el){
 
 
 window.addEventListener('hashchange',()=>{
- if(location.hash==='#approval'&&!dialogView)goDetail('line/key','line');
+ if(location.hash==='#approval'&&!dialogView&&!inPreview())goDetail('line/key','line');
 });
 
 const root=document.documentElement;
@@ -6159,13 +6280,14 @@ const layouts=[
  ['D','목록 팝오버','메뉴만 고정하고 필요할 때 목록 열기'],
 ];
 const navGroups=[
+ ['홈','house',[['mine','홈','house']]],
  ['사용자','users',[['org','사용자','users']]],
  ['플랫폼','layers',[['platform','플랫폼','layers']]],
  ['권한','shield',[['role','역할','shield'],['access','권한 탐색','route']]],
  ['리소스','webpage',[['pages','페이지','webpage'],['tasks','업무','clip'],['ops','작업','play'],['apis','API','route']]],
  ['결재','route',[['line','결재 템플릿','route'],['sign','결재선 조회','branchPlus'],['cc','참조 대상','eye']]]
 ];
-const navItems=navGroups.flatMap(g=>g[2]),coreNav=k=>k==='access'||Object.hasOwn(areas,k);
+const navItems=navGroups.flatMap(g=>g[2]),coreNav=k=>k==='mine'||k==='access'||Object.hasOwn(areas,k);
 const groupName=name=>name+' 관리';
 const visibleNav=()=>navGroups.map(([name,ic,opts],i)=>({name,ic,opts:opts.filter(([k])=>many||coreNav(k)),i})).filter(g=>g.opts.length);
 const labKey='console.nav.default.1';
@@ -6204,7 +6326,7 @@ function renderLab(){
  document.querySelectorAll('[data-many]').forEach(x=>x.setAttribute('aria-pressed',String(many===!!+x.dataset.many)));
  $('saveLab').disabled=pref.mode===layoutMode&&pref.many===many;
  $('saveLab').textContent=$('saveLab').disabled?'기본 배치로 저장됨':'기본 배치로 저장';
- $('labInfo').textContent='본문 '+Math.round((document.querySelector('.access-mode #accessView')||document.querySelector('.detailPane')).getBoundingClientRect().width)+'px'+(isLayout(pref.mode)?'  ·  기본 '+pref.mode:'');
+ $('labInfo').textContent='본문 '+Math.round((document.querySelector('.mine-mode #myHome,.access-mode #accessView')||document.querySelector('.detailPane')).getBoundingClientRect().width)+'px'+(isLayout(pref.mode)?'  ·  기본 '+pref.mode:'');
 }
 const shortLabel={access:'권한 탐색',line:'템플릿',sign:'결재선',cc:'참조'};
 function navButton([k,n,ic]){
@@ -6215,6 +6337,8 @@ function navStrip(){
  return visibleNav().map(({name,ic,opts,i})=>opts.length>1?`<button data-group="${i}" aria-haspopup="true" aria-label="${groupName(name)}" class="${active===i?'active-group':''}">${icon(ic,20)}<span>${name==='권한'?groupName(name):name}</span>${icon('down',13,'group-arrow')}</button>`:opts.map(navButton).join('')).join('');
 }
 function renderNav(){
+ $('main').classList.toggle('mine-mode',aux==='mine');
+ if(aux==='mine'&&mineNav())return;
  const nav=$('entities');
  $('areaTitle').textContent=menuLabel(navCurrent());
  nav.innerHTML=layoutMode==='B'?navStrip():visibleNav().map(({name,opts,i})=>opts.length===1?navButton(opts[0]):`<section><button class="nav-group" aria-expanded="${!foldedNav.has(i)}" data-foldnav="${i}">${groupName(name)} ${icon(foldedNav.has(i)?'right':'down',14)}</button><div class="${foldedNav.has(i)?'fold-nav':''}">${opts.map(navButton).join('')}</div></section>`).join('');
@@ -6235,6 +6359,11 @@ function applyMode(k,keep=false){
  announce(k+' · '+layouts.find(a=>a[0]===k)[1]);
 }
 function navigateTo(k){
+ if(k==='mine')return enterMine();
+ if(inPreview()){
+  if(k.startsWith('preview:')&&myRights().current.rows.some(p=>p.id===k.slice(8)))enterMine(k.slice(8));
+  return;
+ }
  hidePop();hideTip();closeDrawer(false);closePicker(false);
  foldedNav.delete(navGroups.findIndex(g=>g[2].some(x=>x[0]===k)));
  if(navCurrent()===k){renderNav();return}
@@ -6243,9 +6372,10 @@ function navigateTo(k){
  else openExplorer(k);
 }
 let flyAnchor,flyGroup=null;
-const menuKeywords={access:'사용자 플랫폼 워크스페이스 역할 조회',platform:'워크스페이스 멤버 현황',role:'적용 권한 페이지 업무 작업'};
+const menuKeywords={mine:'홈 내 역할 권한 테스트',access:'사용자 플랫폼 워크스페이스 역할 조회',platform:'워크스페이스 멤버 현황',role:'적용 권한 페이지 업무 작업'};
 function renderFly(){
  const q=normalize($('findMenu').value);
+ if(inPreview())return myFly(q);
 
  const html=navGroups.map(([name,ic,items],i)=>{
   if(!q&&flyGroup!==null&&i!==flyGroup)return '';
@@ -6294,6 +6424,7 @@ function setupLayout(){
 
  for(const el of [$('entities'),fly])el.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.scopeMenu)return showFly(b,b.dataset.scopeMenu);
   if(b.dataset.page)navigateTo(b.dataset.page);
   if(b.dataset.group)showFly(b,+b.dataset.group);
   if(b.dataset.foldnav){
@@ -6322,6 +6453,7 @@ function setupLayout(){
  document.addEventListener('keydown',e=>{
   if(dialogView||e.isComposing)return;
   if(e.altKey&&Object.hasOwn(layoutKeys,e.code)){
+   if(inPreview())return;
    e.preventDefault();e.stopImmediatePropagation();applyMode(layoutKeys[e.code]);return;
   }
   if(e.altKey&&e.code==='KeyM'){
@@ -6341,6 +6473,13 @@ function setupLayout(){
      (links[nxt]||$('findMenu')).focus();
     }
    }
+   return;
+  }
+  if(aux==='mine'&&!picker){
+   if((e.key==='/'&&!e.target.matches('input'))||((e.ctrlKey||e.metaKey)&&e.code==='KeyK')){
+    e.preventDefault();e.stopImmediatePropagation();if($('mySearch'))$('mySearch').focus();else showFly($('railSearch'));
+   }
+   if(e.key==='Escape'){e.stopImmediatePropagation();if(me.page)enterMine();else if(me.q){me.q=$('mySearch').value='';paintPages(myRights(),true)}}
    return;
   }
   if(aux==='access'&&!picker){
@@ -6808,13 +6947,194 @@ function setupAccess(){
  $('axTrail').onclick=e=>{const b=e.target.closest('[data-step]');if(b)axFocus(+b.dataset.step)};
  if(location.hash==='#access')openAccess();
  window.addEventListener('hashchange',()=>{
-  if(dialogView)return;
+  if(dialogView||inPreview())return;
+  if(location.hash==='#home')return enterMine();
   if(location.hash==='#access')openAccess();
   else if(aux==='access')goDetail(state.remember.role,'grants');
  });
 }
 
-initView();setupLayout();setupAccess();
+// 실제 부여 집합은 그대로 두고 이 탭에서 제외한 역할의 모든 경로를 제거한다.
+function personalRights(uid,disabled=new Set()){
+ const data=userAccess(uid),admin=data.roles.some(t=>t.role==='admin');
+ const off=new Set(data.roles.filter(t=>admin&&disabled.has(t.key)).map(t=>t.key));
+ const original=userResults(data);
+ const current=userResults({...data,paths:data.paths.filter(x=>!off.has(x.route.role.key))});
+ const enabled=new Map(current.rows.map(p=>[p.id,p]));
+ const pages=original.rows.map(p=>{
+  const live=enabled.get(p.id),allowed=live?.byTask||new Map();
+  return {...p,allowed,open:!!live,lost:p.actions.length-allowed.size};
+ });
+ return {uid,roles:data.roles,admin,off,original,current,pages};
+}
+function checkPersonalApi(rights,pageId,taskId){
+ const page=rights.pages.find(p=>p.id===pageId);
+ return page?.open&&page.allowed.has(taskId)?200:403;
+}
+const me={uid:'alex',off:new Set(),page:'',q:'',changed:false,expanded:'',preview:false};
+const myRights=()=>personalRights(me.uid,me.off);
+const inPreview=()=>aux==='mine'&&(me.preview||me.off.size>0||!me.admin);
+function mineNav(){
+ const r=myRights(),test=inPreview(),p=r.pages.find(p=>p.id===me.page);
+ root.classList.toggle('trial-view',test);
+ $('areaTitle').textContent=p?.name||'홈';
+ $('profile').querySelector('.portrait').textContent=subjectName(me.uid).slice(0,1).toUpperCase();
+ $('mySession').innerHTML=test&&r.admin?`<button id="myBack">${icon('eye',16)}권한 테스트 중 · ${r.roles.length-r.off.size}/${r.roles.length}</button><button id="myRestore">${icon('reset',15)}${r.off.size?'전체 복원':'테스트 종료'}</button>`:'';
+ if(!test)return false;
+ const scopes=[...r.current.scopes];
+ $('entities').innerHTML=navButton(['mine','홈','house'])+scopes.map(([scope,name])=>`<button data-scope-menu="${scope}" aria-label="${name}" aria-haspopup="true" class="${p?.scope===scope?'active-group':''}">${icon('layers',18)}<span>${name.split(' › ')[0]}<small>${name.split(' › ')[1]}</small></span></button>`).join('');
+ if(p)$('entities').querySelector('[data-page=mine]').removeAttribute('aria-current');
+ return true;
+}
+function myFly(q){
+ const r=myRights();
+ const html=[...r.current.scopes].filter(([scope])=>!flyGroup||scope===flyGroup).map(([scope,name])=>{
+  const items=r.pages.filter(p=>p.open&&p.scope===scope&&normalize(name+' '+p.name).includes(q));
+  return items.length?`<section><h3>${name}</h3>${items.map(p=>navButton(['preview:'+p.id,p.name,'webpage'])).join('')}</section>`:'';
+ }).join('');
+ $('flyList').innerHTML=(!flyGroup&&normalize('홈 내 역할').includes(q)?navButton(['mine','홈','house']):'')+(html||'<p class="mh-empty">접근 가능한 화면이 없습니다.</p>');
+}
+function enterMine(page=''){
+ const fromPage=me.page;
+ if(aux==='mine'&&$('myPages')&&page)me.top=$('myPages').scrollTop;
+ hidePop();hideTip();closeDrawer(false);closePicker(false);hideToast();leaveAccess();
+ aux='mine';me.page=page;
+ const r=myRights();me.off=r.off;me.admin=r.admin;
+ me.preview=!!page||!!me.off.size;
+ $('main').classList.remove('exploring');$('main').classList.add('mine-mode');
+ renderNav();
+ const p=r.pages.find(x=>x.id===page);
+ document.title=(p?.name||'내 역할')+' · 관리 콘솔';
+ if(p){showTrial(r,p);return}
+ me.page='';
+ const user=personById[me.uid];
+ $('myHome').innerHTML=`<div class="mh-top"><div><h1>내 역할</h1><div class="mh-user"><b>${esc(user.nickname)}</b>${esc(user.email)}</div></div>
+ ${r.admin?`<button ${inPreview()?'hidden':''} class="btn" id="myPaths">${icon('route',16)}내 권한 탐색</button>`:''}</div>
+ <div class="mh-grid"><section class="mh-box">
+ <header><h2>보유 역할 <span>${r.roles.length}</span></h2><span id="myCount" role="status"></span></header>
+ <div class="mh-scroll" id="myRoles"></div>
+ <footer>${icon('info',16)}<span>${r.admin?'역할을 끄면 이 탭에서만 권한을 테스트합니다. 새로고침하면 원래 권한으로 돌아옵니다.':'직접 부여받거나 소속 조직에서 받은 역할입니다.'}</span></footer></section>
+ <section class="mh-box"><header><h2>화면 및 API</h2><span id="myStats" role="status" aria-atomic="true"></span></header>
+ <div class="mh-filters"><label class="field">${icon('search',17)}<input type="search" id="mySearch" aria-label="화면 및 API 검색" placeholder="화면, 작업, API 검색" value="${esc(me.q)}"></label>
+ ${r.admin?'<button id="myChanged" aria-pressed="false">변경만 보기</button>':''}</div>
+ <div class="mh-scroll" id="myPages"></div></section></div>`;
+ $('mySearch').oninput=e=>{me.q=e.target.value;paintPages(myRights(),true)};
+ if($('myPaths'))$('myPaths').onclick=()=>showUserAccess(me.uid);
+ paintRoles(r);paintPages(r);
+ if(fromPage){
+  $('myPages').scrollTop=me.top||0;
+  $('myPages').querySelector('[data-screen="'+fromPage+'"]')?.focus({preventScroll:true});
+ }
+}
+function paintRoles(r){
+ const box=$('myRoles'),top=box.scrollTop;
+ $('myCount').textContent='활성 '+(r.roles.length-r.off.size)+' / '+r.roles.length;
+ box.innerHTML=[...new Set(r.roles.map(t=>scopeOf(t.key)))].map(scope=>{
+  const group=r.roles.filter(t=>scopeOf(t.key)===scope);
+  return `<div class="mh-group">${icon('layers',15)}${viewPath(group[0].path.slice(0,2))}</div>`+group.map(t=>{
+   const on=!r.off.has(t.key),label=fullTitle(t);
+   const paths=accessOrigins(r.uid,t).join(' · ');
+   return `<div class="mh-role ${on?'':'is-off'}"><div><b>${t.name}</b><p>${esc(paths)}</p></div>
+   ${r.admin?`<button class="mh-only" aria-label="${label}만 사용" data-only="${t.key}" ${on&&r.off.size===r.roles.length-1?'disabled':''}>이 역할만</button>
+   <label class="toggle"><input role="switch" aria-label="${label}" type="checkbox" data-my-role="${t.key}" ${on?'checked':''}><span class="track"></span></label>`:''}</div>`;
+  }).join('');
+ }).join('')||'<p class="mh-empty">부여된 역할이 없습니다.</p>';
+ box.scrollTop=top;
+}
+function paintPages(r,reset=false){
+ const box=$('myPages'),top=reset?0:box.scrollTop,q=me.q.trim();
+ const lost=r.original.count-r.current.count;
+ $('myStats').textContent=`화면 ${r.current.rows.length}개 · 작업 ${r.current.count}개`+(lost?`  (−${lost})`:'');
+ if($('myChanged')){
+  $('myChanged').disabled=!r.off.size;
+  $('myChanged').setAttribute('aria-pressed',String(me.changed));
+ }
+ box.innerHTML=[...r.original.scopes].map(([scope,name])=>{
+  const pages=r.pages.filter(p=>p.scope===scope&&(!me.changed||p.lost)&&matchesPage(p,q));
+  if(!pages.length)return '';
+  return `<div class="mh-group">${icon('folder',15)}${name}</div>`+pages.map(p=>{
+   const open=me.expanded===p.id;
+   return `<div class="mh-row"><button class="mh-open" data-expand-my="${p.id}" aria-expanded="${open}">${icon('right',15)}<b>${paintHit(p.name,q)}</b>
+   <span class="mh-state ${p.open?'':'blocked'}">${!p.open?'접근 차단':p.lost?'일부 제한':'접근 가능'}</span><small>작업 ${p.allowed.size}${p.lost?' / '+p.actions.length:''}</small></button>
+   <button class="mh-link" data-screen="${p.id}" title="화면 보기" aria-label="${name} ${p.name} 화면 보기"><span>화면 보기</span>${icon('arrow',15)}</button></div>
+   ${open?taskChecks(p,q):''}`;
+  }).join('');
+ }).join('')||`<p class="mh-empty">${q?'검색 결과가 없습니다.':me.changed?'달라진 화면이나 작업이 없습니다.':'부여된 화면 권한이 없습니다.'}</p>`;
+ box.scrollTop=top;
+}
+function taskChecks(p,q=''){
+ const actions=opKeys.flatMap(t=>workOf(p,t));
+ return `<div class="mh-actions">${actions.map(a=>{
+  const on=p.allowed.has(a.id),routes=(on?p.allowed:p.byTask).get(a.id);
+  const names=[...new Set(routes.map(x=>x.role.name))].join(', ');
+  return `<div class="mh-task"><div><b>${paintHit(a.api.name,q)}</b><code>${paintHit(a.api.key,q)}</code><small>${on?'허용':'비활성'} · ${names}</small></div>
+  <button class="btn" data-probe="${a.id}" data-for-page="${p.id}" aria-label="${esc(a.api.name)} API 테스트">API 테스트</button></div>`;
+ }).join('')}</div>`;
+}
+function showTrial(r,p){
+ const actions=opKeys.flatMap(t=>workOf(p,t)),reads=actions.filter(a=>a.type==='read'),writes=actions.filter(a=>a.type!=='read');
+ const control=a=>`<button class="btn" data-probe="${a.id}" data-for-page="${p.id}" ${p.allowed.has(a.id)?'':'disabled'}>${esc(a.api.name)}</button>`;
+ $('myHome').innerHTML=`<button class="mh-back" id="toRoles">${icon('back',16)}내 역할</button>
+ <div class="mh-top"><div><h1>${p.name}</h1><p>${r.original.scopes.get(p.scope)} · 화면 미리보기</p></div></div>
+ <div class="mh-grid"><section class="mh-box"><header><h2>화면 제어</h2><span>${!p.open?'접근 차단':p.lost?'일부 제한':'접근 가능'}</span></header>
+ <div class="mh-scroll mh-surface">${p.open?[[reads,'조회'],[writes,'실행']].map(([list,title])=>list.length?`<h3>${title}</h3><div>${list.map(control).join('')}</div>`:'').join(''):`${icon('shield',30)}<h3>이 화면에 접근할 수 없습니다.</h3><p>활성 역할에 필요한 권한이 없습니다.</p>`}</div>
+ <footer>${icon('info',16)}활성 역할로 사용할 수 있는 작업만 실행할 수 있습니다.</footer></section>
+ <section class="mh-box"><header><h2>API 테스트</h2><span>모의 요청</span></header><div class="mh-scroll">${taskChecks(p)}</div></section></div>`;
+}
+function probe(page,id){
+ const r=myRights(),p=r.pages.find(x=>x.id===page),a=p?.actions.find(x=>x.id===id);
+ if(!a)return;
+ const ok=checkPersonalApi(r,page,id)===200;
+ const names=[...new Set((ok?p.allowed:p.byTask).get(id).map(x=>x.role.name))].join(', ');
+ openDialog('myTest','API 테스트',`<div class="mh-result"><b>${esc(a.api.name)}</b><code>${esc(a.api.key)}</code><strong>${ok?'200 OK · 요청 허용':'403 Forbidden · 요청 차단'}</strong><p>${ok?'허용 역할':'비활성 역할'} · ${names}</p><p>현재 역할 조합으로 판정한 모의 응답입니다. 실제 요청이나 데이터 변경은 없습니다.</p></div>`,'<button id="resultClose" class="btn primary" data-dismiss>확인</button>','resultClose');
+}
+function setTemporary(next,focus){
+ const base=myRights();
+ if(!base.admin)return;
+ me.off=personalRights(me.uid,next).off;
+ me.preview=!!me.off.size;
+ if(!me.off.size)me.changed=false;
+ if(me.page){
+  enterMine();
+ }else{
+  const r=myRights();renderNav();paintRoles(r);paintPages(r);
+  if($('myPaths'))$('myPaths').hidden=!!me.off.size;
+ }
+ $(focus?'myRoles':'myHome').querySelector(focus||'h1')?.focus({preventScroll:true});
+}
+function setupMine(){
+ $('mySession').onclick=e=>{
+  if(e.target.closest('#myRestore')){me.preview=false;setTemporary(new Set());announce('전체 역할을 복원했습니다.')}
+  else if(e.target.closest('#myBack'))enterMine();
+ };
+ $('myHome').onchange=e=>{
+  const key=e.target.dataset.myRole;if(!key)return;
+  const next=new Set(me.off);
+  e.target.checked?next.delete(key):next.add(key);
+  setTemporary(next,'[data-my-role="'+key+'"]');
+ };
+ $('myHome').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const {only,expandMy,screen,probe:id,forPage}=b.dataset;
+  if(only)setTemporary(new Set(myRights().roles.map(t=>t.key).filter(k=>k!==only)),'[data-my-role="'+only+'"]');
+  if(expandMy){
+   me.expanded=me.expanded===expandMy?'':expandMy;
+   paintPages(myRights());
+   $('myPages').querySelector('[data-expand-my="'+expandMy+'"]').focus({preventScroll:true});
+  }
+  if(b.id==='myChanged'){me.changed=!me.changed;paintPages(myRights(),true)}
+  if(screen){enterMine(screen);$('toRoles').focus()}
+  if(b.id==='toRoles')enterMine();
+  if(id)probe(forPage,id);
+ };
+ if(!['#users','#approval','#access','#roles'].includes(location.hash))enterMine();
+}
+
+function resetMe(uid){
+ Object.assign(me,{uid,off:new Set(),preview:false,page:'',q:'',expanded:'',changed:false});
+ enterMine();
+}
+initView();setupLayout();setupAccess();setupMine();
 
 </script>
 </body>
